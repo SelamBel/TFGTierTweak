@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-<item android:title="revertChanges"
-    android:icon="@drawable/toolbar_revert_changes"
-    android:id="@+id/revertChanges"
-    app:showAsAction="never"
-    />
 
-    <item android:title="share"
-        android:icon="@drawable/shareicon"
-        android:id="@+id/share"
-        app:showAsAction="never"
+    <item android:title="addTier"
+        android:icon="@drawable/toolbar_add_tier"
+        android:id="@+id/addTier"
+        app:showAsAction="ifRoom"
         />
+
     <item android:title="openMenu"
         android:icon="@drawable/toolbar_open_menu"
         android:id="@+id/openMenu"
