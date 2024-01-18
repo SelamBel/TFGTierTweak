@@ -2,8 +2,8 @@
     <string name="app_name">TierTweak</string>
 
     <!-- LOGIN -->
-    <string name="LOGhintEmail">Introduce tu correo</string>
-    <string name="LOGhintPassword">Introduce tu contraseña</string>
+    <string name="LOGhintEmail">Correo</string>
+    <string name="LOGhintPassword">Contraseña</string>
     <string name="LOGforgotPassword">¿Olvidaste tu contraseña?</string>
     <string name="LOGlogIn">Iniciar Sesion</string>
     <string name="LOGnewAccount">¿No tienes cuenta?</string>

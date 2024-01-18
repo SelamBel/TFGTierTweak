@@ -7,24 +7,6 @@
     android:background="@color/background"
     tools:context=".LoginActivity">
 
-    <EditText
-        android:id="@+id/etxtPasswd"
-        style="@style/Widget.AppCompat.AutoCompleteTextView"
-        android:layout_width="0dp"
-        android:layout_height="45dp"
-        android:layout_marginStart="70dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="70dp"
-        android:ems="10"
-        android:hint="@string/LOGhintPassword"
-        android:inputType="textPassword"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etxtEMail" />
 
     <Button
         android:id="@+id/btnLogIn"
@@ -35,8 +17,8 @@
         android:layout_marginBottom="14dp"
         android:backgroundTint="@color/red"
         android:text="@string/LOGlogIn"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
+        android:textColor="@color/mainWhite"
+        android:textColorHint="@color/mainWhite"
         app:layout_constraintBottom_toTopOf="@+id/btnNewAcc"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
@@ -51,11 +33,12 @@
         android:layout_marginEnd="50dp"
         android:layout_marginBottom="56dp"
         android:text="@string/LOGnewAccount"
-        android:textColor="@color/white"
+        android:textColor="@color/mainWhite"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent" />
+
 
     <Button
         android:id="@+id/btnForgotAcc"
@@ -63,45 +46,83 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="50dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="50dp"
         android:text="@string/LOGforgotPassword"
-        android:textColor="@color/white"
+        android:textColor="@color/mainWhite"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etxtPasswd" />
-
-    <EditText
-        android:id="@+id/etxtEMail"
-        android:layout_width="0dp"
-        android:layout_height="45dp"
-        android:layout_marginStart="70dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="70dp"
-        android:ems="10"
-        android:hint="@string/LOGhintEmail"
-        android:inputType="textEmailAddress"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textColorHighlight="@color/white"
-        android:textColorHint="@color/white"
-        android:textColorLink="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/etxtPasswd"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView2" />
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayout2" />
 
     <ImageView
         android:id="@+id/imageView2"
         android:layout_width="194dp"
         android:layout_height="198dp"
-        android:layout_marginTop="110dp"
-        app:layout_constraintBottom_toTopOf="@+id/etxtEMail"
+        android:layout_marginTop="50dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/login_user_icon" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="70dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/mainWhite"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView2">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtEMail"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/LOGhintEmail"
+            android:paddingStart="10dp"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="70dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayout">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtPassword"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/LOGhintPassword"
+            android:paddingStart="10dp"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
