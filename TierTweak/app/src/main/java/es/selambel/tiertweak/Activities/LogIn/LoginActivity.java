@@ -1,8 +1,10 @@
-package es.selambel.tiertweak;
+package es.selambel.tiertweak.Activities.LogIn;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+
+import es.selambel.tiertweak.R;
 
 public class LoginActivity extends AppCompatActivity {
 

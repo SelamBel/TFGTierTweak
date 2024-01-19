@@ -1,4 +1,4 @@
-package es.selambel.tiertweak;
+package es.selambel.tiertweak.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 
+import es.selambel.tiertweak.Activities.LogIn.NewAccActivity;
+import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -24,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.myToolBar);
         setSupportActionBar(toolbar);
 
-        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        Intent intent = new Intent(MainActivity.this, NewAccActivity.class);
         startActivityForResult(intent, 1);
     }
 

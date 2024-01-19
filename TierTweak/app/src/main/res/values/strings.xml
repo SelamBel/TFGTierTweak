@@ -4,8 +4,22 @@
     <!-- LOGIN -->
     <string name="LOGhintEmail">Correo</string>
     <string name="LOGhintPassword">Contraseña</string>
-    <string name="LOGforgotPassword">¿Olvidaste tu contraseña?</string>
+    <string name="LOGforgotPassword">¿No recuerdas tu contraseña?</string>
     <string name="LOGlogIn">Iniciar Sesion</string>
     <string name="LOGnewAccount">¿No tienes cuenta?</string>
+
+    <!-- NEWACC -->
+    <string name="NewAccTitle">Crear Cuenta</string>
+    <string name="NewAccHintName">Nombre</string>
+    <string name="NewAccHintSurname">Apellidos</string>
+    <string name="NewAccHintEmail">Correo</string>
+    <string name="NewAccHintPassword">Contraseña</string>
+    <string name="NewAccHintConfPassword">Confirmar contraseña</string>
+    <string name="NewAccButton">Empecemos</string>
+
+    <!-- REMEMBERPASSWORD -->
+    <string name="RemPassTitle">Recuperar Cuenta</string>
+    <string name="RemPassText">Se te enviará un correo con instrucciones para recuperar tu cuenta</string>
+    <string name="RemPassHintEmail">Correo</string>
 
 </resources>

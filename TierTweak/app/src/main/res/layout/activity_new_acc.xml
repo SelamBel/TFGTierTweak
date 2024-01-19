@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:padding="10dp"
+    tools:context=".Activities.LogIn.LoginActivity">
+
+
+    <Button
+        android:id="@+id/btnLogIn"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="70dp"
+        android:backgroundTint="@color/red"
+        android:includeFontPadding="false"
+        android:padding="10dp"
+        android:text="@string/LOGlogIn"
+        android:textColor="@color/mainWhite"
+        android:textColorHint="@color/mainWhite"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutEmail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:padding="7dp"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/mainWhite"
+        app:layout_constraintBottom_toTopOf="@+id/textInputLayoutPassword"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutSurname">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtEMail"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/NewAccHintEmail"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutPassword"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:padding="7dp"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/textInputLayouConfPassword2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutEmail"
+        app:passwordToggleDrawable="@drawable/login_show_password"
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="@color/mainWhite">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtPassword"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/NewAccHintPassword"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:password="true"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/txtNewAccTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="70dp"
+        android:text="@string/NewAccTitle"
+        android:textColor="@color/mainWhite"
+        android:textSize="48sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="50dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:padding="7dp"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/mainWhite"
+        app:layout_constraintBottom_toTopOf="@+id/textInputLayoutSurname"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNewAccTitle">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtName"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/NewAccHintName"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayoutSurname"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:padding="7dp"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/mainWhite"
+        app:layout_constraintBottom_toTopOf="@+id/textInputLayoutEmail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutName">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtSurname"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/NewAccHintSurname"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textInputLayouConfPassword2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="20dp"
+        android:background="@color/mainGray"
+        android:baselineAligned="false"
+        android:padding="7dp"
+        android:textAlignment="center"
+        android:textColorHint="@color/mainWhite"
+        app:hintTextColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnLogIn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textInputLayoutPassword"
+        app:passwordToggleDrawable="@drawable/login_show_password"
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="@color/mainWhite">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etxtConfPassword"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@null"
+            android:hint="@string/NewAccHintConfPassword"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:password="true"
+            android:textColor="@color/mainWhite"
+            android:textColorHighlight="@color/mainWhite"
+            android:textColorHint="@color/mainWhite"
+            android:textColorLink="@color/mainWhite" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
