@@ -21,5 +21,6 @@
     <string name="RemPassTitle">Recuperar Cuenta</string>
     <string name="RemPassText">Se te enviará un correo con instrucciones para recuperar tu cuenta</string>
     <string name="RemPassHintEmail">Correo</string>
+    <string name="RemPassButton">Recuperar</string>
 
 </resources>

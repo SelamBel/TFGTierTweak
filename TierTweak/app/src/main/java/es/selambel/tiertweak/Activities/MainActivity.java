@@ -8,7 +8,9 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 
+import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Activities.LogIn.NewAccActivity;
+import es.selambel.tiertweak.Activities.LogIn.RememberPasswordActivity;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityMainBinding;
 
@@ -26,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.myToolBar);
         setSupportActionBar(toolbar);
 
-        Intent intent = new Intent(MainActivity.this, NewAccActivity.class);
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
         startActivityForResult(intent, 1);
     }
 
