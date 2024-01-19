@@ -8,12 +8,17 @@
     tools:context=".Activities.LogIn.LoginActivity">
 
 
+    <include
+        android:id="@+id/include"
+        layout="@layout/appbar" />
+
+
     <Button
         android:id="@+id/btnLogIn"
         android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginEnd="50dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
         android:backgroundTint="@color/red"
         android:text="@string/LOGlogIn"
         android:textColor="@color/mainWhite"
@@ -24,14 +29,15 @@
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent" />
 
+
     <Button
         android:id="@+id/btnNewAcc"
         style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="50dp"
-        android:layout_marginEnd="50dp"
-        android:layout_marginBottom="56dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
+        android:layout_marginBottom="@dimen/topBottomPadding"
         android:text="@string/LOGnewAccount"
         android:textColor="@color/mainWhite"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -39,17 +45,17 @@
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent" />
 
-
     <Button
         android:id="@+id/btnForgotAcc"
         style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="50dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
+        android:layout_marginBottom="57dp"
         android:text="@string/LOGforgotPassword"
         android:textColor="@color/mainWhite"
+        app:layout_constraintBottom_toTopOf="@+id/btnLogIn"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
@@ -59,20 +65,22 @@
         android:id="@+id/imageView2"
         android:layout_width="194dp"
         android:layout_height="198dp"
-        android:layout_marginTop="50dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginTop="@dimen/topBottomPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/include"
         app:srcCompat="@drawable/login_user_icon" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/textInputLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="50dp"
+        android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginTop="24dp"
-        android:layout_marginEnd="50dp"
+        android:layout_marginEnd="@dimen/sidesPadding"
         android:background="@color/mainGray"
         android:baselineAligned="false"
         android:padding="7dp"
@@ -101,9 +109,9 @@
         android:id="@+id/textInputLayout2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="50dp"
+        android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginTop="24dp"
-        android:layout_marginEnd="50dp"
+        android:layout_marginEnd="@dimen/sidesPadding"
         android:background="@color/mainGray"
         android:baselineAligned="false"
         android:padding="7dp"

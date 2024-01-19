@@ -2,13 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item android:title="addTier"
+    <item android:title="@string/topMenuMainAddTier"
         android:icon="@drawable/toolbar_add_tier"
         android:id="@+id/addTier"
         app:showAsAction="ifRoom"
         />
 
-    <item android:title="openMenu"
+    <item android:title="@string/topMenuMainOpenSideMenu"
         android:icon="@drawable/toolbar_open_menu"
         android:id="@+id/openMenu"
         app:showAsAction="ifRoom"

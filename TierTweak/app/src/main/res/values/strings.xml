@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">TierTweak</string>
 
+    <!-- TOP MENU_MAIN -->
+    <string name="topMenuMainAddTier">Añadir Tier</string>
+    <string name="topMenuMainOpenSideMenu">Opciones</string>
+
+    <!-- TOP MENU_OPTIONAL -->
+    <string name="topMenuOptGoBack">Volver</string>
+
     <!-- LOGIN -->
     <string name="LOGhintEmail">Correo</string>
     <string name="LOGhintPassword">Contraseña</string>
