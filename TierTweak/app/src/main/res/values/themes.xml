@@ -8,4 +8,13 @@
     </style>
 
     <style name="Theme.TierTweak" parent="Base.Theme.TierTweak" />
+
+    <style name="Theme.TierTweak.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.TierTweak.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="Theme.TierTweak.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>

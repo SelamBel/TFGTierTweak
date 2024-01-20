@@ -24,25 +24,34 @@
         android:textColor="@color/mainWhite"
         android:textColorHint="@color/mainWhite"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/btnNewAcc"
+        app:layout_constraintBottom_toTopOf="@+id/btnNoLogIn"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent" />
 
 
     <Button
-        android:id="@+id/btnNewAcc"
+        android:id="@+id/btnNoLogIn"
         style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginEnd="@dimen/sidesPadding"
+        android:layout_marginBottom="@dimen/topBottomPadding"
+        android:text="@string/LOGnoLogIn"
+        android:textColor="@color/mainWhite"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnNewAcc"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginBottom="@dimen/topBottomPadding"
         android:text="@string/LOGnewAccount"
         android:textColor="@color/mainWhite"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
@@ -52,10 +61,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginEnd="@dimen/sidesPadding"
-        android:layout_marginBottom="57dp"
         android:text="@string/LOGforgotPassword"
         android:textColor="@color/mainWhite"
-        app:layout_constraintBottom_toTopOf="@+id/btnLogIn"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"

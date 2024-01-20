@@ -8,12 +8,30 @@
     <!-- TOP MENU_OPTIONAL -->
     <string name="topMenuOptGoBack">Volver</string>
 
+    <!-- DRAWER -->
+    <string name="drawerUserName">No ha iniciado sesión</string>
+    <string name="drawerGoToLogIn">Iniciar Sesion</string>
+    <!--    -->
+    <string name="title_activity_main2">MainActivity2</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+
+
     <!-- LOGIN -->
     <string name="LOGhintEmail">Correo</string>
     <string name="LOGhintPassword">Contraseña</string>
     <string name="LOGforgotPassword">¿No recuerdas tu contraseña?</string>
     <string name="LOGlogIn">Iniciar Sesion</string>
-    <string name="LOGnewAccount">¿No tienes cuenta?</string>
+    <string name="LOGnewAccount">Crear cuenta</string>
+    <string name="LOGnoLogIn">Iniciar sin cuenta</string>
 
     <!-- NEWACC -->
     <string name="NewAccTitle">Crear Cuenta</string>

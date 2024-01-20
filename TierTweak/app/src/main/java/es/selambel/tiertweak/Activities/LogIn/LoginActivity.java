@@ -9,13 +9,10 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
-import android.widget.Toast;
 
-import es.selambel.tiertweak.Activities.MainActivity;
+import es.selambel.tiertweak.Activities.TierTableActivity;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
-import es.selambel.tiertweak.databinding.ActivityMainBinding;
 
 public class LoginActivity extends AppCompatActivity {
     private ActivityLoginBinding b;
@@ -45,6 +42,14 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(LoginActivity.this, RememberPasswordActivity.class);
+                startActivityForResult(intent, 1);
+            }
+        });
+
+        b.btnNoLogIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
                 startActivityForResult(intent, 1);
             }
         });
