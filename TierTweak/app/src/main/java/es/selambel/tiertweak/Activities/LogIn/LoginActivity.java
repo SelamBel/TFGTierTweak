@@ -22,14 +22,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         b = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
-
-        //region Menu Superior Opcional
-        // Añade el menú superior
-        setSupportActionBar(b.include.myToolBar);
-        // Quita el nombre de la app del menú
-        getSupportActionBar().setTitle("");
-        //endregion
-
         b.btnNewAcc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -55,24 +47,4 @@ public class LoginActivity extends AppCompatActivity {
         });
 
     }
-
-    //region MENU SUPERIOR OPCIONAL
-    // Añade el menú superior
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.optional_menu, menu);
-        return true;
-    }
-    // Las opciones del menú superior
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.goBack:
-                finish();
-                return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
-    //endregion
 }
