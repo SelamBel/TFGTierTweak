@@ -15,7 +15,7 @@
 
 
     <Button
-        android:id="@+id/btnLogIn"
+        android:id="@+id/btnCreateAcc"
         android:layout_width="0dp"
         android:layout_height="60dp"
         android:layout_marginStart="@dimen/sidesPadding"
@@ -24,7 +24,7 @@
         android:backgroundTint="@color/red"
         android:includeFontPadding="false"
         android:padding="10dp"
-        android:text="@string/LOGlogIn"
+        android:text="@string/NewAccButton"
         android:textColor="@color/mainWhite"
         android:textColorHint="@color/mainWhite"
         android:textSize="20sp"
@@ -199,7 +199,7 @@
         android:textColorHint="@color/mainWhite"
         app:cursorColor="@color/mainWhite"
         app:hintTextColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/btnLogIn"
+        app:layout_constraintBottom_toTopOf="@+id/btnCreateAcc"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"

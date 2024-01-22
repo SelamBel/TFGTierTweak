@@ -8,7 +8,7 @@
     tools:context=".Activities.LogIn.LoginActivity">
 
     <Button
-        android:id="@+id/btnLogIn"
+        android:id="@+id/btnCreateAcc"
         android:layout_width="0dp"
         android:layout_height="60dp"
         android:layout_marginStart="@dimen/sidesPadding"
