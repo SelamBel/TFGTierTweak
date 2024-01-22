@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "475101028014",
+    "project_id": "tiertweak",
+    "storage_bucket": "tiertweak.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:475101028014:android:381cf7bf28e5377216d73f",
+        "android_client_info": {
+          "package_name": "es.selambel.tiertweak"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8_KfNDSJmPjTUI6KGDZkJd-n78ueV_E4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
