@@ -12,17 +12,17 @@
     <string name="drawerUserName">No ha iniciado sesión</string>
     <string name="drawerGoToLogIn">Iniciar Sesion</string>
     <!--    -->
-    <string name="title_activity_main2">MainActivity2</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="title_activity_main2" translatable="false">MainActivity2</string>
+    <string name="navigation_drawer_open" translatable="false">Open navigation drawer</string>
+    <string name="navigation_drawer_close" translatable="false">Close navigation drawer</string>
 
-    <string name="nav_header_subtitle">android.studio@android.com</string>
-    <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
+    <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
+    <string name="nav_header_desc" translatable="false">Navigation header</string>
+    <string name="action_settings" translatable="false">Settings</string>
 
-    <string name="menu_home">Home</string>
-    <string name="menu_gallery">Gallery</string>
-    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_home" translatable="false">Home</string>
+    <string name="menu_gallery" translatable="false">Gallery</string>
+    <string name="menu_slideshow" translatable="false">Slideshow</string>
 
 
     <!-- LOGIN -->
@@ -39,7 +39,7 @@
     <string name="NewAccHintSurname">Apellidos</string>
     <string name="NewAccHintEmail">Correo</string>
     <string name="NewAccHintPassword">Contraseña</string>
-    <string name="NewAccHintConfPassword">Confirmar contraseña</string>
+    <string name="NewAccHintConfPassword">Confirmar Contraseña</string>
     <string name="NewAccButton">Empecemos</string>
 
     <!-- REMEMBERPASSWORD -->
