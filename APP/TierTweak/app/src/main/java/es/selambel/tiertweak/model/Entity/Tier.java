@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.Entity;
+package es.selambel.tiertweak.model.Entity;
 
 import java.util.List;
 

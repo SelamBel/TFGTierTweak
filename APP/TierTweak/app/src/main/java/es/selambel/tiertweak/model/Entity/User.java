@@ -1,32 +1,30 @@
-package es.selambel.tiertweak.Entity;
+package es.selambel.tiertweak.model.Entity;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class User {
-    private String login;
-
     // TODO: BUSCAR QUÉ TIPO SE ALMACENA UNA CONTRASEÑA
-    private String passwd;
-    private String firstName;
-    private String lastName;
+    private String email, passwd, firstName, lastName;
     private List<Tier> tiers;
+
     public User() {
     }
-
-    public User(String login, String passwd, String firstName, String lastName, List<Tier> tiers) {
-        this.login = login;
+    public User(String email, String passwd, String firstName, String lastName) {
+        this.email = email;
         this.passwd = passwd;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.tiers = tiers;
+        this.tiers = new ArrayList<Tier>() {
+        };
     }
 
-    public String getLogin() {
-        return login;
+    public String getEmail() {
+        return email;
     }
 
-    public void setLogin(String login) {
-        this.login = login;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPasswd() {

@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.Entity;
+package es.selambel.tiertweak.model.Entity;
 
 public class Atribute {
     private String name;
