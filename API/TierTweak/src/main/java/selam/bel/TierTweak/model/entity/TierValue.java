@@ -1,0 +1,31 @@
+package selam.bel.TierTweak.model.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "tier_value")
+public class TierValue {
+
+    @Id
+    @Column(unique = true, nullable = false, length = 7)
+    private Long id;
+
+    @Column(nullable = false)
+    private String value;
+
+    // El valor es de X tier
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "id", name = "id_tier")
+    private Tier ofTier;
+
+    // El valor es de X campo
+    @ManyToOne
+    @JoinColumn(referencedColumnName = "id", name = "id_field")
+    private Field ofField;
+}
