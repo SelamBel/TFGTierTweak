@@ -29,7 +29,7 @@ public class Template {
         // La plantilla es de X usuario
         @ManyToOne
         @JoinColumn(referencedColumnName = "id", name = "id_user_creator_template")
-        private User userCreatorTemplate;
+        private User userCreator;
 
         // Hay X tiers hechos con esta plantilla
         @OneToMany(mappedBy = "madeWithTemplate")

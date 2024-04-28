@@ -32,7 +32,7 @@ public class User {
     private String password;
 
     // El usuario ha creado X plantillas
-    @OneToMany(mappedBy = "userCreatorTemplate")
+    @OneToMany(mappedBy = "userCreator")
     private List<Template> templates;
 
     // El usuario ha creado X tiers
