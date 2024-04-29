@@ -2,10 +2,12 @@ package selam.bel.TierTweak.model.service.User;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import selam.bel.TierTweak.exception.User.UserNotFoundException;
 import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.repository.IUserRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService implements IUserService{
@@ -19,7 +21,12 @@ public class UserService implements IUserService{
 
     @Override
     public User findById(Long id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id).orElseThrow( () -> new UserNotFoundException(id));
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return userRepository.findUserByEmail(email);
     }
 
     @Override
@@ -34,7 +41,7 @@ public class UserService implements IUserService{
 
     @Override
     public User update(Long id, User user) {
-        userRepository.findById(id).orElse(null);
+        userRepository.findById(id).orElseThrow( () -> new UserNotFoundException(id));
         user.setId(id);
         return userRepository.save(user);
     }

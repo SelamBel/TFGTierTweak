@@ -17,7 +17,7 @@ import java.util.List;
 public class Tier {
 
     @Id
-    @Column(unique = true, nullable = false, length = 7)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     // El tier es de X usuario
