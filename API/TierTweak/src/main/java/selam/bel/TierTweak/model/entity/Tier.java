@@ -1,5 +1,7 @@
 package selam.bel.TierTweak.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,9 +19,6 @@ public class Tier {
     @Id
     @Column(unique = true, nullable = false, length = 7)
     private Long id;
-
-    @Column(unique = true, nullable = false, length = 7)
-    private Long id_template;
 
     // El tier es de X usuario
     @ManyToOne

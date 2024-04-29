@@ -1,5 +1,6 @@
 package selam.bel.TierTweak.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,6 +26,7 @@ public class FieldType {
     private String constraint;
 
     // Este tipo está presente en X campos
+    @JsonBackReference
     @OneToMany(mappedBy = "fieldType")
     private List<Field> fieldsWithThisType;
 
