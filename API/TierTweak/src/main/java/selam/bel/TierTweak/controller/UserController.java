@@ -7,15 +7,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import selam.bel.TierTweak.dto.User.Authentication.UserCreateDTO;
-import selam.bel.TierTweak.dto.User.Authentication.UserLoginDTO;
 import selam.bel.TierTweak.exception.Response;
-import selam.bel.TierTweak.mappers.User.UserMapper;
-import selam.bel.TierTweak.model.entity.User;
-import selam.bel.TierTweak.model.service.Authentication.IAuthenticationService;
+import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.service.User.IUserService;
 
 @CrossOrigin(origins = {"*"})

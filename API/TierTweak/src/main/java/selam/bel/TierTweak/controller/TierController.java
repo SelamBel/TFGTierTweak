@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import selam.bel.TierTweak.mappers.Tier.TierMapper;
+import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
 
 @CrossOrigin(origins = {"*"})

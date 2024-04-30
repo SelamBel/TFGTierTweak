@@ -1,6 +1,7 @@
 package selam.bel.TierTweak.exception;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -27,5 +28,9 @@ public class ControllerExceptionHandler {
         return new ResponseEntity<Response>(Response.validationError(errores), HttpStatus.BAD_REQUEST);
 
     }
-
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        String errorMessage = "El correo electrónico ya está en uso";
+        return new ResponseEntity<>(errorMessage, HttpStatus.BAD_REQUEST);
+    }
 }

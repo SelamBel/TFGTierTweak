@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.mappers.Template;
+package selam.bel.TierTweak.mappers;
 
 import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;

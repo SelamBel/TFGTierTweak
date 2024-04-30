@@ -7,12 +7,13 @@ import selam.bel.TierTweak.dto.Role.RoleGUserDTO;
 import selam.bel.TierTweak.dto.Template.TemplateGUserDTO;
 import selam.bel.TierTweak.dto.Tier.TierGUserDTO;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserGUserDTO {
+public class UserGUserDTO implements Serializable {
     private String name;
     private String surname;
     private String email;

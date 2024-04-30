@@ -3,6 +3,7 @@ package selam.bel.TierTweak.model.entity;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -31,7 +32,8 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String surname;
 
-    @Column(nullable = false)
+    @Email(message = "Email no válido")
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)

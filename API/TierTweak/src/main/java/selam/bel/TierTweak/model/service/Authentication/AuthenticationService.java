@@ -32,6 +32,7 @@ public class AuthenticationService implements IAuthenticationService
     @Override
     public User signup(User newUser) {
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
+
         return userRepository.save(newUser);
     }
 

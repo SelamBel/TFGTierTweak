@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.mappers.User;
+package selam.bel.TierTweak.mappers;
 
 import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -8,6 +8,7 @@ import selam.bel.TierTweak.dto.User.Authentication.UserCreateDTO;
 import selam.bel.TierTweak.dto.User.Authentication.UserLoginDTO;
 import selam.bel.TierTweak.dto.User.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.User;
+import selam.bel.TierTweak.model.repository.IRoleRepository;
 
 import java.util.List;
 
@@ -17,6 +18,9 @@ public class UserMapper {
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Autowired
+    private IRoleRepository rolRepository;
 
     //region GET ALL USERS
     public UserGUserDTO toGUserDTO(User user) {
@@ -42,6 +46,9 @@ public class UserMapper {
     }
 
     public User fromCreateDTO(UserCreateDTO userCreateDTO) {
+        modelMapper.typeMap(UserCreateDTO.class, User.class).addMappings(mapper -> {
+            mapper.using(new RolesListConverter(rolRepository)).map(UserCreateDTO::getRoleIds, User::setRoles);
+        });
         return modelMapper.map(userCreateDTO, User.class);
     }
 

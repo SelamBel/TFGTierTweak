@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import selam.bel.TierTweak.dto.User.Authentication.UserCreateDTO;
 import selam.bel.TierTweak.dto.User.Authentication.UserLoginDTO;
 import selam.bel.TierTweak.exception.Response;
-import selam.bel.TierTweak.mappers.User.UserMapper;
+import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.service.Authentication.IAuthenticationService;
 import selam.bel.TierTweak.model.service.User.IUserService;
@@ -46,9 +47,8 @@ public class AuthenticationController {
             @ApiResponse(responseCode = "400", description = "Error en los datos proporcionados",
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
-    public ResponseEntity<Response> register(@RequestBody UserCreateDTO registerUserDto) {
+    public ResponseEntity<Response> register(@Valid @RequestBody UserCreateDTO registerUserDto) {
         User user = userMapper.fromCreateDTO(registerUserDto);
-
         authenticationService.signup(user);
 
         String message = "Usuario registrado correctamente";
@@ -64,7 +64,7 @@ public class AuthenticationController {
             @ApiResponse(responseCode = "400", description = "Error en los datos proporcionados",
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
-    public ResponseEntity<String> authenticate(@RequestBody UserLoginDTO loginUserDto) {
+    public ResponseEntity<String> authenticate(@Valid @RequestBody UserLoginDTO loginUserDto) {
         User loginUser = userMapper.fromLoginDTO(loginUserDto);
 
         User authenticatedUser = authenticationService.authenticate(loginUser);
