@@ -12,6 +12,7 @@ import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityRememberPasswordBinding;
 
 public class RememberPasswordActivity extends AppCompatActivity {
+    public static final int REQUEST_CODE = 802;
     ActivityRememberPasswordBinding b;
 
     @Override

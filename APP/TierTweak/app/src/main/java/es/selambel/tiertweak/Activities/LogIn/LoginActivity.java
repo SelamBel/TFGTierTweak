@@ -1,20 +1,23 @@
 package es.selambel.tiertweak.Activities.LogIn;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import es.selambel.tiertweak.Activities.TierTableActivity;
-import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
+import es.selambel.tiertweak.model.DTOs.AUTHENTICATION.LoginUser;
+import es.selambel.tiertweak.model.Service.ConnectionService.ConnectionService;
+import es.selambel.tiertweak.model.Service.ConverterService.ConverterJSON;
 
 public class LoginActivity extends AppCompatActivity {
+    public static final int REQUEST_CODE = 800;
+    private final String FILE_NAME = "userLog";
+    private final String PREF_USER = "user";
+    private final String PREF_PASS = "pass";
     private ActivityLoginBinding b;
 
     @Override
@@ -22,11 +25,22 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         b = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
+
+        chargeLastUser();
+
+        //region Botones
+        b.btnLogIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tryToLogIn();
+            }
+        });
+
         b.btnNewAcc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(LoginActivity.this, NewAccActivity.class);
-                startActivityForResult(intent, 1);
+                startActivityForResult(intent, NewAccActivity.REQUEST_CODE);
             }
         });
 
@@ -34,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(LoginActivity.this, RememberPasswordActivity.class);
-                startActivityForResult(intent, 1);
+                startActivityForResult(intent, NewAccActivity.REQUEST_CODE);
             }
         });
 
@@ -42,9 +56,65 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
-                startActivityForResult(intent, 1);
+                startActivity(intent);
             }
         });
+        //endregion
 
     }
+
+    private void tryToLogIn() {
+        String email = b.etxtEMail.getText().toString();
+        String password = b.etxtPassword.getText().toString();
+        String json;
+        String token;
+
+        saveLastUser();
+        try {
+            json = ConverterJSON.toJSON(new LoginUser(email, password));
+        } catch (Exception e) {
+            Toast.makeText(this,"Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        ConnectionService connectionService = new ConnectionService();
+        try {
+            token = connectionService.postJSON(ConnectionService.API_URL_LOGIN, json);
+        } catch (Exception e) {
+            Toast.makeText(this,"Error accediendo a la BBDD", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        Toast.makeText(this,"Loggeado con exito!", Toast.LENGTH_LONG).show();
+        ConnectionService.TOKEN = token;
+        Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
+        startActivity(intent);
+    }
+
+
+    //region Guardar y cargar último usuario usado
+    private void saveLastUser() {
+        if (checkIfSameUser()) {
+            return;
+        }
+
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString(PREF_USER,b.etxtEMail.getText().toString());
+        editor.putString(PREF_PASS,b.etxtPassword.getText().toString());
+        editor.commit();
+    }
+
+    private void chargeLastUser()
+    {
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
+        b.etxtEMail.setText(sharedPreferences.getString(PREF_USER,""));
+        b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS,""));
+    }
+
+    private boolean checkIfSameUser(){
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
+        return b.etxtEMail.getText().toString().equals(sharedPreferences.getString(PREF_USER,""));
+    }
+    //endregion
 }

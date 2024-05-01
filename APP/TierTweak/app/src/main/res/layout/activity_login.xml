@@ -8,16 +8,11 @@
     tools:context=".Activities.LogIn.LoginActivity">
 
     <Button
-        android:id="@+id/btnCreateAcc"
+        android:id="@+id/btnLogIn"
         android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginStart="@dimen/sidesPadding"
-        android:layout_marginEnd="@dimen/sidesPadding"
-        android:backgroundTint="@color/red"
         android:text="@string/LOGlogIn"
-        android:textColor="@color/mainWhite"
-        android:textColorHint="@color/mainWhite"
-        android:textSize="20sp"
+        style="@style/RedButton"
         app:layout_constraintBottom_toTopOf="@+id/btnNewAcc"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
@@ -82,50 +77,25 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/textInputLayout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/sidesPadding"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="@dimen/sidesPadding"
-        android:background="@color/mainGray"
-        android:baselineAligned="false"
-        android:padding="7dp"
-        android:textAlignment="center"
-        android:textColorHint="@color/mainWhite"
-        app:cursorColor="@color/mainWhite"
-        app:hintTextColor="@color/mainWhite"
+        style="@style/FancyTextLayaout"
+        app:cursorColor="@color/red"
+        app:hintTextColor="@color/red"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView2">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etxtEMail"
-            android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:background="@null"
-            android:hint="@string/LOGhintEmail"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:textColor="@color/mainWhite"
-            android:textColorHighlight="@color/mainWhite"
-            android:textColorHint="@color/mainWhite"
-            android:textColorLink="@color/mainWhite" />
+            style="@style/FancyTextInput"
+            android:hint="@string/LOGhintEmail" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/textInputLayout2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/sidesPadding"
+        style="@style/FancyTextLayaout"
         android:layout_marginTop="25dp"
-        android:layout_marginEnd="@dimen/sidesPadding"
-        android:background="@color/mainGray"
-        android:baselineAligned="false"
-        android:padding="7dp"
-        android:textAlignment="center"
-        android:textColorHint="@color/mainWhite"
-        app:cursorColor="@color/mainWhite"
-        app:hintTextColor="@color/white"
+        app:cursorColor="@color/red"
+        app:hintTextColor="@color/red"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
@@ -136,17 +106,10 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etxtPassword"
-            android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:background="@null"
+            style="@style/FancyTextInput"
             android:hint="@string/LOGhintPassword"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
             android:password="true"
-            android:textColor="@color/mainWhite"
-            android:textColorHighlight="@color/mainWhite"
-            android:textColorHint="@color/mainWhite"
-            android:textColorLink="@color/mainWhite" />
+ />
     </com.google.android.material.textfield.TextInputLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

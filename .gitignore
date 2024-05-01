@@ -4,3 +4,6 @@ TierTweak/.idea/deploymentTargetDropDown.xml
 *.log
 API/TierTweak/logs/tier_tweak.log
 API/TierTweak/logs/tier_tweak.log
+API/TierTweak/logs/tier_tweak.log
+/API/TierTweak/logs
+*.log

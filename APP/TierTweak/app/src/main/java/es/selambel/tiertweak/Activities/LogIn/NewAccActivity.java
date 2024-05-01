@@ -10,20 +10,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.firestore.DocumentReference;
-import com.google.firebase.firestore.FirebaseFirestore;
-
-import java.util.HashMap;
-import java.util.Map;
-
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
 
 public class NewAccActivity extends AppCompatActivity {
+    public static final int REQUEST_CODE = 801;
     ActivityNewAccBinding b;
-    private FirebaseFirestore mfirestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,9 +28,6 @@ public class NewAccActivity extends AppCompatActivity {
         // Quita el nombre de la app del menú
         getSupportActionBar().setTitle("");
         //endregion
-
-        mfirestore = FirebaseFirestore.getInstance();
-
 
         b.btnCreateAcc.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -60,29 +49,7 @@ public class NewAccActivity extends AppCompatActivity {
         String email = b.etxtEMail.getText().toString();
         String passwd = b.etxtPassword.getText().toString();
 
-        sendToFirebase(name, surname, email, passwd);
 
-
-    }
-
-    private void sendToFirebase(String name, String surname, String email, String passwd) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("name", name);
-        map.put("surname", surname);
-        map.put("email", email);
-        map.put("passwd", passwd);
-        mfirestore.collection("user").add(map).addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
-            @Override
-            public void onSuccess(DocumentReference documentReference) {
-                Toast.makeText(getApplicationContext(), "Se ha creado correctamente", Toast.LENGTH_SHORT).show();
-                finish();
-            }
-        }).addOnFailureListener(new OnFailureListener() {
-            @Override
-            public void onFailure(@NonNull Exception e) {
-                Toast.makeText(getApplicationContext(), "Ha habido un error en la creación del usuario", Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
     private boolean checkValid() {

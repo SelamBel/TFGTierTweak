@@ -8,7 +8,7 @@
     <string name="drawerGoToLogIn">Log In</string>
     <string name="LOGhintEmail">EMail</string>
     <string name="LOGhintPassword">Password</string>
-    <string name="LOGforgotPassword">¿Can\'t remember your password</string>
+    <string name="LOGforgotPassword">Can\'t remember your password?</string>
     <string name="LOGlogIn">Log In</string>
     <string name="LOGnewAccount">Create account</string>
     <string name="LOGnoLogIn">Don\'t Log In</string>

@@ -19,6 +19,7 @@ import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 
 public class TierTableActivity extends AppCompatActivity {
+    public static final int REQUEST_CODE = 810;
 
     private AppBarConfiguration mAppBarConfiguration;
     private ActivityTierTableBinding binding;
