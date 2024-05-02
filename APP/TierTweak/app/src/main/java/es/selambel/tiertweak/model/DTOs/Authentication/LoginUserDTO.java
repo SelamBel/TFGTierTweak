@@ -1,10 +1,10 @@
-package es.selambel.tiertweak.model.DTOs.AUTHENTICATION;
+package es.selambel.tiertweak.model.DTOs.Authentication;
 
-public class LoginUser {
+public class LoginUserDTO {
     private String email;
     private String password;
 
-    public LoginUser(String email, String password) {
+    public LoginUserDTO(String email, String password) {
         this.email = email;
         this.password = password;
     }

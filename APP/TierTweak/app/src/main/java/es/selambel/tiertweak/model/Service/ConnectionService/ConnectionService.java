@@ -13,6 +13,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+
 public class ConnectionService implements IConnectionService {
 
     //region API URLs
@@ -34,11 +35,6 @@ public class ConnectionService implements IConnectionService {
                 URL url = new URL(ApiUrl);
                 HttpURLConnection con = (HttpURLConnection) url.openConnection();
                 con.setRequestMethod("GET");
-
-                int responseCode = con.getResponseCode();
-                if (responseCode >= 400) {
-                    throw new IOException("Error en la petición: " + responseCode);
-                }
 
                 return getResponse(con);
             }
@@ -66,11 +62,6 @@ public class ConnectionService implements IConnectionService {
                     wr.write(jsonBytes);
                 }
 
-                int responseCode = con.getResponseCode();
-                if (responseCode >= 400) {
-                    throw new IOException("Error en la petición: " + responseCode);
-                }
-
                 return getResponse(con);
             }
         });
@@ -79,13 +70,25 @@ public class ConnectionService implements IConnectionService {
     }
 
     private String getResponse(HttpURLConnection con) throws IOException {
-        BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+        BufferedReader in;
+        boolean success = con.getResponseCode() < 400;
+
+        if (success) {
+            in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+        } else {
+            in = new BufferedReader(new InputStreamReader(con.getErrorStream()));
+        }
+
         String inputLine;
         StringBuilder response = new StringBuilder();
         while ((inputLine = in.readLine()) != null) {
             response.append(inputLine);
         }
         in.close();
+
+        if (!success) {
+            throw new IOException(response.toString());
+        }
 
         return response.toString();
     }

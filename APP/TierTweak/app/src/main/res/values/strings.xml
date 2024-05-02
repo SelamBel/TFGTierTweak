@@ -47,5 +47,6 @@
     <string name="RemPassText">Se te enviará un correo con instrucciones para recuperar tu cuenta</string>
     <string name="RemPassHintEmail">Correo</string>
     <string name="RemPassButton">Recuperar</string>
+    <string name="LOGloggedMessage">Se ha loggeado correctamente</string>
 
 </resources>

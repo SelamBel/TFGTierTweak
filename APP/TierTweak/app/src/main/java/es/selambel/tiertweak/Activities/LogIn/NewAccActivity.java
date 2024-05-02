@@ -3,6 +3,7 @@ package es.selambel.tiertweak.Activities.LogIn;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -10,8 +11,18 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+
+import es.selambel.tiertweak.Exceptions.ExceptionManager;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
+import es.selambel.tiertweak.model.DTOs.Authentication.SignupUserDTO;
+import es.selambel.tiertweak.model.Service.ConnectionService.ConnectionService;
+import es.selambel.tiertweak.model.Service.ConverterService.ConverterJSON;
 
 public class NewAccActivity extends AppCompatActivity {
     public static final int REQUEST_CODE = 801;
@@ -39,8 +50,20 @@ public class NewAccActivity extends AppCompatActivity {
     }
 
     private void startCreation() {
-        if (!checkValid()) {
-            Toast.makeText(this, "ERROR. NO VALIDO", Toast.LENGTH_SHORT).show();
+        int check = checkValid();
+
+        if (check == -1) {
+            Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (check == -2) {
+            Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (check == -3) {
+            Toast.makeText(this, "Formato de email no valido", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -48,22 +71,53 @@ public class NewAccActivity extends AppCompatActivity {
         String surname = b.etxtSurname.getText().toString();
         String email = b.etxtEMail.getText().toString();
         String passwd = b.etxtPassword.getText().toString();
+        List<Long> roleIds = new ArrayList<>();
+        roleIds.add(1L);
+        String json;
+        String respuesta = null;
 
+        try {
+            json = ConverterJSON.toJSON(new SignupUserDTO(name, surname, email, passwd, roleIds));
+        } catch (Exception e) {
+            Toast.makeText(this, "Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
+            return;
+        }
 
+        ConnectionService connectionService = new ConnectionService();
+        try {
+            respuesta = ConverterJSON.getMessage(connectionService.postJSON(ConnectionService.API_URL_REGISTER, json));
+        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
+            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        Toast.makeText(this, respuesta, Toast.LENGTH_LONG).show();
+        Intent resultIntent = new Intent();
+        resultIntent.putExtra("email", email);
+        resultIntent.putExtra("password", passwd);
+        setResult(RESULT_OK, resultIntent);
+        finish();
     }
 
-    private boolean checkValid() {
+    private int checkValid() {
         // Todos los campos rellenados
-        if (b.etxtName.getText().toString().isEmpty() || b.etxtSurname.getText().toString().isEmpty() || b.etxtEMail.getText().toString().isEmpty() || b.etxtPassword.getText().toString().isEmpty() || b.etxtConfPassword.getText().toString().isEmpty()){
-            return false;
+        if (b.etxtName.getText().toString().isEmpty() || b.etxtSurname.getText().toString().isEmpty() || b.etxtEMail.getText().toString().isEmpty() || b.etxtPassword.getText().toString().isEmpty() || b.etxtConfPassword.getText().toString().isEmpty()) {
+            return -1;
         }
 
         // Ambas contraseñas son iguales
-        if (!b.etxtPassword.getText().toString().equals(b.etxtConfPassword.getText().toString())){
-            return false;
+        if (!b.etxtPassword.getText().toString().equals(b.etxtConfPassword.getText().toString())) {
+            return -2;
         }
 
-        return true;
+        // TODO CHECKEAR QUE FUNCIONE
+        // Email valido
+        String regex = "^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9]+.[a-zA-Z]+$";
+        if (b.etxtEMail.toString().matches(regex)) {
+            return -3;
+        }
+
+        return 0;
     }
 
 

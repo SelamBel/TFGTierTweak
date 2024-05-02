@@ -13,4 +13,8 @@ public class ConverterJSON {
     public static <T> String toJSON(T objeto) throws JsonProcessingException {
         return objectMapper.writeValueAsString(objeto);
     }
+
+    public static String getMessage(String json) throws JsonProcessingException {
+        return objectMapper.readTree(json).get("message").asText();
+    }
 }

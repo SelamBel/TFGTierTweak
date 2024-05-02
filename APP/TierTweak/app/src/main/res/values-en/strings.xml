@@ -23,4 +23,5 @@
     <string name="RemPassText">We will send an email with instructions to recover your account.</string>
     <string name="RemPassHintEmail">EMail</string>
     <string name="RemPassButton">Recover</string>
+    <string name="LOGloggedMessage">You\'ve logged correctly</string>
 </resources>

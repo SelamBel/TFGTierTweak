@@ -1,19 +1,26 @@
 package es.selambel.tiertweak.Activities.LogIn;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
+import java.util.concurrent.ExecutionException;
+
 import es.selambel.tiertweak.Activities.TierTableActivity;
+import es.selambel.tiertweak.Exceptions.ExceptionManager;
+import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
-import es.selambel.tiertweak.model.DTOs.AUTHENTICATION.LoginUser;
+import es.selambel.tiertweak.model.DTOs.Authentication.LoginUserDTO;
 import es.selambel.tiertweak.model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.model.Service.ConverterService.ConverterJSON;
 
 public class LoginActivity extends AppCompatActivity {
+    // TODO Cuando no está encendida la api, revienta la app
     public static final int REQUEST_CODE = 800;
     private final String FILE_NAME = "userLog";
     private final String PREF_USER = "user";
@@ -71,21 +78,22 @@ public class LoginActivity extends AppCompatActivity {
 
         saveLastUser();
         try {
-            json = ConverterJSON.toJSON(new LoginUser(email, password));
+            json = ConverterJSON.toJSON(new LoginUserDTO(email, password));
         } catch (Exception e) {
-            Toast.makeText(this,"Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
             return;
         }
 
         ConnectionService connectionService = new ConnectionService();
         try {
             token = connectionService.postJSON(ConnectionService.API_URL_LOGIN, json);
-        } catch (Exception e) {
-            Toast.makeText(this,"Error accediendo a la BBDD", Toast.LENGTH_LONG).show();
+        } catch (ExecutionException | InterruptedException e) {
+            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
             return;
         }
 
-        Toast.makeText(this,"Loggeado con exito!", Toast.LENGTH_LONG).show();
+        String loggedMessage = getResources().getString(R.string.LOGloggedMessage);
+        Toast.makeText(this, loggedMessage, Toast.LENGTH_LONG).show();
         ConnectionService.TOKEN = token;
         Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
         startActivity(intent);
@@ -98,23 +106,35 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(PREF_USER,b.etxtEMail.getText().toString());
-        editor.putString(PREF_PASS,b.etxtPassword.getText().toString());
+        editor.putString(PREF_USER, b.etxtEMail.getText().toString());
+        editor.putString(PREF_PASS, b.etxtPassword.getText().toString());
         editor.commit();
     }
 
-    private void chargeLastUser()
-    {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
-        b.etxtEMail.setText(sharedPreferences.getString(PREF_USER,""));
-        b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS,""));
+    private void chargeLastUser() {
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+        b.etxtEMail.setText(sharedPreferences.getString(PREF_USER, ""));
+        b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS, ""));
     }
 
-    private boolean checkIfSameUser(){
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME,MODE_PRIVATE);
-        return b.etxtEMail.getText().toString().equals(sharedPreferences.getString(PREF_USER,""));
+    private boolean checkIfSameUser() {
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+        return b.etxtEMail.getText().toString().equals(sharedPreferences.getString(PREF_USER, ""));
     }
     //endregion
+
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == NewAccActivity.REQUEST_CODE && resultCode == RESULT_OK) {
+            String email = data.getStringExtra("email");
+            String password = data.getStringExtra("password");
+
+            b.etxtEMail.setText(email);
+            b.etxtPassword.setText(password);
+        }
+    }
 }
