@@ -20,9 +20,9 @@ import java.util.concurrent.ExecutionException;
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
-import es.selambel.tiertweak.model.DTOs.Authentication.SignupUserDTO;
-import es.selambel.tiertweak.model.Service.ConnectionService.ConnectionService;
-import es.selambel.tiertweak.model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.DTOs.Authentication.SignupUserDTO;
+import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
+import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 
 public class NewAccActivity extends AppCompatActivity {
     public static final int REQUEST_CODE = 801;
@@ -110,10 +110,9 @@ public class NewAccActivity extends AppCompatActivity {
             return -2;
         }
 
-        // TODO CHECKEAR QUE FUNCIONE
         // Email valido
         String regex = "^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9]+.[a-zA-Z]+$";
-        if (b.etxtEMail.toString().matches(regex)) {
+        if (!b.etxtEMail.getText().toString().matches(regex)) {
             return -3;
         }
 
@@ -126,7 +125,7 @@ public class NewAccActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.optional_menu, menu);
+        inflater.inflate(R.menu.go_back_menu, menu);
         return true;
     }
 

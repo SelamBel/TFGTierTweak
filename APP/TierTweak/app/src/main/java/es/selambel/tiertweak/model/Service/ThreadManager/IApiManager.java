@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.Service.ThreadManager;
+package es.selambel.tiertweak.Model.Service.ThreadManager;
 
 public interface IApiManager {
 }

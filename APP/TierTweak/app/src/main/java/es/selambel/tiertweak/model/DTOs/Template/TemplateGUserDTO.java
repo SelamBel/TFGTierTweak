@@ -1,11 +1,11 @@
-package es.selambel.tiertweak.model.DTOs.Template;
+package es.selambel.tiertweak.Model.DTOs.Template;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import es.selambel.tiertweak.model.DTOs.Field.FieldGUserDTO;
-import es.selambel.tiertweak.model.DTOs.Tier.TierGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.Field.FieldGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.Tier.TierGUserDTO;
 
 public class TemplateGUserDTO implements Serializable {
 

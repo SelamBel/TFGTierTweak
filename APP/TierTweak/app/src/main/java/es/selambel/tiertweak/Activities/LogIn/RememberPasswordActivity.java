@@ -34,7 +34,7 @@ public class RememberPasswordActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.optional_menu, menu);
+        inflater.inflate(R.menu.go_back_menu, menu);
         return true;
     }
     // Las opciones del menú superior

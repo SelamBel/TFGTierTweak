@@ -1,11 +1,11 @@
-package es.selambel.tiertweak.model.DTOs.User;
+package es.selambel.tiertweak.Model.DTOs.User;
 
 import java.io.Serializable;
 import java.util.List;
 
-import es.selambel.tiertweak.model.DTOs.Role.RoleGUserDTO;
-import es.selambel.tiertweak.model.DTOs.Template.TemplateGUserDTO;
-import es.selambel.tiertweak.model.DTOs.Tier.TierGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.Role.RoleGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.Template.TemplateGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.Tier.TierGUserDTO;
 
 public class UserGUserDTO implements Serializable {
     private String name;

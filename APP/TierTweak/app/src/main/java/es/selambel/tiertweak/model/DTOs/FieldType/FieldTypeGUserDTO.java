@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.DTOs.FieldType;
+package es.selambel.tiertweak.Model.DTOs.FieldType;
 
 import java.io.Serializable;
 

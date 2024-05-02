@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.Service.ConverterService;
+package es.selambel.tiertweak.Model.Service.ConverterService;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

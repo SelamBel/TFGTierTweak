@@ -1,8 +1,8 @@
-package es.selambel.tiertweak.model.Service.UserService;
+package es.selambel.tiertweak.Model.Service.UserService;
 
 import java.util.List;
 
-import es.selambel.tiertweak.model.Entity.User;
+import es.selambel.tiertweak.Model.Entity.User;
 
 public class UserService implements IUserService{
     @Override

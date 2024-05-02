@@ -9,10 +9,10 @@
 
     <Button
         android:id="@+id/btnLogIn"
+        style="@style/RedButton"
         android:layout_width="0dp"
         android:layout_height="60dp"
         android:text="@string/LOGlogIn"
-        style="@style/RedButton"
         app:layout_constraintBottom_toTopOf="@+id/btnNewAcc"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"

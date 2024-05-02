@@ -1,8 +1,6 @@
-package es.selambel.tiertweak.model.Service.ConnectionService;
+package es.selambel.tiertweak.Model.Service.ConnectionService;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
 import java.util.concurrent.ExecutionException;
 
 public interface IConnectionService {

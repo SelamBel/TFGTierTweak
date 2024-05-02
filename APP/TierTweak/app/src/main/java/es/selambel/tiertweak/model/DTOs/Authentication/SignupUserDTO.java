@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.DTOs.Authentication;
+package es.selambel.tiertweak.Model.DTOs.Authentication;
 
 import java.util.List;
 

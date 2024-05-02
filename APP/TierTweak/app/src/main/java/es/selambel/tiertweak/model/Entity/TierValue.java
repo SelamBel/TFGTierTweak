@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.Entity;
+package es.selambel.tiertweak.Model.Entity;
 
 public class TierValue {
     private Long id;

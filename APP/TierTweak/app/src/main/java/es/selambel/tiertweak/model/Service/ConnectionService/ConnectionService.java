@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.Service.ConnectionService;
+package es.selambel.tiertweak.Model.Service.ConnectionService;
 
 import java.io.BufferedReader;
 import java.io.DataOutputStream;

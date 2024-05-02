@@ -15,9 +15,9 @@ import es.selambel.tiertweak.Activities.TierTableActivity;
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
-import es.selambel.tiertweak.model.DTOs.Authentication.LoginUserDTO;
-import es.selambel.tiertweak.model.Service.ConnectionService.ConnectionService;
-import es.selambel.tiertweak.model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.DTOs.Authentication.LoginUserDTO;
+import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
+import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 
 public class LoginActivity extends AppCompatActivity {
     // TODO Cuando no está encendida la api, revienta la app

@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.model.DTOs.Role;
+package es.selambel.tiertweak.Model.DTOs.Role;
 
 import java.io.Serializable;
 
