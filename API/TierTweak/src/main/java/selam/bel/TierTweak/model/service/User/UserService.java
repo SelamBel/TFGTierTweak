@@ -25,8 +25,8 @@ public class UserService implements IUserService{
     }
 
     @Override
-    public Optional<User> findByEmail(String email) {
-        return userRepository.findUserByEmail(email);
+    public User findByEmail(String email) {
+        return userRepository.findUserByEmail(email).orElseThrow( () -> new UserNotFoundException(email));
     }
 
     @Override

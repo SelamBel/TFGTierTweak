@@ -49,8 +49,7 @@ public class SecurityConfig
 
     @Bean
     UserDetailsService userDetailsService() {
-        return username -> userService.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return username -> userService.findByEmail(username);
     }
 
     @Bean

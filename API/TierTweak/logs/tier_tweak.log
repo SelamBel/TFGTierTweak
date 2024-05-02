@@ -337,3 +337,578 @@
 2024-05-02 10:43:36.939 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
 2024-05-02 10:43:36.987 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
 2024-05-02 10:43:36.998 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.565 seconds (process running for 8.521)
+2024-05-02 10:58:02.948 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 10:58:02.948 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 10:58:02.950 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 2 ms
+2024-05-02 10:58:03.356 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:03.386 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 10:58:03.478 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:03.654 [http-nio-8080-exec-2] ERROR s.b.T.security.JwtAuthEntryPoint.commence - Unauthorized error: Full authentication is required to access this resource
+2024-05-02 10:58:23.712 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:23.713 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 10:58:23.798 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:23.909 [http-nio-8080-exec-4] ERROR s.b.T.security.JwtAuthEntryPoint.commence - Unauthorized error: Full authentication is required to access this resource
+2024-05-02 10:58:31.503 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:31.504 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 10:58:31.592 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 10:58:47.320 [http-nio-8080-exec-6] ERROR s.b.T.security.JwtAuthEntryPoint.commence - Unauthorized error: Full authentication is required to access this resource
+2024-05-02 11:03:55.848 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:03:55.850 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:03:55.935 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:03:56.041 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:03:56.043 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:03:56.064 [http-nio-8080-exec-9] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver.logException - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2024-05-02 11:11:20.098 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:11:20.100 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:11:20.185 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:11:20.382 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:11:20.383 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:11:20.387 [http-nio-8080-exec-2] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver.logException - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2024-05-02 11:11:56.406 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:11:56.408 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:11:56.493 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:12:02.639 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:12:02.641 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:12:02.646 [http-nio-8080-exec-5] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver.logException - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2024-05-02 11:15:07.893 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:07.895 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:07.980 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:08.048 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:08.049 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:08.067 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:15:08.068 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:08.080 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:15:08.083 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:15:24.640 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:24.641 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:24.727 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:28.317 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:28.319 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:28.325 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:15:28.327 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:28.328 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:15:28.329 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:15:54.261 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:54.263 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:54.356 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:57.594 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:15:57.595 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:57.602 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:15:57.603 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:15:57.605 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:15:57.606 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:16:35.577 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:16:35.582 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 11:16:35.585 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 11:16:41.601 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 10052 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 11:16:41.604 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 11:16:41.653 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 11:16:41.654 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 11:16:42.754 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 11:16:42.840 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 78 ms. Found 7 JPA repository interfaces.
+2024-05-02 11:16:43.605 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 11:16:43.619 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 11:16:43.619 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 11:16:43.702 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 11:16:43.703 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 2049 ms
+2024-05-02 11:16:43.874 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 11:16:44.000 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 11:16:44.082 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 11:16:44.131 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 11:16:44.892 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 11:16:44.932 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 11:16:45.027 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@3e9c3f98
+2024-05-02 11:16:45.029 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 11:16:46.440 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 11:16:46.506 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:16:47.944 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1f8a8c8c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5ab31f83, org.springframework.security.web.context.SecurityContextHolderFilter@32ada31f, org.springframework.security.web.header.HeaderWriterFilter@79a3c603, org.springframework.security.web.authentication.logout.LogoutFilter@50db2f99, selam.bel.TierTweak.security.JwtAuthenticationFilter@369aa148, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@36686101, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@110beac4, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7f360a2a, org.springframework.security.web.session.SessionManagementFilter@508bbcca, org.springframework.security.web.access.ExceptionTranslationFilter@39e19c12, org.springframework.security.web.access.intercept.AuthorizationFilter@221cec02]
+2024-05-02 11:16:48.443 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 11:16:48.490 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 11:16:48.501 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.557 seconds (process running for 8.452)
+2024-05-02 11:20:11.087 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 11:20:11.088 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 11:20:11.090 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 2 ms
+2024-05-02 11:20:11.444 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:20:11.470 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:20:11.561 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:20:18.365 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:20:18.366 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:20:18.395 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:20:18.396 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:20:18.405 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:20:18.406 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:20:59.874 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:20:59.875 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:20:59.960 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:21:01.691 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:21:01.692 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:21:01.699 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:21:01.701 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:21:01.702 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:21:01.704 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:22:24.775 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener.onApplicationEvent - Restarting due to 3 class path changes (0 additions, 3 deletions, 0 modifications)
+2024-05-02 11:22:24.791 [Thread-5] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:22:24.795 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 11:22:24.799 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 11:22:24.929 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 10052 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 11:22:24.929 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 11:22:25.297 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 11:22:25.331 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 33 ms. Found 7 JPA repository interfaces.
+2024-05-02 11:22:25.541 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 11:22:25.543 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 11:22:25.543 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 11:22:25.588 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 11:22:25.589 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 657 ms
+2024-05-02 11:22:25.708 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 11:22:25.779 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 11:22:25.784 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 11:22:25.844 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 11:22:25.847 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-2 - Starting...
+2024-05-02 11:22:25.853 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-2 - Added connection org.mariadb.jdbc.Connection@2367ab0a
+2024-05-02 11:22:25.853 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-2 - Start completed.
+2024-05-02 11:22:26.109 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 11:22:26.155 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:22:27.070 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@26c2c436, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e7c0c54, org.springframework.security.web.context.SecurityContextHolderFilter@5380e2c2, org.springframework.security.web.header.HeaderWriterFilter@5cac45f0, org.springframework.security.web.authentication.logout.LogoutFilter@6db6ba00, selam.bel.TierTweak.security.JwtAuthenticationFilter@6987ed4, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@f11e700, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@312ca0d7, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@68bf273b, org.springframework.security.web.session.SessionManagementFilter@59ea2753, org.springframework.security.web.access.ExceptionTranslationFilter@2ede4270, org.springframework.security.web.access.intercept.AuthorizationFilter@39e1563d]
+2024-05-02 11:22:27.519 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 11:22:27.544 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 11:22:27.550 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 2.67 seconds (process running for 347.502)
+2024-05-02 11:22:27.555 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener.onApplicationEvent - Condition evaluation unchanged
+2024-05-02 11:23:06.341 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:23:06.343 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-2 - Shutdown initiated...
+2024-05-02 11:23:06.345 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-2 - Shutdown completed.
+2024-05-02 11:33:50.752 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 116408 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 11:33:50.754 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 11:33:50.800 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 11:33:50.800 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 11:33:52.167 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 11:33:52.253 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 77 ms. Found 7 JPA repository interfaces.
+2024-05-02 11:33:53.071 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 11:33:53.086 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 11:33:53.087 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 11:33:53.162 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 11:33:53.163 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 2361 ms
+2024-05-02 11:33:53.349 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 11:33:53.477 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 11:33:53.557 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 11:33:53.602 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 11:33:54.372 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 11:33:54.406 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 11:33:54.502 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@4835c1aa
+2024-05-02 11:33:54.504 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 11:33:55.869 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 11:33:55.938 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:33:57.398 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3b5e7a3d, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1002e0f8, org.springframework.security.web.context.SecurityContextHolderFilter@124c8433, org.springframework.security.web.header.HeaderWriterFilter@7062737a, org.springframework.security.web.authentication.logout.LogoutFilter@48f4d4a2, selam.bel.TierTweak.security.JwtAuthenticationFilter@2659690d, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4d990ea3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@211c7e79, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5684af0b, org.springframework.security.web.session.SessionManagementFilter@23570ea3, org.springframework.security.web.access.ExceptionTranslationFilter@3f861af7, org.springframework.security.web.access.intercept.AuthorizationFilter@525ca44]
+2024-05-02 11:33:57.889 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 11:33:57.938 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 11:33:57.949 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.773 seconds (process running for 9.606)
+2024-05-02 11:34:04.763 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 11:34:04.763 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 11:34:04.764 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 1 ms
+2024-05-02 11:34:05.119 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:34:05.144 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:34:05.237 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:34:06.830 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:34:06.831 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:34:06.860 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 11:34:06.861 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:34:06.871 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:34:06.872 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:42:14.829 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:42:14.833 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 11:42:14.837 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 11:47:38.138 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 117072 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 11:47:38.140 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 11:47:38.186 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 11:47:38.186 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 11:47:39.224 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 11:47:39.301 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 70 ms. Found 7 JPA repository interfaces.
+2024-05-02 11:47:40.019 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 11:47:40.032 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 11:47:40.032 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 11:47:40.107 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 11:47:40.109 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 1922 ms
+2024-05-02 11:47:40.264 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 11:47:40.384 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 11:47:40.452 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 11:47:40.491 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 11:47:41.176 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 11:47:41.210 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 11:47:41.301 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@6424a366
+2024-05-02 11:47:41.303 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 11:47:42.595 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 11:47:42.668 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:47:44.241 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5585a2da, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@42a24715, org.springframework.security.web.context.SecurityContextHolderFilter@4802c1d9, org.springframework.security.web.header.HeaderWriterFilter@6691b677, org.springframework.security.web.authentication.logout.LogoutFilter@26becefb, selam.bel.TierTweak.security.JwtAuthenticationFilter@bed3030, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@785e8cc, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@23140b69, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4b358c66, org.springframework.security.web.session.SessionManagementFilter@6ab51b7f, org.springframework.security.web.access.ExceptionTranslationFilter@7416693f, org.springframework.security.web.access.intercept.AuthorizationFilter@79cddfa0]
+2024-05-02 11:47:44.744 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 11:47:44.791 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 11:47:44.802 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.215 seconds (process running for 8.093)
+2024-05-02 11:48:28.227 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 11:48:28.228 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 11:48:28.230 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 2 ms
+2024-05-02 11:48:28.616 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:48:28.625 [http-nio-8080-exec-2] ERROR s.b.T.security.JwtAuthEntryPoint.commence - Unauthorized error: No se ha encontrado el usuario con el mail: sel@mail.com
+2024-05-02 11:48:42.994 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:48:43.019 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:48:43.109 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:48:56.921 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:48:56.923 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:48:56.950 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:48:56.952 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:48:56.963 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:48:56.964 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 11:53:30.517 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:53:30.519 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:53:30.604 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:53:33.043 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:53:33.044 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:53:33.071 [http-nio-8080-exec-7] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver.logException - Resolved [org.springframework.data.rest.webmvc.ResourceNotFoundException: EntityRepresentationModel not found]
+2024-05-02 11:57:00.934 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:57:00.938 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 11:57:00.942 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 11:57:04.355 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 117432 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 11:57:04.357 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 11:57:04.404 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 11:57:04.404 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 11:57:05.432 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 11:57:05.513 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 73 ms. Found 7 JPA repository interfaces.
+2024-05-02 11:57:06.265 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 11:57:06.278 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 11:57:06.279 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 11:57:06.357 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 11:57:06.358 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 1953 ms
+2024-05-02 11:57:06.520 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 11:57:06.640 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 11:57:06.708 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 11:57:06.749 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 11:57:07.456 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 11:57:07.487 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 11:57:07.577 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@73ee09bc
+2024-05-02 11:57:07.580 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 11:57:08.889 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 11:57:08.957 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 11:57:10.393 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2f4958ad, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1e0c38ba, org.springframework.security.web.context.SecurityContextHolderFilter@38f2d74a, org.springframework.security.web.header.HeaderWriterFilter@1b76e97b, org.springframework.security.web.authentication.logout.LogoutFilter@62047318, selam.bel.TierTweak.security.JwtAuthenticationFilter@5df10553, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2b7d3912, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@37d4ceca, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7d4d7e21, org.springframework.security.web.session.SessionManagementFilter@411de0e7, org.springframework.security.web.access.ExceptionTranslationFilter@83d931, org.springframework.security.web.access.intercept.AuthorizationFilter@4ebfe96f]
+2024-05-02 11:57:10.883 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 11:57:10.932 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 11:57:10.943 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.152 seconds (process running for 8.344)
+2024-05-02 11:59:21.452 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 11:59:21.452 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 11:59:21.454 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 2 ms
+2024-05-02 11:59:21.665 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:59:21.690 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:59:21.742 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 11:59:21.743 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 11:59:21.775 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 11:59:21.777 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:00:02.591 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:02.592 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:02.603 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:02.606 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:02.608 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:00:02.610 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:00:32.116 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:32.118 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:32.204 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:36.436 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:36.438 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:36.454 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 12:00:36.456 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:36.459 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:00:36.461 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:00:42.927 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:00:42.928 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:42.934 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0
+2024-05-02 12:00:42.935 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:00:42.937 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:00:42.937 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:01:25.355 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:01:25.357 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:01:25.442 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:04:25.144 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:04:25.146 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:04:25.232 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:05:03.643 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:05:03.644 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:05:03.729 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:05:59.202 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:05:59.204 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:05:59.288 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:06:01.266 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:06:01.267 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:06:01.273 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:06:01.274 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:06:01.275 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:06:01.276 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:07:30.431 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:07:30.432 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:07:30.518 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:07:33.501 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:07:33.502 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:07:33.508 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:07:33.509 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`nombre` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:07:33.511 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:07:33.511 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:10:04.032 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener.onApplicationEvent - Restarting due to 2 class path changes (0 additions, 2 deletions, 0 modifications)
+2024-05-02 12:10:04.046 [Thread-5] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 12:10:04.050 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 12:10:04.053 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 12:10:04.180 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 117432 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 12:10:04.181 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 12:10:04.561 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 12:10:04.578 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext.refresh - Exception encountered during context initialization - cancelling refresh attempt: java.lang.TypeNotPresentException: Type selam.bel.TierTweak.model.entity.Role not present
+2024-05-02 12:10:04.583 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger.logMessage - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2024-05-02 12:10:04.608 [restartedMain] ERROR o.s.boot.SpringApplication.reportFailure - Application run failed
+java.lang.TypeNotPresentException: Type selam.bel.TierTweak.model.entity.Role not present
+	at java.base/sun.reflect.generics.factory.CoreReflectionFactory.makeNamedType(CoreReflectionFactory.java:117)
+	at java.base/sun.reflect.generics.visitor.Reifier.visitClassTypeSignature(Reifier.java:125)
+	at java.base/sun.reflect.generics.tree.ClassTypeSignature.accept(ClassTypeSignature.java:49)
+	at java.base/sun.reflect.generics.visitor.Reifier.reifyTypeArguments(Reifier.java:68)
+	at java.base/sun.reflect.generics.visitor.Reifier.visitClassTypeSignature(Reifier.java:138)
+	at java.base/sun.reflect.generics.tree.ClassTypeSignature.accept(ClassTypeSignature.java:49)
+	at java.base/sun.reflect.generics.repository.ClassRepository.computeSuperInterfaces(ClassRepository.java:117)
+	at java.base/sun.reflect.generics.repository.ClassRepository.getSuperInterfaces(ClassRepository.java:95)
+	at java.base/java.lang.Class.getGenericInterfaces(Class.java:1296)
+	at org.springframework.core.ResolvableType.getInterfaces(ResolvableType.java:517)
+	at org.springframework.core.ResolvableType.as(ResolvableType.java:465)
+	at org.springframework.data.util.TypeDiscoverer.getSuperTypeInformation(TypeDiscoverer.java:256)
+	at org.springframework.data.util.ClassTypeInformation.getSuperTypeInformation(ClassTypeInformation.java:36)
+	at org.springframework.data.util.TypeInformation.getRequiredSuperTypeInformation(TypeInformation.java:327)
+	at org.springframework.data.repository.core.support.DefaultRepositoryMetadata.<init>(DefaultRepositoryMetadata.java:55)
+	at org.springframework.data.repository.core.support.AbstractRepositoryMetadata.getMetadata(AbstractRepositoryMetadata.java:77)
+	at org.springframework.data.repository.config.RepositoryConfigurationExtensionSupport.getRepositoryConfigurations(RepositoryConfigurationExtensionSupport.java:91)
+	at org.springframework.data.repository.config.RepositoryConfigurationDelegate.registerRepositoriesIn(RepositoryConfigurationDelegate.java:168)
+	at org.springframework.boot.autoconfigure.data.AbstractRepositoryConfigurationSourceSupport.registerBeanDefinitions(AbstractRepositoryConfigurationSourceSupport.java:62)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.lambda$loadBeanDefinitionsFromRegistrars$1(ConfigurationClassBeanDefinitionReader.java:376)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsFromRegistrars(ConfigurationClassBeanDefinitionReader.java:375)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:148)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:428)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:289)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
+	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:788)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:606)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at selam.bel.TierTweak.TierTweakApplication.main(TierTweakApplication.java:16)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: java.lang.ClassNotFoundException: selam.bel.TierTweak.model.entity.Role
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at java.base/sun.reflect.generics.factory.CoreReflectionFactory.makeNamedType(CoreReflectionFactory.java:114)
+	... 39 common frames omitted
+2024-05-02 12:10:06.135 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 117432 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 12:10:06.135 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 12:10:06.609 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 12:10:06.630 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext.refresh - Exception encountered during context initialization - cancelling refresh attempt: java.lang.TypeNotPresentException: Type selam.bel.TierTweak.model.entity.User not present
+2024-05-02 12:10:06.633 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger.logMessage - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2024-05-02 12:10:06.637 [restartedMain] ERROR o.s.boot.SpringApplication.reportFailure - Application run failed
+java.lang.TypeNotPresentException: Type selam.bel.TierTweak.model.entity.User not present
+	at java.base/sun.reflect.generics.factory.CoreReflectionFactory.makeNamedType(CoreReflectionFactory.java:117)
+	at java.base/sun.reflect.generics.visitor.Reifier.visitClassTypeSignature(Reifier.java:125)
+	at java.base/sun.reflect.generics.tree.ClassTypeSignature.accept(ClassTypeSignature.java:49)
+	at java.base/sun.reflect.generics.visitor.Reifier.reifyTypeArguments(Reifier.java:68)
+	at java.base/sun.reflect.generics.visitor.Reifier.visitClassTypeSignature(Reifier.java:138)
+	at java.base/sun.reflect.generics.tree.ClassTypeSignature.accept(ClassTypeSignature.java:49)
+	at java.base/sun.reflect.generics.repository.ClassRepository.computeSuperInterfaces(ClassRepository.java:117)
+	at java.base/sun.reflect.generics.repository.ClassRepository.getSuperInterfaces(ClassRepository.java:95)
+	at java.base/java.lang.Class.getGenericInterfaces(Class.java:1296)
+	at org.springframework.core.ResolvableType.getInterfaces(ResolvableType.java:517)
+	at org.springframework.core.ResolvableType.as(ResolvableType.java:465)
+	at org.springframework.data.util.TypeDiscoverer.getSuperTypeInformation(TypeDiscoverer.java:256)
+	at org.springframework.data.util.ClassTypeInformation.getSuperTypeInformation(ClassTypeInformation.java:36)
+	at org.springframework.data.util.TypeInformation.getRequiredSuperTypeInformation(TypeInformation.java:327)
+	at org.springframework.data.repository.core.support.DefaultRepositoryMetadata.<init>(DefaultRepositoryMetadata.java:55)
+	at org.springframework.data.repository.core.support.AbstractRepositoryMetadata.getMetadata(AbstractRepositoryMetadata.java:77)
+	at org.springframework.data.repository.config.RepositoryConfigurationExtensionSupport.getRepositoryConfigurations(RepositoryConfigurationExtensionSupport.java:91)
+	at org.springframework.data.repository.config.RepositoryConfigurationDelegate.registerRepositoriesIn(RepositoryConfigurationDelegate.java:168)
+	at org.springframework.boot.autoconfigure.data.AbstractRepositoryConfigurationSourceSupport.registerBeanDefinitions(AbstractRepositoryConfigurationSourceSupport.java:62)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.lambda$loadBeanDefinitionsFromRegistrars$1(ConfigurationClassBeanDefinitionReader.java:376)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:986)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsFromRegistrars(ConfigurationClassBeanDefinitionReader.java:375)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:148)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:428)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:289)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
+	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:788)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:606)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at selam.bel.TierTweak.TierTweakApplication.main(TierTweakApplication.java:16)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: java.lang.ClassNotFoundException: selam.bel.TierTweak.model.entity.User
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at java.base/sun.reflect.generics.factory.CoreReflectionFactory.makeNamedType(CoreReflectionFactory.java:114)
+	... 39 common frames omitted
+2024-05-02 12:10:33.733 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 115196 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 12:10:33.736 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 12:10:33.783 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 12:10:33.783 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 12:10:34.782 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 12:10:34.864 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 74 ms. Found 7 JPA repository interfaces.
+2024-05-02 12:10:35.582 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 12:10:35.595 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 12:10:35.595 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 12:10:35.670 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 12:10:35.671 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 1887 ms
+2024-05-02 12:10:35.828 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 12:10:35.951 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 12:10:36.015 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 12:10:36.055 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 12:10:36.746 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 12:10:36.777 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 12:10:36.870 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@33262392
+2024-05-02 12:10:36.872 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 12:10:38.166 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 12:10:38.215 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `role` add column `role_name` varchar(255) not null
+2024-05-02 12:10:38.233 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `role` drop index if exists UK_iubw515ff0ugtm28p8g3myt0h
+2024-05-02 12:10:38.235 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `role` add constraint UK_iubw515ff0ugtm28p8g3myt0h unique (`role_name`)
+2024-05-02 12:10:38.245 [restartedMain] WARN  o.m.jdbc.message.server.ErrorPacket.warn - Error: 1062-23000: Duplicate entry '' for key 'UK_iubw515ff0ugtm28p8g3myt0h'
+2024-05-02 12:10:38.262 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 12:10:39.653 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@429b4667, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@719e4993, org.springframework.security.web.context.SecurityContextHolderFilter@2bb83e65, org.springframework.security.web.header.HeaderWriterFilter@7529c7f2, org.springframework.security.web.authentication.logout.LogoutFilter@1b5dcfc9, selam.bel.TierTweak.security.JwtAuthenticationFilter@4cf735f9, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@52df154f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@207d196c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1fa53985, org.springframework.security.web.session.SessionManagementFilter@28bac26a, org.springframework.security.web.access.ExceptionTranslationFilter@5d085cbd, org.springframework.security.web.access.intercept.AuthorizationFilter@473e9106]
+2024-05-02 12:10:40.141 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 12:10:40.186 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 12:10:40.197 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.011 seconds (process running for 7.862)
+2024-05-02 12:11:08.876 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.destroy - Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 12:11:08.880 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown initiated...
+2024-05-02 12:11:08.883 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource.close - HikariPool-1 - Shutdown completed.
+2024-05-02 12:11:12.214 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarting - Starting TierTweakApplication using Java 21.0.1 with PID 114760 (C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak\target\classes started by sydco in C:\Users\sydco\Desktop\TFGTierTweak\API\TierTweak)
+2024-05-02 12:11:12.216 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStartupProfileInfo - No active profile set, falling back to 1 default profile: "default"
+2024-05-02 12:11:12.263 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-02 12:11:12.263 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor.logTo - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-02 12:11:13.269 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-05-02 12:11:13.351 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate.registerRepositoriesIn - Finished Spring Data repository scanning in 73 ms. Found 7 JPA repository interfaces.
+2024-05-02 12:11:14.113 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.initialize - Tomcat initialized with port 8080 (http)
+2024-05-02 12:11:14.125 [restartedMain] INFO  o.a.catalina.core.StandardService.log - Starting service [Tomcat]
+2024-05-02 12:11:14.126 [restartedMain] INFO  o.a.catalina.core.StandardEngine.log - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2024-05-02 12:11:14.207 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring embedded WebApplicationContext
+2024-05-02 12:11:14.208 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext.prepareWebApplicationContext - Root WebApplicationContext: initialization completed in 1944 ms
+2024-05-02 12:11:14.374 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration.openEntityManagerInViewInterceptor - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2024-05-02 12:11:14.499 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper.logPersistenceUnitInformation - HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-05-02 12:11:14.564 [restartedMain] INFO  org.hibernate.Version.logVersion - HHH000412: Hibernate ORM core version 6.4.4.Final
+2024-05-02 12:11:14.610 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator.initiateService - HHH000026: Second-level cache disabled
+2024-05-02 12:11:15.404 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo.addTransformer - No LoadTimeWeaver setup: ignoring JPA class transformer
+2024-05-02 12:11:15.441 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Starting...
+2024-05-02 12:11:15.539 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool.checkFailFast - HikariPool-1 - Added connection org.mariadb.jdbc.Connection@232e794c
+2024-05-02 12:11:15.541 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource.getConnection - HikariPool-1 - Start completed.
+2024-05-02 12:11:16.956 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator.initiateService - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2024-05-02 12:11:16.999 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `field` (`id` bigint not null, `fieldname` varchar(255) not null, `weight` float(53) not null, `id_fieldtype` bigint, `id_template` bigint, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.008 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `fieldtype` (`id` bigint not null, `constraint` varchar(255) not null, `fieldtype` varchar(255) not null, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.017 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `role` (`id` bigint not null, `role_name` varchar(255) not null, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.024 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `template` (`id` bigint not null, `date_creation` datetime(6) not null, `name` varchar(255) not null, `id_user_creator_template` bigint, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.031 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `tier` (`id` bigint not null, `id_made_with_template` bigint, `id_user_creator` bigint, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.038 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `tier_value` (`id` bigint not null, `value` varchar(255) not null, `id_field` bigint, `id_tier` bigint, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.044 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `user` (`id` bigint not null, `email` varchar(255) not null, `name` varchar(255) not null, `password` varchar(255) not null, `surname` varchar(255) not null, primary key (`id`)) engine=InnoDB
+2024-05-02 12:11:17.051 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create table `user_is_role` (`id_usuario` bigint not null, `id_role` bigint not null) engine=InnoDB
+2024-05-02 12:11:17.059 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `role` drop index if exists UK_iubw515ff0ugtm28p8g3myt0h
+2024-05-02 12:11:17.063 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `role` add constraint UK_iubw515ff0ugtm28p8g3myt0h unique (`role_name`)
+2024-05-02 12:11:17.073 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `user` drop index if exists UK_ob8kqyqqgmefl0aco34akdtpe
+2024-05-02 12:11:17.074 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `user` add constraint UK_ob8kqyqqgmefl0aco34akdtpe unique (`email`)
+2024-05-02 12:11:17.086 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `field_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.094 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `fieldtype_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.102 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `role_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.110 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `template_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.117 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `tier_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.124 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `tier_value_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.132 [restartedMain] DEBUG org.hibernate.SQL.logStatement - create sequence `user_seq` start with 1 increment by 50 nocache
+2024-05-02 12:11:17.140 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `field` add constraint `FKsahlv4uo66ri68dmnjv95i0il` foreign key (`id_fieldtype`) references `fieldtype` (`id`)
+2024-05-02 12:11:17.156 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `field` add constraint `FKo03copx1qvcnicnufy51olp0f` foreign key (`id_template`) references `template` (`id`)
+2024-05-02 12:11:17.175 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `template` add constraint `FKf9m4b94yacx5u62wvdeh84qn4` foreign key (`id_user_creator_template`) references `user` (`id`)
+2024-05-02 12:11:17.191 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `tier` add constraint `FK9epqbbqfm2s2dog2h30c2hi41` foreign key (`id_made_with_template`) references `template` (`id`)
+2024-05-02 12:11:17.208 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `tier` add constraint `FKr9b5gcqy127r3xekl5smmudx` foreign key (`id_user_creator`) references `user` (`id`)
+2024-05-02 12:11:17.230 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `tier_value` add constraint `FK5djboti8ains7bs274sf8lih9` foreign key (`id_field`) references `field` (`id`)
+2024-05-02 12:11:17.250 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `tier_value` add constraint `FK2x0djnrovb26tgd0befnwrj20` foreign key (`id_tier`) references `tier` (`id`)
+2024-05-02 12:11:17.269 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `user_is_role` add constraint `FK6tx7kjvb6l1hedwog93lap1vj` foreign key (`id_role`) references `role` (`id`)
+2024-05-02 12:11:17.286 [restartedMain] DEBUG org.hibernate.SQL.logStatement - alter table if exists `user_is_role` add constraint `FK5pqd217polg95mjjp6y02fknp` foreign key (`id_usuario`) references `user` (`id`)
+2024-05-02 12:11:17.306 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean.buildNativeEntityManagerFactory - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-05-02 12:11:18.677 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain.<init> - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@456f11a0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1bf09ca5, org.springframework.security.web.context.SecurityContextHolderFilter@5835241b, org.springframework.security.web.header.HeaderWriterFilter@43635f2e, org.springframework.security.web.authentication.logout.LogoutFilter@37dcc358, selam.bel.TierTweak.security.JwtAuthenticationFilter@63051c3a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@54ac9a55, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7f041150, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@345294dd, org.springframework.security.web.session.SessionManagementFilter@2901c37c, org.springframework.security.web.access.ExceptionTranslationFilter@7b794590, org.springframework.security.web.access.intercept.AuthorizationFilter@4b62a46c]
+2024-05-02 12:11:19.166 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer.startServer - LiveReload server is running on port 35729
+2024-05-02 12:11:19.212 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer.start - Tomcat started on port 8080 (http) with context path ''
+2024-05-02 12:11:19.223 [restartedMain] INFO  s.bel.TierTweak.TierTweakApplication.logStarted - Started TierTweakApplication in 7.555 seconds (process running for 8.343)
+2024-05-02 12:12:27.142 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/].log - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-02 12:12:27.143 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Initializing Servlet 'dispatcherServlet'
+2024-05-02 12:12:27.144 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet.initServletBean - Completed initialization in 1 ms
+2024-05-02 12:12:27.803 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id`,r1_0.`role_name` from `role` r1_0 where r1_0.`id` in (?)
+2024-05-02 12:12:27.906 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select next value for `user_seq`
+2024-05-02 12:12:27.947 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - insert into `user` (`email`,`name`,`password`,`surname`,`id`) values (?,?,?,?,?)
+2024-05-02 12:12:33.471 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:12:33.482 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:12:33.570 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:12:42.131 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:12:42.132 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:12:42.143 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:12:42.145 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:12:42.153 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:12:42.154 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:14:34.991 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:14:34.993 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:14:35.080 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:14:37.199 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:14:37.201 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:14:37.208 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:14:37.209 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:14:37.211 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:14:37.213 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:18:27.266 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:18:27.268 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:18:27.353 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:18:29.438 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:18:29.439 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:18:29.445 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:18:29.446 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:18:29.447 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:18:29.448 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:20:17.424 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:20:17.425 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:20:17.509 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:20:17.596 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:20:17.597 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:20:17.603 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:20:17.604 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:20:17.605 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:20:17.605 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?
+2024-05-02 12:24:57.451 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:24:57.452 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:24:57.537 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:24:57.565 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:24:57.567 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:24:57.573 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select u1_0.`id`,u1_0.`email`,u1_0.`name`,u1_0.`password`,u1_0.`surname` from `user` u1_0 where u1_0.`email`=?
+2024-05-02 12:24:57.574 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select r1_0.`id_usuario`,r1_1.`id`,r1_1.`role_name` from `user_is_role` r1_0 join `role` r1_1 on r1_1.`id`=r1_0.`id_role` where r1_0.`id_usuario`=?
+2024-05-02 12:24:57.575 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator_template`,t1_0.`id`,t1_0.`date_creation`,t1_0.`name` from `template` t1_0 where t1_0.`id_user_creator_template`=?
+2024-05-02 12:24:57.575 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL.logStatement - select t1_0.`id_user_creator`,t1_0.`id`,mwt1_0.`id`,mwt1_0.`date_creation`,mwt1_0.`name`,uc1_0.`id`,uc1_0.`email`,uc1_0.`name`,uc1_0.`password`,uc1_0.`surname` from `tier` t1_0 left join `template` mwt1_0 on mwt1_0.`id`=t1_0.`id_made_with_template` left join `user` uc1_0 on uc1_0.`id`=mwt1_0.`id_user_creator_template` where t1_0.`id_user_creator`=?

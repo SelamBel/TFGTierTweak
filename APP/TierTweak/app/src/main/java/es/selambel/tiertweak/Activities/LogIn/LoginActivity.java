@@ -9,10 +9,14 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Activities.TierTableActivity;
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
+import es.selambel.tiertweak.Model.DTOs.User.UserGUserDTO;
+import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
 import es.selambel.tiertweak.Model.DTOs.Authentication.LoginUserDTO;
@@ -84,9 +88,9 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        ConnectionService connectionService = new ConnectionService();
+        ConnectionService connectionService = ConnectionService.getInstance();
         try {
-            token = connectionService.postJSON(ConnectionService.API_URL_LOGIN, json);
+            token = connectionService.postJSON(ConnectionService.LOGIN, json);
         } catch (ExecutionException | InterruptedException e) {
             Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
             return;
@@ -95,6 +99,20 @@ public class LoginActivity extends AppCompatActivity {
         String loggedMessage = getResources().getString(R.string.LOGloggedMessage);
         Toast.makeText(this, loggedMessage, Toast.LENGTH_LONG).show();
         ConnectionService.TOKEN = token;
+
+        String userJson;
+        try {
+            userJson = connectionService.getJSON(ConnectionService.USER, email);
+            UserGUserDTO user = ConverterJSON.fromJSON(userJson, UserGUserDTO.class);
+            UserSingleton.getInstance().setUser(user);
+        } catch (ExecutionException | InterruptedException e) {
+            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
+            return;
+        } catch (JsonProcessingException e) {
+            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
+        }
+
+
         Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
         startActivity(intent);
     }

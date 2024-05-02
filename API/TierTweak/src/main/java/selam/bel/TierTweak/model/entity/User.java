@@ -59,7 +59,7 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return roles.stream().map(ur -> new SimpleGrantedAuthority("ROLE_" + ur.getNombre())).collect(Collectors.toList());
+        return roles.stream().map(ur -> new SimpleGrantedAuthority("ROLE_" + ur.getRoleName())).collect(Collectors.toList());
     }
 
     @Override

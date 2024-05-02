@@ -35,5 +35,17 @@ public class UserController {
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findAll()));
     }
 
+    @GetMapping("/{mail}")
+    @Operation(summary = "Obtener el usuario del main con todos sus datos")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha obtenido al usuario correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getUserByMail(@PathVariable String mail){
+        return ResponseEntity.ok(userMapper.toGUserDTO(userService.findByEmail(mail)));
+    }
+
 
 }

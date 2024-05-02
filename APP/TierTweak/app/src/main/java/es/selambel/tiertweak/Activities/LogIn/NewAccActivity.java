@@ -83,9 +83,9 @@ public class NewAccActivity extends AppCompatActivity {
             return;
         }
 
-        ConnectionService connectionService = new ConnectionService();
+        ConnectionService connectionService = ConnectionService.getInstance();
         try {
-            respuesta = ConverterJSON.getMessage(connectionService.postJSON(ConnectionService.API_URL_REGISTER, json));
+            respuesta = ConverterJSON.getMessage(connectionService.postJSON(ConnectionService.REGISTER, json));
         } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
             Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
             return;

@@ -20,7 +20,7 @@ public class Role {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String nombre;
+    private String roleName;
 
     @JsonBackReference
     @ManyToMany(mappedBy = "roles")

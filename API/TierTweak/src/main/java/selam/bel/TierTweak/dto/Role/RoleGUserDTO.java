@@ -10,5 +10,5 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RoleGUserDTO implements Serializable {
-    private String nombre;
+    private String roleName;
 }

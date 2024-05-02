@@ -5,7 +5,7 @@ public class UserNotFoundException extends RuntimeException{
         super("No se ha encontrado el usuario con el id: " + id);
     }
 
-    public UserNotFoundException(String username) {
-        super("No se ha encontrado el usuario con el username: " + username);
+    public UserNotFoundException(String mail) {
+        super("No se ha encontrado el usuario con el mail: " + mail);
     }
 }
