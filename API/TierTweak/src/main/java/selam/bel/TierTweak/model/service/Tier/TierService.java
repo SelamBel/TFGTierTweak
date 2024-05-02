@@ -37,4 +37,11 @@ public class TierService implements ITierService {
     public Tier update(Long id, Tier tier) {
         return tierRepository.save(tier);
     }
+
+    @Override
+    public List<Tier> findByMail(String mail) {
+        return tierRepository.findByMail(mail);
+    }
+
+
 }

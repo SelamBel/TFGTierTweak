@@ -29,6 +29,7 @@ public class ControllerExceptionHandler {
         return new ResponseEntity<Response>(Response.validationError(errores), HttpStatus.BAD_REQUEST);
 
     }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
         String errorMessage = "Correo ya en uso";

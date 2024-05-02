@@ -1,12 +1,11 @@
-package selam.bel.TierTweak.dto.Tier;
+package selam.bel.TierTweak.dto.GetUsers;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import selam.bel.TierTweak.dto.Template.TemplateGUserDTO;
-import selam.bel.TierTweak.dto.TierValue.TierValueGUserDTO;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -14,4 +13,6 @@ import java.util.List;
 @NoArgsConstructor
 public class TierGUserDTO implements Serializable {
     private List<TierValueGUserDTO> values;
+    private String name;
+    private LocalDateTime date_creation;
 }

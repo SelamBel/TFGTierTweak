@@ -40,7 +40,6 @@ public class User implements UserDetails {
     private String password;
 
     // El usuario tiene X roles
-    @JsonManagedReference
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "user_is_role",
@@ -50,6 +49,7 @@ public class User implements UserDetails {
     private List<Role> roles;
 
     // El usuario ha creado X plantillas
+
     @OneToMany(mappedBy = "userCreator")
     private List<Template> templates;
 
@@ -57,6 +57,7 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "userCreator")
     private List<Tier> tiers;
 
+    //region Authorities
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream().map(ur -> new SimpleGrantedAuthority("ROLE_" + ur.getRoleName())).collect(Collectors.toList());
@@ -87,4 +88,5 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+    //endregion
 }

@@ -26,7 +26,6 @@ public class FieldType {
     private String constraint;
 
     // Este tipo está presente en X campos
-    @JsonBackReference
     @OneToMany(mappedBy = "fieldType")
     private List<Field> fieldsWithThisType;
 

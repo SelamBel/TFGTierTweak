@@ -32,7 +32,6 @@ public class Field {
         private Template ofTemplate;
 
         // El campo es del tipo X
-        @JsonManagedReference
         @ManyToOne
         @JoinColumn(referencedColumnName = "id", name = "id_fieldtype")
         private FieldType fieldType;

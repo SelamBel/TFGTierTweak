@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.dto.User.Authentication;
+package selam.bel.TierTweak.dto.Authentication;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;

@@ -29,7 +29,7 @@ public class Template {
         private LocalDateTime date_creation;
 
         // La plantilla es de X usuario
-        @ManyToOne
+        @ManyToOne(fetch = FetchType.EAGER)
         @JoinColumn(referencedColumnName = "id", name = "id_user_creator_template")
         private User userCreator;
 

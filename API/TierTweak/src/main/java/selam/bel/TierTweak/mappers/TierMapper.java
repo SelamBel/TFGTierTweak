@@ -4,7 +4,7 @@ import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import selam.bel.TierTweak.dto.Tier.TierGUserDTO;
+import selam.bel.TierTweak.dto.GetTiersInfo.TierTInfoDTO;
 import selam.bel.TierTweak.model.entity.Tier;
 
 import java.util.List;
@@ -16,19 +16,20 @@ public class TierMapper {
     @Autowired
     private ModelMapper modelMapper;
 
-    public TierGUserDTO toGetDTO(Tier tier) {
-        return modelMapper.map(tier, TierGUserDTO.class);
+    public TierTInfoDTO toTInfoDTO(Tier tier) {
+        return modelMapper.map(tier, TierTInfoDTO.class);
     }
 
-    public Tier fromGetDTO(TierGUserDTO tierGUserDTO) {
-        return modelMapper.map(tierGUserDTO, Tier.class);
+    public Tier fromTInfoDTO(TierTInfoDTO tierTInfoDTO) {
+        return modelMapper.map(tierTInfoDTO, Tier.class);
     }
 
-    public List<TierGUserDTO> toGetDTO(List<Tier> tierList) {
-        return tierList.stream().map(this::toGetDTO).toList();
+    public List<TierTInfoDTO> toTInfoDTO(List<Tier> tierList) {
+        return tierList.stream().map(this::toTInfoDTO).toList();
     }
 
-    public List<Tier> fromGetDTO(List<TierGUserDTO> tierGUserDTOList) {
-        return tierGUserDTOList.stream().map(this::fromGetDTO).toList();
+    public List<Tier> fromTInfoDTO(List<TierTInfoDTO> tierTInfoDTOList) {
+        return tierTInfoDTOList.stream().map(this::fromTInfoDTO).toList();
     }
+
 }

@@ -10,20 +10,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import selam.bel.TierTweak.exception.Response;
+import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
+import selam.bel.TierTweak.model.service.Tier.ITierService;
 import selam.bel.TierTweak.model.service.User.IUserService;
 
 @CrossOrigin(origins = {"*"})
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api")
 @Tag(name = "Controlador de Users", description = "Obtención de datos sobre usuarios")
-public class UserController {
+public class TierTweakController {
     @Autowired
     private IUserService userService;
-
+    @Autowired
+    private ITierService tierService;
     @Autowired
     private UserMapper userMapper;
-    @GetMapping("/all")
+    @Autowired
+    private TierMapper tierMapper;
+
+    @GetMapping("/users/all")
     @Operation(summary = "Obtener todos los usuarios con todos sus datos")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se han obtenido los usuarios correctamente",
@@ -35,7 +41,7 @@ public class UserController {
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findAll()));
     }
 
-    @GetMapping("/{mail}")
+    @GetMapping("/users/{mail}")
     @Operation(summary = "Obtener el usuario del main con todos sus datos")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se ha obtenido al usuario correctamente",
@@ -45,6 +51,18 @@ public class UserController {
     })
     public ResponseEntity<?> getUserByMail(@PathVariable String mail){
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findByEmail(mail)));
+    }
+
+    @GetMapping("/tiers/{mail}")
+    @Operation(summary = "Obtener los tienes del usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido los tieres correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener los tiers del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTiersByMail(@PathVariable String mail){
+        return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
     }
 
 

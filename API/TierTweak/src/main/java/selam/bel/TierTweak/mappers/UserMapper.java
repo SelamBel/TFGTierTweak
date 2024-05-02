@@ -4,9 +4,9 @@ import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import selam.bel.TierTweak.dto.User.Authentication.UserCreateDTO;
-import selam.bel.TierTweak.dto.User.Authentication.UserLoginDTO;
-import selam.bel.TierTweak.dto.User.UserGUserDTO;
+import selam.bel.TierTweak.dto.Authentication.UserCreateDTO;
+import selam.bel.TierTweak.dto.Authentication.UserLoginDTO;
+import selam.bel.TierTweak.dto.GetUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.repository.IRoleRepository;
 
@@ -22,7 +22,7 @@ public class UserMapper {
     @Autowired
     private IRoleRepository rolRepository;
 
-    //region GET ALL USERS
+    //region GET ALL INFO
     public UserGUserDTO toGUserDTO(User user) {
         return modelMapper.map(user, UserGUserDTO.class);
     }

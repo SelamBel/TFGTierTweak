@@ -10,4 +10,5 @@ public interface ITierService {
     Tier save(Tier tier);
     void delete(Long id);
     Tier update(Long id, Tier tier);
+    List<Tier> findByMail(String mail);
 }

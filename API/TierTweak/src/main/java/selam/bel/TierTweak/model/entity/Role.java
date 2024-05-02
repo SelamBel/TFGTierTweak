@@ -22,7 +22,6 @@ public class Role {
     @Column(nullable = false, unique = true)
     private String roleName;
 
-    @JsonBackReference
     @ManyToMany(mappedBy = "roles")
     private List<User> users;
 }

@@ -1,9 +1,9 @@
-package selam.bel.TierTweak.dto.Field;
+package selam.bel.TierTweak.dto.GetUsers;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import selam.bel.TierTweak.dto.FieldType.FieldTypeGUserDTO;
+import selam.bel.TierTweak.dto.GetUsers.FieldTypeGUserDTO;
 
 import java.io.Serializable;
 
