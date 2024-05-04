@@ -10,10 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import selam.bel.TierTweak.dto.Authentication.UserCreateDTO;
 import selam.bel.TierTweak.dto.Authentication.UserLoginDTO;
 import selam.bel.TierTweak.exception.Response;
@@ -70,8 +67,6 @@ public class AuthenticationController {
         User authenticatedUser = authenticationService.authenticate(loginUser);
 
         String jwtToken = jwtTokenProvider.generateToken(authenticatedUser);
-
-        //LoginResponse loginResponse = new LoginResponse().setToken(jwtToken).setExpiresIn(jwtService.getExpirationTime());
 
         return ResponseEntity.ok(jwtToken);
     }

@@ -2,12 +2,15 @@ package es.selambel.tiertweak.Model.Service.ConverterService;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 public class ConverterJSON {
-    private static ObjectMapper objectMapper = new ObjectMapper();
+    private static ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+
 
     public static <T> T fromJSON(String json, Class<T> clase) throws JsonProcessingException {
         return objectMapper.readValue(json, clase);
+
     }
 
     public static <T> String toJSON(T objeto) throws JsonProcessingException {

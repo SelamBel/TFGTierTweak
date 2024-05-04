@@ -20,10 +20,5 @@
     <string name="NewAccHintPassword">Password</string>
     <string name="NewAccHintConfPassword">Confirm Password</string>
     <string name="NewAccButton">Let\'s Start</string>
-    <string name="RemPassTitle">Recover Account</string>
-    <string name="RemPassText">We will send an email with instructions to recover your account.</string>
-    <string name="RemPassHintEmail">EMail</string>
-    <string name="RemPassButton">Recover</string>
-    <string name="LOGloggedMessage">You\'ve logged correctly</string>
     <string name="menu_cerrar_sesion">Logout</string>
 </resources>

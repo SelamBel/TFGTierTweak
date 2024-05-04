@@ -18,9 +18,9 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
+import es.selambel.tiertweak.Model.DTOs.Authentication.UserCreateDTO;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
-import es.selambel.tiertweak.Model.DTOs.Authentication.SignupUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 
@@ -77,7 +77,7 @@ public class NewAccActivity extends AppCompatActivity {
         String respuesta = null;
 
         try {
-            json = ConverterJSON.toJSON(new SignupUserDTO(name, surname, email, passwd, roleIds));
+            json = ConverterJSON.toJSON(new UserCreateDTO(name, surname, email, passwd, roleIds));
         } catch (Exception e) {
             Toast.makeText(this, "Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
             return;

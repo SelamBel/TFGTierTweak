@@ -18,7 +18,7 @@ import selam.bel.TierTweak.model.service.User.IUserService;
 @CrossOrigin(origins = {"*"})
 @RestController
 @RequestMapping("/api")
-@Tag(name = "Controlador de Users", description = "Obtención de datos sobre usuarios")
+@Tag(name = "Controlador de datos de TierTweak", description = "Obtención de datos sobre la base de datos de TierTweak")
 public class TierTweakController {
     @Autowired
     private IUserService userService;

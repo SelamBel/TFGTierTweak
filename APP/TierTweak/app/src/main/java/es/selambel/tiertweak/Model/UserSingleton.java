@@ -1,6 +1,5 @@
 package es.selambel.tiertweak.Model;
-
-import es.selambel.tiertweak.Model.DTOs.User.UserGUserDTO;
+import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 
 public class UserSingleton {
     private static UserSingleton instance = null;

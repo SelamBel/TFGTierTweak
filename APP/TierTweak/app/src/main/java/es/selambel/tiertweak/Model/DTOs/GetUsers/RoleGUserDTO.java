@@ -1,4 +1,4 @@
-package es.selambel.tiertweak.Model.DTOs.Role;
+package es.selambel.tiertweak.Model.DTOs.GetUsers;
 
 import java.io.Serializable;
 
@@ -16,5 +16,7 @@ public class RoleGUserDTO implements Serializable {
         return roleName;
     }
 
-
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
 }

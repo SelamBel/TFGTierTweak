@@ -1,27 +1,23 @@
-package es.selambel.tiertweak.Model.DTOs.Template;
+package es.selambel.tiertweak.Model.DTOs.GetUsers;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import es.selambel.tiertweak.Model.DTOs.Field.FieldGUserDTO;
-import es.selambel.tiertweak.Model.DTOs.Tier.TierGUserDTO;
-
 public class TemplateGUserDTO implements Serializable {
-
     private String name;
     private LocalDateTime date_creation;
     private List<TierGUserDTO> tiersMadeWithTemplate;
     private List<FieldGUserDTO> fields;
-
-    public TemplateGUserDTO() {
-    }
 
     public TemplateGUserDTO(String name, LocalDateTime date_creation, List<TierGUserDTO> tiersMadeWithTemplate, List<FieldGUserDTO> fields) {
         this.name = name;
         this.date_creation = date_creation;
         this.tiersMadeWithTemplate = tiersMadeWithTemplate;
         this.fields = fields;
+    }
+
+    public TemplateGUserDTO() {
     }
 
     public String getName() {

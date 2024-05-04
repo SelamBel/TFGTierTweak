@@ -1,8 +1,7 @@
-package es.selambel.tiertweak.Model.DTOs.TierValue;
+package es.selambel.tiertweak.Model.DTOs.GetUsers;
+
 
 import java.io.Serializable;
-
-import es.selambel.tiertweak.Model.DTOs.Field.FieldGUserDTO;
 
 public class TierValueGUserDTO implements Serializable {
     private String value;

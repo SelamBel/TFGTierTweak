@@ -1,10 +1,15 @@
 package es.selambel.tiertweak.Model.DTOs.Authentication;
 
-public class LoginUserDTO {
+import java.io.Serializable;
+
+public class UserLoginDTO implements Serializable {
     private String email;
     private String password;
 
-    public LoginUserDTO(String email, String password) {
+    public UserLoginDTO() {
+    }
+
+    public UserLoginDTO(String email, String password) {
         this.email = email;
         this.password = password;
     }

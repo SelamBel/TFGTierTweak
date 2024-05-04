@@ -1,11 +1,7 @@
-package es.selambel.tiertweak.Model.DTOs.User;
+package es.selambel.tiertweak.Model.DTOs.GetUsers;
 
 import java.io.Serializable;
 import java.util.List;
-
-import es.selambel.tiertweak.Model.DTOs.Role.RoleGUserDTO;
-import es.selambel.tiertweak.Model.DTOs.Template.TemplateGUserDTO;
-import es.selambel.tiertweak.Model.DTOs.Tier.TierGUserDTO;
 
 public class UserGUserDTO implements Serializable {
     private String name;
@@ -15,9 +11,6 @@ public class UserGUserDTO implements Serializable {
     private List<TemplateGUserDTO> templates;
     private List<TierGUserDTO> tiers;
 
-    public UserGUserDTO() {
-    }
-
     public UserGUserDTO(String name, String surname, String email, List<RoleGUserDTO> roles, List<TemplateGUserDTO> templates, List<TierGUserDTO> tiers) {
         this.name = name;
         this.surname = surname;
@@ -25,6 +18,9 @@ public class UserGUserDTO implements Serializable {
         this.roles = roles;
         this.templates = templates;
         this.tiers = tiers;
+    }
+
+    public UserGUserDTO() {
     }
 
     public String getName() {

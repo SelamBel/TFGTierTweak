@@ -56,7 +56,7 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textInputLayoutEmail"
-        app:passwordToggleDrawable="@drawable/login_show_password"
+        app:passwordToggleDrawable="@drawable/ic_login_show_password"
         app:passwordToggleEnabled="true"
         app:passwordToggleTint="@color/mainWhite">
 
@@ -129,7 +129,7 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textInputLayoutPassword"
-        app:passwordToggleDrawable="@drawable/login_show_password"
+        app:passwordToggleDrawable="@drawable/ic_login_show_password"
         app:passwordToggleEnabled="true"
         app:passwordToggleTint="@color/white">
 

@@ -19,10 +19,12 @@ public class ConnectionService implements IConnectionService {
     public static final String BASE = "http://192.168.0.157:8080";
     public static final String LOGIN = BASE + "/auth/login";
     public static final String REGISTER = BASE + "/auth/signup";
-    public static final String API_URL_FORGOT_PASSWORD = BASE + "auth/forgot-password";
 
     public static final String ALL = BASE + "/all";
-    public static final String USER = BASE + "/users";
+    public static final String USERS = BASE + "/api/users";
+    public static final String TIERS = BASE + "/api/tiers";
+
+
 
 
     //endregion

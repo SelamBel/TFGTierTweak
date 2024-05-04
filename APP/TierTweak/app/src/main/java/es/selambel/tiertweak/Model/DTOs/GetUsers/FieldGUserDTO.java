@@ -1,21 +1,20 @@
-package es.selambel.tiertweak.Model.DTOs.Field;
+package es.selambel.tiertweak.Model.DTOs.GetUsers;
+
 
 import java.io.Serializable;
-
-import es.selambel.tiertweak.Model.DTOs.FieldType.FieldTypeGUserDTO;
 
 public class FieldGUserDTO implements Serializable {
     private String fieldname;
     private Double weight;
     private FieldTypeGUserDTO fieldType;
 
-    public FieldGUserDTO() {
-    }
-
     public FieldGUserDTO(String fieldname, Double weight, FieldTypeGUserDTO fieldType) {
         this.fieldname = fieldname;
         this.weight = weight;
         this.fieldType = fieldType;
+    }
+
+    public FieldGUserDTO() {
     }
 
     public String getFieldname() {
