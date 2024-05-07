@@ -7,11 +7,16 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     tools:context=".Activities.TierTableActivity"
-    tools:openDrawer="start">
+    tools:openDrawer="end">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/app_go_back"
+            layout="@layout/appbar_go_back"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <ListView
             android:id="@+id/listView"
@@ -20,14 +25,16 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/app_go_back" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include
         android:id="@+id/app_bar_main"
         layout="@layout/appbar_addbutton"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:visibility="visible" />
+
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"

@@ -10,6 +10,11 @@
             android:icon="@drawable/ic_menu_home"
             android:title="@string/menu_inicio" />
         <item
+            android:id="@+id/nav_templates"
+            android:icon="@drawable/ic_menu_templates"
+            android:title="@string/menu_templates"
+            />
+        <item
             android:id="@+id/nav_settings"
             android:icon="@drawable/ic_menu_settings"
             android:title="@string/menu_config" />

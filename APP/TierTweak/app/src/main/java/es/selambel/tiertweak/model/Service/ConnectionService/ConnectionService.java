@@ -23,6 +23,7 @@ public class ConnectionService implements IConnectionService {
     public static final String ALL = BASE + "/all";
     public static final String USERS = BASE + "/api/users";
     public static final String TIERS = BASE + "/api/tiers";
+    public static final String TEMPLATES = BASE + "/api/templates";
 
 
 
@@ -57,7 +58,7 @@ public class ConnectionService implements IConnectionService {
                 con.setRequestMethod("GET");
                 con.setRequestProperty("Authorization", "Bearer " + TOKEN);
 
-                return getResponse(con);
+                return reformatResponse(con);
             }
         });
 
@@ -74,7 +75,7 @@ public class ConnectionService implements IConnectionService {
                 con.setRequestMethod("GET");
                 con.setRequestProperty("Authorization", "Bearer " + TOKEN);
 
-                return getResponse(con);
+                return reformatResponse(con);
             }
         });
 
@@ -100,14 +101,14 @@ public class ConnectionService implements IConnectionService {
                     wr.write(jsonBytes);
                 }
 
-                return getResponse(con);
+                return reformatResponse(con);
             }
         });
 
         return future.get();
     }
 
-    private String getResponse(HttpURLConnection con) throws IOException {
+    private String reformatResponse(HttpURLConnection con) throws IOException {
         BufferedReader in;
         boolean success = con.getResponseCode() < 400;
 

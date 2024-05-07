@@ -1,7 +1,5 @@
 plugins {
     id 'com.android.application'
-    // FIREBASE
-    id 'com.google.gms.google-services'
 
 }
 

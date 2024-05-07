@@ -10,6 +10,7 @@
 
     <!-- DRAWER -->
     <string name="menu_inicio">Inicio</string>
+    <string name="menu_templates">Plantillas</string>
     <string name="menu_config">Configuracion</string>
     <string name="menu_cerrar_sesion">Cerrar sesion</string>
 
@@ -37,5 +38,9 @@
     <string name="NewAccHintConfPassword">Confirmar Contraseña</string>
     <string name="NewAccButton">Empecemos</string>
     <string name="drawerGoToLogIn">Iniciar Sesion</string>
+
+    <!-- TIER INFO -->
+    <string name="TierCreatedBy">Tier creada por</string>
+    <string name="TemplateCreatedBy">Plantilla creada por</string>
 
 </resources>

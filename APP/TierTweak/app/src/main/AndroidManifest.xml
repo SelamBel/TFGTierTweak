@@ -18,13 +18,11 @@
         android:theme="@style/Theme.TierTweak"
         tools:targetApi="31">
         <activity
+            android:name=".Activities.TemplateTableActivity"
+            android:exported="false" />
+        <activity
             android:name=".Activities.TierTableActivity"
             android:exported="false" />
-<!--        <activity-->
-<!--            android:name=".Activities.TierTableActivity"-->
-<!--            android:exported="false"-->
-<!--            android:label="@string/title_activity_main2"-->
-<!--            android:theme="@style/Theme.TierTweak.NoActionBar" />-->
         <activity
             android:name=".Activities.LogIn.NewAccActivity"
             android:exported="false" />
@@ -33,6 +31,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

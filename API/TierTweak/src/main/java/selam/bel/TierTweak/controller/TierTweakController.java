@@ -10,8 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import selam.bel.TierTweak.exception.Response;
+import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
+import selam.bel.TierTweak.model.service.Template.ITemplateService;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
 import selam.bel.TierTweak.model.service.User.IUserService;
 
@@ -25,9 +27,16 @@ public class TierTweakController {
     @Autowired
     private ITierService tierService;
     @Autowired
+    private ITemplateService templateService;
+
+
+    @Autowired
     private UserMapper userMapper;
     @Autowired
     private TierMapper tierMapper;
+    @Autowired
+    private TemplateMapper templateMapper;
+
 
     @GetMapping("/users/all")
     @Operation(summary = "Obtener todos los usuarios con todos sus datos")
@@ -54,7 +63,7 @@ public class TierTweakController {
     }
 
     @GetMapping("/tiers/{mail}")
-    @Operation(summary = "Obtener los tienes del usuario del correo especificado")
+    @Operation(summary = "Obtener los tieres del usuario del correo especificado")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se han obtenido los tieres correctamente",
                     content= @Content(schema = @Schema(implementation = String.class))),
@@ -65,5 +74,16 @@ public class TierTweakController {
         return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
     }
 
+    @GetMapping("/templates/{mail}")
+    @Operation(summary = "Obtener las plantillas / templates del usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido las plantillas correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail){
+        return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
+    }
 
 }

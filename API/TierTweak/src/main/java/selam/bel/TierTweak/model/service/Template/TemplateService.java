@@ -3,6 +3,7 @@ package selam.bel.TierTweak.model.service.Template;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import selam.bel.TierTweak.model.entity.Template;
+import selam.bel.TierTweak.model.entity.Tier;
 import selam.bel.TierTweak.model.repository.ITemplateRepository;
 
 import java.util.List;
@@ -37,5 +38,10 @@ public class TemplateService implements ITemplateService {
         templateRepository.findById(id).orElse(null);
         template.setId(id);
         return templateRepository.save(template);
+    }
+
+    @Override
+    public List<Template> findByMail(String mail) {
+        return templateRepository.findByMail(mail);
     }
 }

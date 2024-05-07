@@ -16,7 +16,7 @@ public class ConverterJSON {
     }
 
     public static <T> List<T> fromListJSON(String json, Class<T> clase) throws JsonProcessingException {
-        return objectMapper.readValue(json, objectMapper.getTypeFactory().constructCollectionType(List.class, clase.getClass()));
+        return objectMapper.readValue(json, objectMapper.getTypeFactory().constructCollectionType(List.class, clase));
     }
 
     public static <T> String toJSON(T objeto) throws JsonProcessingException {

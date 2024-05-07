@@ -65,7 +65,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this, "Loggeado correctamente", Toast.LENGTH_LONG).show();
         ConnectionService.TOKEN = token;
 
         UserGUserDTO user;

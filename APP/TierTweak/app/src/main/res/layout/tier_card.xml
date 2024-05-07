@@ -8,11 +8,10 @@
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="280dp"
         app:cardBackgroundColor="@color/background"
-        app:cardCornerRadius="0dp"
-        app:cardElevation="3dp"
-        app:cardPreventCornerOverlap="true"
+        app:cardCornerRadius="5dp"
+        app:cardElevation="0dp"
         app:cardUseCompatPadding="true"
         app:contentPadding="10dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -21,15 +20,16 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:orientation="horizontal">
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:padding="10dp">
 
             <TextView
                 android:id="@+id/txtNombreTier"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="NombreTier"
-                android:textSize="34sp"
+                android:textSize="48sp"
                 android:textStyle="bold|italic"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -39,8 +39,9 @@
                 android:id="@+id/txtTierHechaPor"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:text="TierHechaPor"
-                android:textSize="20sp"
+                android:textSize="24sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/txtNombreTier" />
@@ -49,8 +50,9 @@
                 android:id="@+id/txtTemplateHechaPor"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:text="TemplateHechaPor"
-                android:textSize="20sp"
+                android:textSize="24sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/txtTierHechaPor" />

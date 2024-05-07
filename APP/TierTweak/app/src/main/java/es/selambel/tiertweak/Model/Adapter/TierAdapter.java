@@ -33,19 +33,19 @@ public class TierAdapter extends ArrayAdapter<TierTInfoDTO> {
         LayoutInflater inflador = LayoutInflater.from(this.getContext());
         View miFila = inflador.inflate(mResource, parent, false);
 
-        TextView txtUserName = miFila.findViewById(R.id.txtUserName);
+        TextView tierName = miFila.findViewById(R.id.txtNombreTier);
         TextView txtTierHechaPor = miFila.findViewById(R.id.txtTierHechaPor);
         TextView txtTemplateHechaPor = miFila.findViewById(R.id.txtTemplateHechaPor);
         TextView txtFecha = miFila.findViewById(R.id.txtFechaCreacionTier);
 
         String UserName = tieresDelUsuario.get(position).getName();
         String TierHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
-        String TemplateHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getName();
+        String TemplateHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
         String Fecha = tieresDelUsuario.get(position).getDate_creation().toString();
 
-        txtUserName.setText(UserName);
-        txtTierHechaPor.setText(TierHechaPor);
-        txtTemplateHechaPor.setText(TemplateHechaPor);
+        tierName.setText(UserName);
+        txtTierHechaPor.setText(getContext().getString(R.string.TierCreatedBy) + " " + TierHechaPor);
+        txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + TemplateHechaPor);
         txtFecha.setText(Fecha);
 
         return miFila;

@@ -6,6 +6,7 @@
     <string name="topMenuOptGoBack">Go Back</string>
     <string name="drawerGoToLogIn">Log In</string>
     <string name="menu_inicio">Home</string>
+    <string name="menu_templates">Templates</string>
     <string name="menu_config">Settings</string>
     <string name="navigation_drawer_open">Open Drawer</string>
     <string name="navigation_drawer_close">Close Drawer</string>
@@ -23,4 +24,6 @@
     <string name="NewAccHintConfPassword">Confirm Password</string>
     <string name="NewAccButton">Let\'s Start</string>
     <string name="menu_cerrar_sesion">Logout</string>
+    <string name="TierCreatedBy">Tier created by</string>
+    <string name="TemplateCreatedBy">Template created by</string>
 </resources>
