@@ -7,6 +7,8 @@
     <string name="drawerGoToLogIn">Log In</string>
     <string name="menu_inicio">Home</string>
     <string name="menu_config">Settings</string>
+    <string name="navigation_drawer_open">Open Drawer</string>
+    <string name="navigation_drawer_close">Close Drawer</string>
     <string name="LOGhintEmail">EMail</string>
     <string name="LOGhintPassword">Password</string>
     <string name="LOGforgotPassword">Can\'t remember your password?</string>

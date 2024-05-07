@@ -9,18 +9,12 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-
-import java.util.concurrent.ExecutionException;
-
 import es.selambel.tiertweak.Activities.TierTableActivity;
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
-import es.selambel.tiertweak.Model.DTOs.Authentication.UserLoginDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
-import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
-import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
 
 public class LoginActivity extends AppCompatActivity {
@@ -61,38 +55,31 @@ public class LoginActivity extends AppCompatActivity {
     private void tryToLogIn() {
         String email = b.etxtEMail.getText().toString();
         String password = b.etxtPassword.getText().toString();
-        String json;
         String token;
-        saveLastUser();
 
-        ConnectionService connectionService = ConnectionService.getInstance();
+        TierTweakService userService = new TierTweakService();
         try {
-            json = ConverterJSON.toJSON(new UserLoginDTO(email, password));
-            token = connectionService.postJSON(ConnectionService.LOGIN, json);
-        } catch (JsonProcessingException e) {
-            Toast.makeText(this, "Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
-            return;
-        } catch (ExecutionException | InterruptedException e) {
+            token = userService.getToken(email, password);
+        } catch (Exception e) {
             Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
             return;
         }
 
-
-        Toast.makeText(this, "LogIn correcto", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "Loggeado correctamente", Toast.LENGTH_LONG).show();
         ConnectionService.TOKEN = token;
 
+        UserGUserDTO user;
         try {
-            String userJson = connectionService.getJSON(ConnectionService.USERS, email);
-            UserGUserDTO user = ConverterJSON.fromJSON(userJson, UserGUserDTO.class);
-            UserSingleton.getInstance().setUser(user);
-        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
+            user = userService.getLoggedUser(email);
+        } catch (Exception e) {
             Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
             return;
         }
 
-
+        saveLastUser();
+        UserSingleton.getInstance().setUser(user);
         Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
-        startActivity(intent);
+        startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
     }
 
 
