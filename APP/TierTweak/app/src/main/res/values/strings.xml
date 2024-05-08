@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">TierTweak</string>
 
+    <!-- ACTIVITIES TITLES -->
+    <string name="title_TierTable" translatable="false">Tier Table</string>
+    <string name="title_TemplateTable" translatable="false">Template Table</string>
+
+
     <!-- TOP MENU_MAIN -->
     <string name="topMenuMainAddTier">Añadir Tier</string>
     <string name="topMenuMainOpenSideMenu">Opciones</string>
@@ -42,5 +47,10 @@
     <!-- TIER INFO -->
     <string name="TierCreatedBy">Tier creada por</string>
     <string name="TemplateCreatedBy">Plantilla creada por</string>
+
+    <!-- CONFIG -->
+    <string name="configUser">Guardar usuario en preferencias</string>
+    <string name="configPass">Guardar contraseña en preferencias</string>
+    <string name="configSaveBtn">Guardar configuracion</string>
 
 </resources>

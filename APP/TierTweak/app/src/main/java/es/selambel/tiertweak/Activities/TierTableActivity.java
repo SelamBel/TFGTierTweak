@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
+import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Model.Adapter.TierAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
@@ -46,7 +47,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         b = ActivityTierTableBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
         cargarListaTieres();
-
+        cambiarTituloToolbar();
         //region Botón Añadir Tier
         setSupportActionBar(b.appBarMain.toolbar);
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
@@ -94,19 +95,26 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        Intent intent;
         switch (item.getItemId()) {
             default:
                 Toast.makeText(this, "Ya estás en Home", Toast.LENGTH_SHORT).show();
                 break;
             case R.id.nav_templates:
-                Intent intent = new Intent(this, TemplateTableActivity.class);
+                intent = new Intent(this, TemplateTableActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivityForResult(intent, TemplateTableActivity.REQUEST_CODE);
                 break;
             case R.id.nav_settings:
-                Toast.makeText(this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
+                intent = new Intent(this, ConfigActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);
                 break;
             case R.id.nav_logout:
                 logout();
+                intent = new Intent(this, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, LoginActivity.REQUEST_CODE);
                 break;
         }
 
@@ -121,8 +129,15 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         setResult(RESULT_OK, resultIntent);
         finish();
     }
+
+    public void cambiarTituloToolbar() {
+        Toolbar toolbar = b.appBarMain.toolbar;
+        toolbar.setTitle("Tier Board");
+        setSupportActionBar(toolbar);
+    }
     //endregion
 
+    //region Lista Tieres
     private void cargarListaTieres() {
        listaTieres = (ArrayList<TierTInfoDTO>) getTieres();
         if (listaTieres == null) {
@@ -148,6 +163,9 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
             return null;
         }
     }
+    //endregion
+
+
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {

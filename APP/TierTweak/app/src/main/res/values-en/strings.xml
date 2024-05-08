@@ -26,4 +26,7 @@
     <string name="menu_cerrar_sesion">Logout</string>
     <string name="TierCreatedBy">Tier created by</string>
     <string name="TemplateCreatedBy">Template created by</string>
+    <string name="configUser">Save user in preferences</string>
+    <string name="configPass">Save password in preferences</string>
+    <string name="configSaveBtn">Save Preferences</string>
 </resources>

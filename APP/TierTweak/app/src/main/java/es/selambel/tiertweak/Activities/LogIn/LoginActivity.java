@@ -20,9 +20,13 @@ import es.selambel.tiertweak.databinding.ActivityLoginBinding;
 public class LoginActivity extends AppCompatActivity {
     // TODO Cuando no está encendida la api, revienta la app
     public static final int REQUEST_CODE = 800;
-    private final String FILE_NAME = "userLog";
+    private final String FILE_NAME_CREDENTIALS = "userLog";
     private final String PREF_USER = "user";
     private final String PREF_PASS = "pass";
+
+    private final String FILE_NAME_SAVEALLOWED = "saveAllowed";
+    private final String PREF_SAVE_USER = "saveUser";
+    private final String PREF_SAVE_PASS = "savePass";
     private ActivityLoginBinding b;
 
     @Override
@@ -78,32 +82,38 @@ public class LoginActivity extends AppCompatActivity {
         saveLastUser();
         UserSingleton.getInstance().setUser(user);
         Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
     }
 
 
     //region Guardar y cargar último usuario usado
     private void saveLastUser() {
-        if (checkIfSameUser()) {
-            return;
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_CREDENTIALS, MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        if (checkIfSaveAllowed(PREF_USER)) {
+            editor.putString(PREF_USER, b.etxtEMail.getText().toString());
         }
 
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(PREF_USER, b.etxtEMail.getText().toString());
-        editor.putString(PREF_PASS, b.etxtPassword.getText().toString());
+        if (checkIfSaveAllowed(PREF_PASS)) {
+            editor.putString(PREF_PASS, b.etxtEMail.getText().toString());
+        }
         editor.commit();
     }
 
     private void chargeLastUser() {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
-        b.etxtEMail.setText(sharedPreferences.getString(PREF_USER, ""));
-        b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS, ""));
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_CREDENTIALS, MODE_PRIVATE);
+        if (checkIfSaveAllowed(PREF_SAVE_USER)) {
+            b.etxtEMail.setText(sharedPreferences.getString(PREF_USER, ""));
+        }
+        if (checkIfSaveAllowed(PREF_SAVE_USER)) {
+            b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS, ""));
+        }
     }
 
-    private boolean checkIfSameUser() {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
-        return b.etxtEMail.getText().toString().equals(sharedPreferences.getString(PREF_USER, ""));
+    private boolean checkIfSaveAllowed(String save) {
+        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
+        return sharedPreferences.getBoolean(save, false);
     }
     //endregion
 

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
+import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Model.Adapter.TemplateAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
@@ -47,6 +48,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         setContentView(b.getRoot());
 
         cargarListaTemplates();
+        cambiarTituloToolbar();
 
         //region Botón Añadir Tier
         setSupportActionBar(b.appBarMain.toolbar);
@@ -83,6 +85,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
     }
 
+    //region Lista Templates
     private void cargarListaTemplates() {
         listaTemp = (ArrayList<TemplateTempInfoDTO>) getTemplates();
         if (listaTemp == null) {
@@ -108,6 +111,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             return null;
         }
     }
+    //endregion
 
     //region Drawer
     @Override
@@ -123,17 +127,22 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         switch (item.getItemId()) {
             default:
-                Toast.makeText(this, "Ya estás en Home", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, TierTableActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
                 break;
             case R.id.nav_templates:
-                Intent intent = new Intent(this, TemplateTableActivity.class);
-                startActivityForResult(intent, TemplateTableActivity.REQUEST_CODE);
+                Toast.makeText(this, "Ya estás en plantillas", Toast.LENGTH_SHORT).show();
                 break;
             case R.id.nav_settings:
-                Toast.makeText(this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
-                break;
+                intent = new Intent(this, ConfigActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);                break;
             case R.id.nav_logout:
                 logout();
+                intent = new Intent(this, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, LoginActivity.REQUEST_CODE);
                 break;
         }
 
@@ -147,6 +156,12 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         Intent resultIntent = new Intent();
         setResult(RESULT_OK, resultIntent);
         finish();
+    }
+
+    public void cambiarTituloToolbar() {
+        Toolbar toolbar = b.appBarMain.toolbar;
+        toolbar.setTitle("Template Board");
+        setSupportActionBar(toolbar);
     }
     //endregion
 
