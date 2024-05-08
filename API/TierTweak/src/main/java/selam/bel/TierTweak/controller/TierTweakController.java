@@ -10,9 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import selam.bel.TierTweak.exception.Response;
+import selam.bel.TierTweak.mappers.FieldMapper;
 import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
+import selam.bel.TierTweak.model.service.Field.IFieldService;
 import selam.bel.TierTweak.model.service.Template.ITemplateService;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
 import selam.bel.TierTweak.model.service.User.IUserService;
@@ -28,6 +30,8 @@ public class TierTweakController {
     private ITierService tierService;
     @Autowired
     private ITemplateService templateService;
+    @Autowired
+    private IFieldService fieldService;
 
 
     @Autowired
@@ -36,6 +40,8 @@ public class TierTweakController {
     private TierMapper tierMapper;
     @Autowired
     private TemplateMapper templateMapper;
+    @Autowired
+    private FieldMapper fieldMapper;
 
 
     @GetMapping("/users/all")
@@ -72,6 +78,18 @@ public class TierTweakController {
     })
     public ResponseEntity<?> getTiersByMail(@PathVariable String mail){
         return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
+    }
+
+    @GetMapping("/fields/{mail}/{name}")
+    @Operation(summary = "Obtener el tier del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha obtenido el tier correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener el tier  del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTiersByMailAndName(@PathVariable String mail, @PathVariable String name){
+        return ResponseEntity.ok(fieldMapper.tofieldTierValuesDTO(fieldService.findByMailAndName(mail, name)));
     }
 
     @GetMapping("/templates/{mail}")

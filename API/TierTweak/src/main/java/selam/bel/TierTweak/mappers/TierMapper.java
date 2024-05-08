@@ -16,6 +16,7 @@ public class TierMapper {
     @Autowired
     private ModelMapper modelMapper;
 
+    //region ToTierInfoDTO
     public TierTInfoDTO toTInfoDTO(Tier tier) {
         return modelMapper.map(tier, TierTInfoDTO.class);
     }
@@ -31,5 +32,6 @@ public class TierMapper {
     public List<Tier> fromTInfoDTO(List<TierTInfoDTO> tierTInfoDTOList) {
         return tierTInfoDTOList.stream().map(this::fromTInfoDTO).toList();
     }
+    //endregion
 
 }

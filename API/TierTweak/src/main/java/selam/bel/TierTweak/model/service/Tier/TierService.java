@@ -2,7 +2,9 @@ package selam.bel.TierTweak.model.service.Tier;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import selam.bel.TierTweak.model.entity.Field;
 import selam.bel.TierTweak.model.entity.Tier;
+import selam.bel.TierTweak.model.repository.IFieldRepository;
 import selam.bel.TierTweak.model.repository.ITierRepository;
 
 import java.util.List;
@@ -12,6 +14,7 @@ public class TierService implements ITierService {
 
     @Autowired
     private ITierRepository tierRepository;
+
 
     @Override
     public List<Tier> findAll() {
@@ -42,6 +45,4 @@ public class TierService implements ITierService {
     public List<Tier> findByMail(String mail) {
         return tierRepository.findByMail(mail);
     }
-
-
 }

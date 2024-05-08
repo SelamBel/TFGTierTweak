@@ -13,4 +13,7 @@ import java.util.List;
 public interface ITierRepository extends CrudRepository<Tier, Long>{
     @Query("SELECT t FROM Tier t WHERE t.userCreator.email = ?1")
     List<Tier> findByMail(String mail);
+
+    @Query("SELECT t FROM Tier t WHERE t.userCreator.email = ?1 AND t.name = ?2")
+    Tier findByMailAndName(String mail, String name);
 }
