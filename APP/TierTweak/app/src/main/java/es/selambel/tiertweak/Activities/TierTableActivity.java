@@ -46,6 +46,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         super.onCreate(savedInstanceState);
         b = ActivityTierTableBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
+
         cargarListaTieres();
         cambiarTituloToolbar();
         //region Botón Añadir Tier
@@ -80,7 +81,6 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         txtUserMail.setText(user.getEmail());
         //endregion
         //endregion
-
     }
 
     //region Drawer Methods
@@ -169,6 +169,9 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        Toast.makeText(this, "Se ha pulsado " + listaTieres.get(position).getName(), Toast.LENGTH_SHORT).show();
+        TierTInfoDTO tier = listaTieres.get(position);
+        Intent intent = new Intent(this, WatchTierActivity.class);
+        intent.putExtra("tier", tier.getName());
+        startActivityForResult(intent, WatchTierActivity.REQUEST_CODE);
     }
 }

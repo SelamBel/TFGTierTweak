@@ -19,6 +19,9 @@
         android:theme="@style/Theme.TierTweak"
         tools:targetApi="31">
         <activity
+            android:name=".Activities.WatchTierActivity"
+            android:exported="false" />
+        <activity
             android:name=".Activities.ConfigActivity"
             android:exported="false" />
         <activity

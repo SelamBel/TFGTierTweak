@@ -24,6 +24,7 @@ public class ConnectionService implements IConnectionService {
     public static final String USERS = BASE + "/api/users";
     public static final String TIERS = BASE + "/api/tiers";
     public static final String TEMPLATES = BASE + "/api/templates";
+    public static final String FIELDS = BASE + "/api/fields";
 
 
 

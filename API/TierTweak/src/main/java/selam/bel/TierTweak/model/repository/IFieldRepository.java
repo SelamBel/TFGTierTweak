@@ -11,6 +11,6 @@ import java.util.List;
 @Hidden
 @Repository
 public interface IFieldRepository extends CrudRepository<Field, Long>{
-    @Query("SELECT f FROM Field f join f.ofTemplate t join t.userCreator u join u.tiers tiers WHERE u.email = ?1 and tiers.name = ?2")
+    @Query("SELECT f FROM Field f JOIN f.fieldValues val join val.ofTier tier join tier.userCreator u WHERE u.email = ?1 AND tier.name = ?2")
     List<Field> findByMail(String mail, String tierName);
 }

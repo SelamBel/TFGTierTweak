@@ -28,6 +28,29 @@
         <item name="android:paddingEnd">10dp</item>
         <item name="android:textColor">@color/mainWhite</item>
         <item name="android:textColorHighlight">@color/red</item>
-
     </style>
+
+    <!-- Estilo para la tabla -->
+    <style name="TableLayoutStyle">
+        <item name="android:padding">10dp</item>
+        <item name="android:divider">@drawable/table_divider</item>
+        <item name="android:dividerHeight">1dp</item>
+    </style>
+
+    <!-- Estilo para las filas -->
+    <style name="TableRowStyle">
+        <item name="android:background">@android:color/white</item>
+        <item name="android:padding">10dp</item>
+    </style>
+
+    <!-- Estilo para las celdas -->
+    <style name="CellTextStyle">
+        <item name="android:background">@android:color/white</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
 </resources>

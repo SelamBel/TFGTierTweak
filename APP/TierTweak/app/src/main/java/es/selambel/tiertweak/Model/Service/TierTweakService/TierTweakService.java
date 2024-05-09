@@ -10,6 +10,7 @@ import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserLoginDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
+import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
@@ -46,6 +47,12 @@ public class TierTweakService implements ITierTweakService {
         listaTemplate = connectionService.getJSON(ConnectionService.TIERS, email);
         List<TemplateTempInfoDTO> tieres = Arrays.asList(ConverterJSON.fromJSON(listaTemplate, TemplateTempInfoDTO[].class));
         return new ArrayList<>(tieres);
+    }
+
+    @Override
+    public ArrayList<Field_TierValuesDTO> getFieldTierValues(String email, String tierName) throws ExecutionException, JsonProcessingException, InterruptedException {
+        String userJson = connectionService.getJSON(ConnectionService.FIELDS, email + "/" + tierName);
+        return (ArrayList<Field_TierValuesDTO>) ConverterJSON.fromListJSON(userJson, Field_TierValuesDTO.class);
     }
 
 
