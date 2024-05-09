@@ -29,4 +29,8 @@
     <string name="configUser">Save user in preferences</string>
     <string name="configPass">Save password in preferences</string>
     <string name="configSaveBtn">Save Preferences</string>
+    <string name="topMenuWatchTierSave">Save</string>
+    <string name="topMenuWatchTierRevert">Revert</string>
+    <string name="topMenuWatchTierGoBack">Go Back</string>
+    <string name="topMenuWatchTierAdd">Add</string>
 </resources>

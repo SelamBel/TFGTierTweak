@@ -1,12 +1,17 @@
 package es.selambel.tiertweak.Activities;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
 import android.widget.EditText;
-import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,6 +24,7 @@ import es.selambel.tiertweak.Model.DTOs.GetTierValues.TierValue_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
+import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
 
 public class WatchTierActivity extends AppCompatActivity {
@@ -36,14 +42,7 @@ public class WatchTierActivity extends AppCompatActivity {
 
         cargarTier();
         rellenarTabla();
-
-
-        //region Menu Superior Opcional
-        setSupportActionBar(b.include.myToolBar);
-        getSupportActionBar().setTitle(getIntent().getStringExtra("tier"));
-        //endregion
-
-
+        introducirToolbar();
     }
 
     private void cargarTier() {
@@ -58,32 +57,33 @@ public class WatchTierActivity extends AppCompatActivity {
         }
     }
 
+    //region Crear las tablas
     private void rellenarTabla() {
-        TableLayout tableLayout = b.tableLayaout;
-        TableRow headerRow = new TableRow(this);
+        hacerHeader();
+        hacerTabla();
+    }
 
-        // Encabezados de columna
+    private void hacerHeader() {
+        TableRow headerRow = new TableRow(this);
         for (Field_TierValuesDTO field : fields) {
-            // Agregar el nombre del campo como encabezado de columna
             TextView fieldNameTextView = new TextView(this);
             fieldNameTextView.setText(field.getFieldname());
+            aplicarEstilosHeader(fieldNameTextView);
             headerRow.addView(fieldNameTextView);
         }
-        tableLayout.addView(headerRow);
-// Suponiendo que todas las columnas tienen la misma cantidad de valores
+        b.tableLayaout.addView(headerRow);
+    }
+
+    private void hacerTabla() {
         int numRows = fields.get(0).getFieldValues().size();
-
-// Iterar sobre los valores de las filas
+        // Filas
         for (int i = 0; i < numRows; i++) {
-            TableRow tableRow = new TableRow(this); // Crear una nueva fila para cada conjunto de valores
+            TableRow tableRow = new TableRow(this);
 
-            // Iterar sobre los campos y agregar los valores correspondientes a la fila
+            // Columnas
             for (final Field_TierValuesDTO field : fields) {
                 List<TierValue_TierValuesDTO> fieldValues = field.getFieldValues();
-                // Obtener el valor correspondiente para esta fila y campo
                 final TierValue_TierValuesDTO value = fieldValues.get(i);
-
-                // Crear un EditText y establecer el valor actual
                 final EditText editText = new EditText(this);
                 editText.setText(value.getValue());
 
@@ -99,18 +99,80 @@ public class WatchTierActivity extends AppCompatActivity {
 
                     @Override
                     public void afterTextChanged(Editable s) {
-                        editText.setBackground(getDrawable(android.R.color.holo_red_light));
+                        editText.setBackground(getDrawable(R.color.green));
                     }
                 });
 
-                // Agregar el EditText como contenido de la celda
+                aplicarEstilosEditText(editText);
                 tableRow.addView(editText);
             }
-
-            // Agregar fila a la tabla
-            tableLayout.addView(tableRow);
+            b.tableLayaout.addView(tableRow);
         }
-
-
     }
+    //endregion
+
+    //region Aplicar estilos a las tablas
+    private void aplicarEstilosHeader(TextView view) {
+        view.setBackground(getDrawable(R.color.red));
+        view.setGravity(Gravity.CENTER);
+        view.setTextSize(25);
+        view.setPadding(30, 10, 30, 10);
+        aplicarEstilosGenerales(view);
+    }
+
+    private void aplicarEstilosEditText(EditText view) {
+        view.setBackground(getDrawable(R.color.mainGray));
+        view.setGravity(Gravity.CENTER);
+        view.setTextSize(20);
+        view.setPadding(30, 10, 30, 10);
+        aplicarEstilosGenerales(view);
+    }
+
+    private void aplicarEstilosGenerales(View view){
+        view.setMinimumHeight(100);
+    }
+    //endregion
+
+    //region MENU SUPERIOR
+    // Añade el menú superior
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.save_revert_changes, menu);
+        return true;
+    }
+
+    // Las opciones del menú superior
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.goBack:
+                setResult(RESULT_CANCELED);
+                finish();
+                return true;
+            case R.id.add_new_values:
+                // Añadir nuevos valores
+                Toast.makeText(this, "Añadir nuevos valores", Toast.LENGTH_SHORT).show();
+                return true;
+            case R.id.save_changes:
+                // Guardar los cambios
+                Toast.makeText(this, "Cambios guardados", Toast.LENGTH_SHORT).show();
+                setResult(RESULT_OK);
+                finish();
+                return true;
+            case R.id.revert_changes:
+                // Revertir los cambios
+                Toast.makeText(this, "Cambios revertidos", Toast.LENGTH_SHORT).show();
+                setResult(RESULT_CANCELED);
+                finish();
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    public void introducirToolbar(){
+        setSupportActionBar(b.include.myToolBar);
+        getSupportActionBar().setTitle(getIntent().getStringExtra("tier"));
+    }
+    //endregion
 }

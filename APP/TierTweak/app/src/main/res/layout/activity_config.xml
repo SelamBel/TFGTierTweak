@@ -15,7 +15,7 @@
 
         <include
             android:id="@+id/app_go_back"
-            layout="@layout/appbar_go_back"
+            layout="@layout/appbar_sizeguide"
             app:layout_constraintStart_toStartOf="parent" />
 
         <LinearLayout

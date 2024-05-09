@@ -13,6 +13,12 @@
     <!-- TOP MENU_OPTIONAL -->
     <string name="topMenuOptGoBack">Volver</string>
 
+    <!-- TOP MENU WATCH TIER -->
+    <string name="topMenuWatchTierGoBack">Volver</string>
+    <string name="topMenuWatchTierAdd">Añadir</string>
+    <string name="topMenuWatchTierSave">Guardar</string>
+    <string name="topMenuWatchTierRevert">Revertir</string>
+
     <!-- DRAWER -->
     <string name="menu_inicio">Inicio</string>
     <string name="menu_templates">Plantillas</string>
