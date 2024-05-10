@@ -4,9 +4,9 @@ import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import selam.bel.TierTweak.dto.Authentication.UserCreateDTO;
-import selam.bel.TierTweak.dto.Authentication.UserLoginDTO;
-import selam.bel.TierTweak.dto.GetUsers.UserGUserDTO;
+import selam.bel.TierTweak.model.dto.Authentication.UserCreateDTO;
+import selam.bel.TierTweak.model.dto.Authentication.UserLoginDTO;
+import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.repository.IRoleRepository;
 

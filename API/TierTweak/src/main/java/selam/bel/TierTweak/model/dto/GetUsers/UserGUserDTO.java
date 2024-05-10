@@ -1,11 +1,8 @@
-package selam.bel.TierTweak.dto.GetUsers;
+package selam.bel.TierTweak.model.dto.GetUsers;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import selam.bel.TierTweak.dto.GetUsers.RoleGUserDTO;
-import selam.bel.TierTweak.dto.GetUsers.TemplateGUserDTO;
-import selam.bel.TierTweak.dto.GetUsers.TierGUserDTO;
 
 import java.io.Serializable;
 import java.util.List;

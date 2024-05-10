@@ -17,5 +17,10 @@ public class FieldService implements IFieldService{
         return fieldRepository.findByMail(mail, name);
     }
 
+    @Override
+    public void save(List<Field> fields) {
+        fieldRepository.saveAll(fields);
+    }
+
 
 }

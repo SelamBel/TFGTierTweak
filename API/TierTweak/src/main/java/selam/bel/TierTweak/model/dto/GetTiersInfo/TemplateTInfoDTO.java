@@ -1,20 +1,19 @@
-package selam.bel.TierTweak.dto.GetTiersInfo;
+package selam.bel.TierTweak.model.dto.GetTiersInfo;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class TierTInfoDTO implements Serializable {
+public class TemplateTInfoDTO implements Serializable {
     private String name;
     private LocalDateTime date_creation;
     private UserTInfoDTO userCreator;
-    private TemplateTInfoDTO madeWithTemplate;
 }

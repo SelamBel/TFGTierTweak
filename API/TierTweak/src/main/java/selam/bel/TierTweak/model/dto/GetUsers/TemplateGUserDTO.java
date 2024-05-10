@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.dto.GetUsers;
+package selam.bel.TierTweak.model.dto.GetUsers;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

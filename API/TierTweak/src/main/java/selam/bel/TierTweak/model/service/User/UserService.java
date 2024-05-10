@@ -3,6 +3,7 @@ package selam.bel.TierTweak.model.service.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import selam.bel.TierTweak.exception.User.UserNotFoundException;
+import selam.bel.TierTweak.exception.User.UserSaveException;
 import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.repository.IUserRepository;
 
@@ -40,9 +41,18 @@ public class UserService implements IUserService{
     }
 
     @Override
-    public User update(Long id, User user) {
-        userRepository.findById(id).orElseThrow( () -> new UserNotFoundException(id));
-        user.setId(id);
-        return userRepository.save(user);
+    public User update(String email, User newUser) {
+        User oldUser = userRepository.findUserByEmail(email).orElseThrow( () -> new UserNotFoundException(email));
+        oldUser.setEmail(newUser.getEmail());
+        oldUser.setName(newUser.getName());
+        oldUser.setSurname(newUser.getSurname());
+        oldUser.setTemplates(newUser.getTemplates());
+        oldUser.setTiers(newUser.getTiers());
+
+        try {
+            return userRepository.save(oldUser);
+        } catch (Exception e) {
+            throw new UserSaveException("Error al actualizar el usuario");
+        }
     }
 }

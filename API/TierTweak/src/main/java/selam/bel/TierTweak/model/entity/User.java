@@ -40,7 +40,7 @@ public class User implements UserDetails {
     private String password;
 
     // El usuario tiene X roles
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(
             name = "user_is_role",
             joinColumns = @JoinColumn(name = "id_usuario"),
@@ -50,12 +50,22 @@ public class User implements UserDetails {
 
     // El usuario ha creado X plantillas
 
-    @OneToMany(mappedBy = "userCreator")
+    @OneToMany(mappedBy = "userCreator", cascade = CascadeType.ALL)
     private List<Template> templates;
 
     // El usuario ha creado X tiers
-    @OneToMany(mappedBy = "userCreator")
+    @OneToMany(mappedBy = "userCreator", cascade = CascadeType.ALL)
     private List<Tier> tiers;
+
+    @Override
+    public String toString() {
+        return  "id=" + id +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                '}';
+    }
 
     //region Authorities
     @Override

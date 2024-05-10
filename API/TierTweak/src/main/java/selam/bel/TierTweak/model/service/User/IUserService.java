@@ -13,6 +13,6 @@ public interface IUserService {
     User findByEmail(String email);
     User save(User user);
     void delete(Long id);
-    User update(Long id, User user);
+    User update(String email, User user);
 
 }

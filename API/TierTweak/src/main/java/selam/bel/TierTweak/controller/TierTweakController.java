@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import selam.bel.TierTweak.exception.Response;
@@ -14,6 +15,7 @@ import selam.bel.TierTweak.mappers.FieldMapper;
 import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
+import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.service.Field.IFieldService;
 import selam.bel.TierTweak.model.service.Template.ITemplateService;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
@@ -102,6 +104,21 @@ public class TierTweakController {
     })
     public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail){
         return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
+    }
+
+    @PutMapping("/users/{mail}")
+    @Operation(summary = "Actualizar el usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha actualizado el usuario correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al actualizar el usuario  del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> updateUserByMail(@PathVariable String mail, @RequestBody UserGUserDTO userDTO){
+        userService.update(mail, userMapper.fromGUserDTO(userDTO));
+        String message = "Usuario actualizado correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
 }

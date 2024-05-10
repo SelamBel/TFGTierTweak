@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.dto.GetUsers;
+package selam.bel.TierTweak.model.dto.GetUsers;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,6 +9,7 @@ import java.io.Serializable;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class RoleGUserDTO implements Serializable {
-    private String roleName;
+public class FieldTypeGUserDTO implements Serializable {
+    private String fieldtype;
+    private String constraint;
 }

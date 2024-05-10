@@ -29,16 +29,4 @@ public class ControllerExceptionHandler {
         return new ResponseEntity<Response>(Response.validationError(errores), HttpStatus.BAD_REQUEST);
 
     }
-
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
-        String errorMessage = "Correo ya en uso";
-        return new ResponseEntity<>(errorMessage, HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<String> handleBadCredentialsException(BadCredentialsException ex) {
-        String errorMessage = "Correo o contraseña erroneos";
-        return new ResponseEntity<>(errorMessage, HttpStatus.BAD_REQUEST);
-    }
 }
