@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface IFieldService {
     List<Field> findByMailAndName(String mail, String name);
-    void save(List<Field> field);
+    void save(String mail, String name, List<Field> field);
 }

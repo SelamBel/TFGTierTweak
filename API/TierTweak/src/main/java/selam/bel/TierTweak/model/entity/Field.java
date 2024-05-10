@@ -27,17 +27,25 @@ public class Field {
         private Double weight;
 
         // El campo es de X plantilla
-        @ManyToOne
+        @ManyToOne(cascade = CascadeType.ALL)
         @JoinColumn(referencedColumnName = "id", name = "id_template")
         private Template ofTemplate;
 
         // El campo es del tipo X
-        @ManyToOne
+        @ManyToOne(cascade = CascadeType.ALL)
         @JoinColumn(referencedColumnName = "id", name = "id_fieldtype")
         private FieldType fieldType;
 
         // El campo tiene X posibles valores
-        @OneToMany(mappedBy = "ofField")
+        @OneToMany(mappedBy = "ofField", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
         private List<TierValue> fieldValues;
 
+        @Override
+        public String toString() {
+                return "Field{" +
+                        "weight=" + weight +
+                        ", fieldname='" + fieldname + '\'' +
+                        ", id=" + id +
+                        '}';
+        }
 }

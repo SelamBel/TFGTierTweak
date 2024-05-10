@@ -29,6 +29,14 @@ public class FieldType {
     @OneToMany(mappedBy = "fieldType")
     private List<Field> fieldsWithThisType;
 
+    @Override
+    public String toString() {
+        return "FieldType{" +
+                "constraint='" + constraint + '\'' +
+                ", fieldtype='" + fieldtype + '\'' +
+                ", id=" + id +
+                '}';
+    }
 }
 
 

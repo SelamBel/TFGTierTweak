@@ -40,4 +40,13 @@ public class Template {
         // La plantilla tiene X campos
         @OneToMany(mappedBy = "ofTemplate")
         private List<Field> fields;
+
+        @Override
+        public String toString() {
+                return "Template{" +
+                        "date_creation=" + date_creation +
+                        ", name='" + name + '\'' +
+                        ", id=" + id +
+                        '}';
+        }
 }

@@ -40,4 +40,13 @@ public class Tier {
     // Tiene X valores
     @OneToMany(mappedBy = "ofTier")
     private List<TierValue> values;
+
+    @Override
+    public String toString() {
+        return "Tier{" +
+                "date_creation=" + date_creation +
+                ", name='" + name + '\'' +
+                ", id=" + id +
+                '}';
+    }
 }

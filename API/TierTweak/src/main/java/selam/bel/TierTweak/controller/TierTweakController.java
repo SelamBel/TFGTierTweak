@@ -15,11 +15,14 @@ import selam.bel.TierTweak.mappers.FieldMapper;
 import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
+import selam.bel.TierTweak.model.dto.GetTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.service.Field.IFieldService;
 import selam.bel.TierTweak.model.service.Template.ITemplateService;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
 import selam.bel.TierTweak.model.service.User.IUserService;
+
+import java.util.List;
 
 @CrossOrigin(origins = {"*"})
 @RestController
@@ -46,6 +49,7 @@ public class TierTweakController {
     private FieldMapper fieldMapper;
 
 
+    //region USERS
     @GetMapping("/users/all")
     @Operation(summary = "Obtener todos los usuarios con todos sus datos")
     @ApiResponses(value = {
@@ -70,42 +74,6 @@ public class TierTweakController {
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findByEmail(mail)));
     }
 
-    @GetMapping("/tiers/{mail}")
-    @Operation(summary = "Obtener los tieres del usuario del correo especificado")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Se han obtenido los tieres correctamente",
-                    content= @Content(schema = @Schema(implementation = String.class))),
-            @ApiResponse(responseCode = "400", description = "Error al obtener los tiers del usuario",
-                    content = @Content(schema = @Schema(implementation = Response.class)))
-    })
-    public ResponseEntity<?> getTiersByMail(@PathVariable String mail){
-        return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
-    }
-
-    @GetMapping("/fields/{mail}/{name}")
-    @Operation(summary = "Obtener el tier del usuario del correo especificado con nombre especificado")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Se ha obtenido el tier correctamente",
-                    content= @Content(schema = @Schema(implementation = String.class))),
-            @ApiResponse(responseCode = "400", description = "Error al obtener el tier  del usuario",
-                    content = @Content(schema = @Schema(implementation = Response.class)))
-    })
-    public ResponseEntity<?> getTiersByMailAndName(@PathVariable String mail, @PathVariable String name){
-        return ResponseEntity.ok(fieldMapper.tofieldTierValuesDTO(fieldService.findByMailAndName(mail, name)));
-    }
-
-    @GetMapping("/templates/{mail}")
-    @Operation(summary = "Obtener las plantillas / templates del usuario del correo especificado")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Se han obtenido las plantillas correctamente",
-                    content= @Content(schema = @Schema(implementation = String.class))),
-            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas del usuario",
-                    content = @Content(schema = @Schema(implementation = Response.class)))
-    })
-    public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail){
-        return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
-    }
-
     @PutMapping("/users/{mail}")
     @Operation(summary = "Actualizar el usuario del correo especificado")
     @ApiResponses(value = {
@@ -120,5 +88,65 @@ public class TierTweakController {
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
+    //endregion
+
+    //region TIERS
+    @GetMapping("/tiers/{mail}")
+    @Operation(summary = "Obtener los tieres del usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido los tieres correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener los tiers del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTiersByMail(@PathVariable String mail){
+        return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
+    }
+    //endregion
+
+    //region FIELDS
+    @GetMapping("/fields/{mail}/{name}")
+    @Operation(summary = "Obtener el tier del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha obtenido el tier correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener el tier  del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTiersByMailAndName(@PathVariable String mail, @PathVariable String name){
+        return ResponseEntity.ok(fieldMapper.tofieldTierValuesDTO(fieldService.findByMailAndName(mail, name)));
+    }
+
+    @PutMapping("/fields/{mail}/{name}")
+    @Operation(summary = "Actualizar el tier del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha actualizado el tier correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al actualizar el tier  del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> updateTiersByMailAndName(@PathVariable String mail, @PathVariable String name, @RequestBody List<Field_TierValuesDTO> fieldTierValuesDTO){
+        fieldService.save(mail, name, fieldMapper.fromTierValueGFieldValDTO(fieldTierValuesDTO));
+        String message = "Valores del tier actualizados correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
+    }
+    //endregion
+
+    //region TEMPLATES
+    @GetMapping("/templates/{mail}")
+    @Operation(summary = "Obtener las plantillas / templates del usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido las plantillas correctamente",
+                    content= @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail){
+        return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
+    }
+    //endregion
+
+
 
 }
