@@ -29,6 +29,7 @@ import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
@@ -101,15 +102,15 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     }
 
     private Object getTemplates() {
-        String listaTieres = "";
         try {
-            ConnectionService connectionService = ConnectionService.getInstance();
-            listaTieres = connectionService.getJSON(ConnectionService.TEMPLATES, user.getEmail());
-            List<TemplateTempInfoDTO> tieres = ConverterJSON.fromListJSON(listaTieres, TemplateTempInfoDTO.class);
-            return tieres;
+            TierTweakService tierTweakService = new TierTweakService();
+            return tierTweakService.getTemplates(user.getEmail());
         } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
-            return null;
+            Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
+            setResult(RESULT_CANCELED);
+            finish();
         }
+        return null;
     }
     //endregion
 

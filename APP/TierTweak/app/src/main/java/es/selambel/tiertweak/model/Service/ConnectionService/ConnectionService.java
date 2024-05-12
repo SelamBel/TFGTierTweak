@@ -1,5 +1,7 @@
 package es.selambel.tiertweak.Model.Service.ConnectionService;
 
+import androidx.annotation.NonNull;
+
 import java.io.BufferedReader;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -15,33 +17,16 @@ import java.util.concurrent.Future;
 
 public class ConnectionService implements IConnectionService {
 
-    //region API URLs
-    public static final String BASE = "http://192.168.0.157:8080";
-    public static final String LOGIN = BASE + "/auth/login";
-    public static final String REGISTER = BASE + "/auth/signup";
+    private static final int HTTP_SUCCESS_START = 200;
+    private static final int HTTP_SUCCESS_END = 299;
 
-    public static final String ALL = BASE + "/all";
-    public static final String USERS = BASE + "/api/users";
-    public static final String TIERS = BASE + "/api/tiers";
-    public static final String TEMPLATES = BASE + "/api/templates";
-    public static final String FIELDS = BASE + "/api/fields";
-
-
-
-
-    //endregion
     public static String TOKEN;
-
     private final ExecutorService executorService = Executors.newFixedThreadPool(2);
-
-    // Singleton instance
     private static ConnectionService instance = null;
 
-    // Private constructor
     private ConnectionService() {
     }
 
-    // Method to get the singleton instance
     public static ConnectionService getInstance() {
         if (instance == null) {
             instance = new ConnectionService();
@@ -49,69 +34,77 @@ public class ConnectionService implements IConnectionService {
         return instance;
     }
 
-    @Override
-    public String getJSON(String ApiUrl) throws ExecutionException, InterruptedException {
-        Future<String> future = executorService.submit(new Callable<String>() {
-            @Override
-            public String call() throws Exception {
-                URL url = new URL(ApiUrl);
-                HttpURLConnection con = (HttpURLConnection) url.openConnection();
-                con.setRequestMethod("GET");
-                con.setRequestProperty("Authorization", "Bearer " + TOKEN);
+    public enum ApiEndpoint {
+        BASE("http://192.168.0.157:8080"),
+        LOGIN(BASE.url + "/auth/login"),
+        REGISTER(BASE.url + "/auth/signup"),
+        USERS(BASE.url + "/api/users"),
+        TIERS(BASE.url + "/api/tiers"),
+        TEMPLATES(BASE.url + "/api/templates"),
+        FIELDS(BASE.url + "/api/fields");
 
-                return reformatResponse(con);
-            }
-        });
+        public final String url;
 
-        return future.get();
+        ApiEndpoint(String url) {
+            this.url = url;
+        }
     }
 
     @Override
-    public String getJSON(String ApiUrl, String pathVariable) throws ExecutionException, InterruptedException {
-        Future<String> future = executorService.submit(new Callable<String>() {
-            @Override
-            public String call() throws Exception {
-                URL url = new URL(ApiUrl + "/" + pathVariable);
-                HttpURLConnection con = (HttpURLConnection) url.openConnection();
-                con.setRequestMethod("GET");
-                con.setRequestProperty("Authorization", "Bearer " + TOKEN);
-
-                return reformatResponse(con);
-            }
-        });
-
-        return future.get();
+    public String getJSON(ApiEndpoint endpoint) throws ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url, "GET", null);
     }
 
     @Override
-    public String postJSON(String ApiUrl, String json) throws ExecutionException, InterruptedException {
+    public String getJSON(ApiEndpoint endpoint, String pathVariable) throws ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url + "/" + pathVariable, "GET", null);
+    }
+
+    @Override
+    public String postJSON(ApiEndpoint endpoint, String json) throws ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url, "POST", json);
+    }
+
+    @Override
+    public String postJSON(ApiEndpoint endpoint, String pathVariable, String json) throws IOException, ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url + "/" + pathVariable, "POST", json);
+    }
+
+    @Override
+    public String putJSON(ApiEndpoint endpoint, String pathVariable, String json) throws IOException, ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url + "/" + pathVariable, "PUT", json);
+    }
+
+    private String executeRequest(String apiUrl, String method, String json) throws ExecutionException, InterruptedException {
         Future<String> future = executorService.submit(new Callable<String>() {
             @Override
             public String call() throws Exception {
-                URL url = new URL(ApiUrl);
+                URL url = new URL(apiUrl);
                 HttpURLConnection con = (HttpURLConnection) url.openConnection();
-                con.setRequestMethod("POST");
+                con.setRequestMethod(method);
                 con.setRequestProperty("Content-Type", "application/json");
+                if (TOKEN != null)
+                    con.setRequestProperty("Authorization", "Bearer " + TOKEN);
 
-                // Habilitar el envío de datos
-                con.setDoOutput(true);
-
-                // Escribir el cuerpo del JSON en la solicitud
-                try (DataOutputStream wr = new DataOutputStream(con.getOutputStream())) {
-                    byte[] jsonBytes = json.getBytes(StandardCharsets.UTF_8);
-                    wr.write(jsonBytes);
+                if (json != null) {
+                    con.setDoOutput(true);
+                    try (DataOutputStream wr = new DataOutputStream(con.getOutputStream())) {
+                        byte[] jsonBytes = json.getBytes(StandardCharsets.UTF_8);
+                        wr.write(jsonBytes);
+                    }
                 }
 
-                return reformatResponse(con);
+                return getResponse(con);
             }
         });
 
         return future.get();
     }
 
-    private String reformatResponse(HttpURLConnection con) throws IOException {
+    @NonNull
+    private String getResponse(HttpURLConnection con) throws IOException {
         BufferedReader in;
-        boolean success = con.getResponseCode() < 400;
+        boolean success = con.getResponseCode() >= HTTP_SUCCESS_START && con.getResponseCode() <= HTTP_SUCCESS_END;
 
         if (success) {
             in = new BufferedReader(new InputStreamReader(con.getInputStream()));

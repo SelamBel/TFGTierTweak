@@ -29,6 +29,7 @@ import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
 
@@ -155,10 +156,8 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     private Object getTieres() {
         String listaTieres = "";
         try {
-            ConnectionService connectionService = ConnectionService.getInstance();
-            listaTieres = connectionService.getJSON(ConnectionService.TIERS, user.getEmail());
-            List<TierTInfoDTO> tieres = ConverterJSON.fromListJSON(listaTieres, TierTInfoDTO.class);
-            return tieres;
+            TierTweakService tierTweakService = new TierTweakService();
+            return tierTweakService.getTieres(user.getEmail());
         } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
             return null;
         }

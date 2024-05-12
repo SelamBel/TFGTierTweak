@@ -13,12 +13,14 @@ import android.widget.Toast;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Exceptions.ExceptionManager;
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserCreateDTO;
+import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
@@ -76,19 +78,11 @@ public class NewAccActivity extends AppCompatActivity {
         String json;
         String respuesta = null;
 
+        TierTweakService tierTweakService = new TierTweakService();
         try {
-            json = ConverterJSON.toJSON(new UserCreateDTO(name, surname, email, passwd, roleIds));
-        } catch (Exception e) {
-            Toast.makeText(this, "Error convirtiendo el usuario a JSON", Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        ConnectionService connectionService = ConnectionService.getInstance();
-        try {
-            respuesta = ConverterJSON.getMessage(connectionService.postJSON(ConnectionService.REGISTER, json));
-        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
-            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
-            return;
+            respuesta = tierTweakService.createAccount(name, surname, email, passwd, roleIds);
+        } catch (ExecutionException | InterruptedException | IOException e) {
+            ExceptionManager.cutToMessage(e);
         }
 
         Toast.makeText(this, respuesta, Toast.LENGTH_LONG).show();

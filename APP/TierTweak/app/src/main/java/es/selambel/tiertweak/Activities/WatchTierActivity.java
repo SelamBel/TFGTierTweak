@@ -30,7 +30,10 @@ import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
 public class WatchTierActivity extends AppCompatActivity {
 
     private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
+    private static int headerRows;
+    private static int valueRows;
     private static ArrayList<Field_TierValuesDTO> fields;
+    private static String currentTierName;
     public static final int REQUEST_CODE = 813;
     private ActivityWatchTierBinding b;
 
@@ -45,25 +48,13 @@ public class WatchTierActivity extends AppCompatActivity {
         introducirToolbar();
     }
 
-    private void cargarTier() {
-        TierTweakService tts = new TierTweakService();
-        String tierName = getIntent().getStringExtra("tier");
-        try {
-            fields = tts.getFieldTierValues(user.getEmail(), tierName);
-        } catch (Exception e) {
-            Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
-            setResult(RESULT_CANCELED);
-            finish();
-        }
-    }
-
     //region Crear las tablas
     private void rellenarTabla() {
-        hacerHeader();
-        hacerTabla();
+        makeTableHeader();
+        buildTable();
     }
 
-    private void hacerHeader() {
+    private void makeTableHeader() {
         TableRow headerRow = new TableRow(this);
         for (Field_TierValuesDTO field : fields) {
             TextView fieldNameTextView = new TextView(this);
@@ -74,40 +65,43 @@ public class WatchTierActivity extends AppCompatActivity {
         b.tableLayaout.addView(headerRow);
     }
 
-    private void hacerTabla() {
-        int numRows = fields.get(0).getFieldValues().size();
+    // Hace una tabla con la cantidad de fields que tiene el tier de ancho, y la mayor cantidad
+    // de valores para un mismo field, como el largo. Luego rellena los valores FILA A FILA.
+    private void buildTable() {
+        headerRows = fields.size();
+        valueRows = fields.stream()
+                .mapToInt(field -> field.getFieldValues().size())
+                .max()
+                .orElse(0);
         // Filas
-        for (int i = 0; i < numRows; i++) {
+        for (int i = 0; i < valueRows; i++) {
             TableRow tableRow = new TableRow(this);
-
             // Columnas
-            for (final Field_TierValuesDTO field : fields) {
+            for (int j = 0; j < headerRows; j++) {
+                Field_TierValuesDTO field = fields.get(j);
                 List<TierValue_TierValuesDTO> fieldValues = field.getFieldValues();
-                final TierValue_TierValuesDTO value = fieldValues.get(i);
-                final EditText editText = new EditText(this);
-                editText.setText(value.getValue());
-
-                // Agregar un listener para detectar cambios en el EditText
-                editText.addTextChangedListener(new TextWatcher() {
-                    @Override
-                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                    }
-
-                    @Override
-                    public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    }
-
-                    @Override
-                    public void afterTextChanged(Editable s) {
-                        editText.setBackground(getDrawable(R.color.green));
-                    }
-                });
-
-                aplicarEstilosEditText(editText);
+                EditText editText = new EditText(this);
+                if (i < fieldValues.size()) {
+                    TierValue_TierValuesDTO value = fieldValues.get(i);
+                    editText.setText(value.getValue());
+                }
+                addListenerToEditText(editText);
+                applyEditTextStyles(editText);
                 tableRow.addView(editText);
             }
             b.tableLayaout.addView(tableRow);
         }
+    }
+
+    private void addValueRow() {
+        TableRow tableRow = new TableRow(this);
+        for (Field_TierValuesDTO field : fields) {
+            EditText editText = new EditText(this);
+            applyEditTextStyles(editText);
+            addListenerToEditText(editText);
+            tableRow.addView(editText);
+        }
+        b.tableLayaout.addView(tableRow);
     }
     //endregion
 
@@ -120,7 +114,7 @@ public class WatchTierActivity extends AppCompatActivity {
         aplicarEstilosGenerales(view);
     }
 
-    private void aplicarEstilosEditText(EditText view) {
+    private void applyEditTextStyles(EditText view) {
         view.setBackground(getDrawable(R.color.mainGray));
         view.setGravity(Gravity.CENTER);
         view.setTextSize(20);
@@ -128,8 +122,25 @@ public class WatchTierActivity extends AppCompatActivity {
         aplicarEstilosGenerales(view);
     }
 
-    private void aplicarEstilosGenerales(View view){
+    private void aplicarEstilosGenerales(View view) {
         view.setMinimumHeight(100);
+    }
+
+    private void addListenerToEditText(EditText editText) {
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                editText.setBackground(getDrawable(R.color.green));
+            }
+        });
     }
     //endregion
 
@@ -152,27 +163,68 @@ public class WatchTierActivity extends AppCompatActivity {
                 return true;
             case R.id.add_new_values:
                 // Añadir nuevos valores
-                Toast.makeText(this, "Añadir nuevos valores", Toast.LENGTH_SHORT).show();
+                addValueRow();
+                Toast.makeText(this, "Añadida nueva fila de valores", Toast.LENGTH_SHORT).show();
                 return true;
             case R.id.save_changes:
-                // Guardar los cambios
-                Toast.makeText(this, "Cambios guardados", Toast.LENGTH_SHORT).show();
+                saveChanges();
                 setResult(RESULT_OK);
                 finish();
                 return true;
             case R.id.revert_changes:
-                // Revertir los cambios
+                // Reinicia la actividad
                 Toast.makeText(this, "Cambios revertidos", Toast.LENGTH_SHORT).show();
-                setResult(RESULT_CANCELED);
                 finish();
+                startActivity(getIntent());
                 return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    public void introducirToolbar(){
+    public void introducirToolbar() {
         setSupportActionBar(b.include.myToolBar);
         getSupportActionBar().setTitle(getIntent().getStringExtra("tier"));
     }
     //endregion
+
+    private void saveChanges() {
+        int filas = b.tableLayaout.getChildCount();
+        for (int i = 1; i < filas; i++) {
+            TableRow columnas = (TableRow) b.tableLayaout.getChildAt(i);
+            for (int j = 0; j < columnas.getChildCount(); j++) {
+                EditText editText = (EditText) columnas.getChildAt(j);
+                // Comprueba si el fondo del campo es verde (en teoría debería haber cambiado el valor)
+                if (editText.getBackground().getConstantState() == getResources().getDrawable(R.color.green).getConstantState()) {
+                    List<TierValue_TierValuesDTO> fieldValues = fields.get(j).getFieldValues();
+                    // Si es una fila nueva, añade un nuevo valor. Si no, actualiza el valor existente.
+                    if (i - 1 >= fieldValues.size()) {
+                        fieldValues.add(new TierValue_TierValuesDTO(editText.getText().toString()));
+                    } else {
+                        fieldValues.get(i - 1).setValue(editText.getText().toString());
+                    }
+                }
+            }
+        }
+        TierTweakService tts = new TierTweakService();
+        try {
+            tts.updateTier(user.getEmail(), currentTierName, fields);
+            Toast.makeText(this, "Cambios guardados correctamente", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error guardando los cambios", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void cargarTier() {
+        TierTweakService tts = new TierTweakService();
+        currentTierName = getIntent().getStringExtra("tier");
+        try {
+            fields = tts.getFieldTierValues(user.getEmail(), currentTierName);
+        } catch (Exception e) {
+            Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
+            setResult(RESULT_CANCELED);
+            finish();
+        }
+    }
+
+
 }
