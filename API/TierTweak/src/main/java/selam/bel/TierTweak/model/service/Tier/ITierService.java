@@ -12,4 +12,7 @@ public interface ITierService {
     void delete(Long id);
     Tier update(Long id, Tier tier);
     List<Tier> findByMail(String mail);
+    void updateTierName(String newName, Tier tier);
+    Tier findByName(String name);
+    Tier findByMailAndName(String mail, String name);
 }
