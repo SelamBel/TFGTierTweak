@@ -5,7 +5,6 @@ import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
-import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -20,6 +19,8 @@ public interface ITierTweakService {
     ArrayList<TierTInfoDTO> getTieres(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
     ArrayList<TemplateTempInfoDTO> getTemplates(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
     ArrayList<Field_TierValuesDTO> getFieldTierValues(String email, String tierName) throws ExecutionException, JsonProcessingException, InterruptedException;
-    String updateTier(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException;
+    String updateTierFields(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException;
     String updateUser(String email, UserGUserDTO user) throws ExecutionException, IOException, InterruptedException;
+    String deleteTier(String email, String tierName) throws ExecutionException, IOException, InterruptedException;
+    String updateTierName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
 }

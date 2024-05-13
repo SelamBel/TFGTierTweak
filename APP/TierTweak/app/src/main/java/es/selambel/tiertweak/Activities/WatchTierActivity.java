@@ -207,7 +207,7 @@ public class WatchTierActivity extends AppCompatActivity {
         }
         TierTweakService tts = new TierTweakService();
         try {
-            tts.updateTier(user.getEmail(), currentTierName, fields);
+            tts.updateTierFields(user.getEmail(), currentTierName, fields);
             Toast.makeText(this, "Cambios guardados correctamente", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Toast.makeText(this, "Error guardando los cambios", Toast.LENGTH_SHORT).show();

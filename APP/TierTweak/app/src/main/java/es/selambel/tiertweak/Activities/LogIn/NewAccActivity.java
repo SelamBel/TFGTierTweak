@@ -35,12 +35,7 @@ public class NewAccActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         b = ActivityNewAccBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
-        //region Menu Superior Opcional
-        // Añade el menú superior
-        setSupportActionBar(b.include.myToolBar);
-        // Quita el nombre de la app del menú
-        getSupportActionBar().setTitle("");
-        //endregion
+        setMenu();
 
         b.btnCreateAcc.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -132,6 +127,12 @@ public class NewAccActivity extends AppCompatActivity {
                 return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+    private void setMenu() {
+        // Añade el menú superior
+        setSupportActionBar(b.include.myToolBar);
+        // Quita el nombre de la app del menú
+        getSupportActionBar().setTitle("");
     }
     //endregion
 }

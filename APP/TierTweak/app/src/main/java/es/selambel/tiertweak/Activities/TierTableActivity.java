@@ -1,14 +1,18 @@
 package es.selambel.tiertweak.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
@@ -19,6 +23,7 @@ import android.widget.Toast;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.android.material.navigation.NavigationView;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -27,6 +32,7 @@ import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Model.Adapter.TierAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
+import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
@@ -40,6 +46,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
     private static ArrayList<TierTInfoDTO> listaTieres;
     public static final int REQUEST_CODE = 810;
+    private TierAdapter miadaptador;
     private ActivityTierTableBinding b;
 
     @Override
@@ -73,16 +80,13 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
         navigationView.setNavigationItemSelectedListener(this);
         navigationView.setCheckedItem(R.id.nav_home);
+        fillTopNav(navigationView);
+        //endregion
 
-        //region Rellena el Nav superior con datos de user
-        View headerView = navigationView.getHeaderView(0);
-        TextView txtUserName = headerView.findViewById(R.id.txtUserName);
-        TextView txtUserMail = headerView.findViewById(R.id.txtUserMail);
-        txtUserName.setText(user.getName() + " " + user.getSurname());
-        txtUserMail.setText(user.getEmail());
-        //endregion
-        //endregion
+        registerForContextMenu(b.listView);
     }
+
+
 
     //region Drawer Methods
     @Override
@@ -136,6 +140,14 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         toolbar.setTitle("Tier Board");
         setSupportActionBar(toolbar);
     }
+
+    private void fillTopNav(NavigationView navigationView) {
+        View headerView = navigationView.getHeaderView(0);
+        TextView txtUserName = headerView.findViewById(R.id.txtUserName);
+        TextView txtUserMail = headerView.findViewById(R.id.txtUserMail);
+        txtUserName.setText(user.getName() + " " + user.getSurname());
+        txtUserMail.setText(user.getEmail());
+    }
     //endregion
 
     //region Lista Tieres
@@ -147,7 +159,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         }
 
         ListView listView = b.listView;
-        TierAdapter miadaptador = new TierAdapter(this, R.layout.tier_card, listaTieres);
+        miadaptador = new TierAdapter(this, R.layout.tier_card, listaTieres);
 
         listView.setAdapter(miadaptador);
         listView.setOnItemClickListener(this);
@@ -164,7 +176,94 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     }
     //endregion
 
+    //region MENU CONTEXTUAL
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        getMenuInflater().inflate(R.menu.contextual_table, menu);
+        super.onCreateContextMenu(menu, v, menuInfo);
+    }
 
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+
+        AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        TierTInfoDTO tierSelected = (TierTInfoDTO) b.listView.getItemAtPosition(info.position);
+
+        int id = item.getItemId();
+        switch (id) {
+            case R.id.eliminar:
+                pedirConfirmacionDeBorrado(tierSelected);
+                break;
+
+            case R.id.editar:
+                Intent intent = new Intent(this, EditTableName.class);
+                intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                if (intent.resolveActivity(getPackageManager()) != null) {
+                    startActivityForResult(intent, EditTableName.REQUEST_CODE);
+                }
+                break;
+        }
+        return super.onContextItemSelected(item);
+    }
+
+    private void pedirConfirmacionDeBorrado(TierTInfoDTO tierSelected) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Confirmación");
+        builder.setMessage("¿Estás seguro de borrar " + tierSelected.getName() + "?");
+        builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                TierTweakService tierTweakService = new TierTweakService();
+                try {
+                    tierTweakService.deleteTier(tierSelected.getName(), user.getEmail());
+                } catch (ExecutionException | InterruptedException | IOException e) {
+                    Toast.makeText(TierTableActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
+                }
+
+                miadaptador.notifyDataSetChanged();
+                dialog.dismiss();
+            }
+        });
+
+        builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(TierTableActivity.this, "No se ha eliminado", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            }
+        });
+
+        // Mostrar el diálogo
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+    //endregion
+
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == EditTableName.REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                String mail = user.getEmail();
+                String oldName = data.getStringExtra("OLD_NAME");
+                String newName = data.getStringExtra("NEW_NAME");
+
+                TierTweakService tierTweakService = new TierTweakService();
+                try {
+                    tierTweakService.updateTierName(mail, oldName, newName);
+                    cargarListaTieres();
+                    miadaptador.notifyDataSetChanged();
+                    Toast.makeText(this, "Nombre cambiado a " + CleanTitles.cleanString(newName), Toast.LENGTH_SHORT).show();
+                } catch (ExecutionException | InterruptedException | IOException e) {
+                    Toast.makeText(this, "Error al cambiar el nombre", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(this, "Se ha cancelado el cambio de nombre", Toast.LENGTH_SHORT).show();
+            }
+        }
+
+    }
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {

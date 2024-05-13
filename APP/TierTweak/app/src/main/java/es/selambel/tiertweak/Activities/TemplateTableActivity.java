@@ -38,7 +38,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
     private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
     private static ArrayList<TemplateTempInfoDTO> listaTemp;
-    public static final int REQUEST_CODE = 810;
+    public static final int REQUEST_CODE = 811;
     private ActivityTierTableBinding b;
 
     @Override

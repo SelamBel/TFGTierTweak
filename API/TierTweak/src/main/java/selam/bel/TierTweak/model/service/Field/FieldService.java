@@ -20,13 +20,13 @@ public class FieldService implements IFieldService {
     }
 
     @Override
-    public void save(String mail, String name, List<Field> fields) {
+    public void save(String mail, String name, List<Field> newFields) {
         List<Field> existingFields = findByMailAndName(mail, name);
         Tier tier = new Tier();
 
-        for (int i = 0; i < fields.size(); i++) {
-            Field currentField = fields.get(i);
-            List<TierValue> newValues = currentField.getFieldValues();
+        for (int i = 0; i < newFields.size(); i++) {
+            Field newField = newFields.get(i);
+            List<TierValue> newValues = newField.getFieldValues();
             Field existingField = existingFields.get(i);
             List<TierValue> tierValues = existingField.getFieldValues();
             for (int j = 0; j < newValues.size(); j++) {

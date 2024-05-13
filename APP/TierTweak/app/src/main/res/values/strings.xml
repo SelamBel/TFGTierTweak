@@ -51,12 +51,16 @@
     <string name="drawerGoToLogIn">Iniciar Sesion</string>
 
     <!-- TIER INFO -->
-    <string name="TierCreatedBy">Tier creada por</string>
+    <string name="TierCreatedBy">Tier creado por</string>
     <string name="TemplateCreatedBy">Plantilla creada por</string>
 
     <!-- CONFIG -->
     <string name="configUser">Guardar usuario en preferencias</string>
     <string name="configPass">Guardar contraseña en preferencias</string>
     <string name="configSaveBtn">Guardar configuracion</string>
+
+    <!-- EDIT TABLE -->
+    <string name="editTableTitle">Editar nombre</string>
+    <string name="editTableBtn">CONFIRMAR NOMBRE</string>
 
 </resources>

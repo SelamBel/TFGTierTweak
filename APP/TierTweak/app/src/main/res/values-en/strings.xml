@@ -33,4 +33,6 @@
     <string name="topMenuWatchTierRevert">Revert</string>
     <string name="topMenuWatchTierGoBack">Go Back</string>
     <string name="topMenuWatchTierAdd">Add</string>
+    <string name="editTableTitle">Edit name</string>
+    <string name="editTableBtn">CONFIRM NAME</string>
 </resources>

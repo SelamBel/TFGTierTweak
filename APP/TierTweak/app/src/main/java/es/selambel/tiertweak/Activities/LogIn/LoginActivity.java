@@ -106,7 +106,7 @@ public class LoginActivity extends AppCompatActivity {
         if (checkIfSaveAllowed(PREF_SAVE_USER)) {
             b.etxtEMail.setText(sharedPreferences.getString(PREF_USER, ""));
         }
-        if (checkIfSaveAllowed(PREF_SAVE_USER)) {
+        if (checkIfSaveAllowed(PREF_SAVE_PASS)) {
             b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS, ""));
         }
     }

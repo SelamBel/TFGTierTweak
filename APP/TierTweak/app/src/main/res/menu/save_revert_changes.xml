@@ -5,22 +5,22 @@
     <item android:title="@string/topMenuWatchTierGoBack"
         android:icon="@drawable/ic_toolbar_go_back"
         android:id="@+id/goBack"
-        app:showAsAction="ifRoom"
+        app:showAsAction="always"
         />
     <item android:title="@string/topMenuWatchTierAdd"
         android:icon="@drawable/ic_toolbar_add_tier"
         android:id="@+id/add_new_values"
-        app:showAsAction="ifRoom"
+        app:showAsAction="always"
         />
     <item android:title="@string/topMenuWatchTierSave"
         android:icon="@drawable/ic_toolbar_save_changes"
         android:id="@+id/save_changes"
-        app:showAsAction="ifRoom"
+        app:showAsAction="always"
         />
     <item android:title="@string/topMenuWatchTierRevert"
         android:icon="@drawable/ic_toolbar_revert_changes"
         android:id="@+id/revert_changes"
-        app:showAsAction="ifRoom"
+        app:showAsAction="always"
         />
 
 

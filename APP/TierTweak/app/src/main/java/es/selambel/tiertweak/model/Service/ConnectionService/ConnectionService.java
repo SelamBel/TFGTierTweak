@@ -41,7 +41,9 @@ public class ConnectionService implements IConnectionService {
         USERS(BASE.url + "/api/users"),
         TIERS(BASE.url + "/api/tiers"),
         TEMPLATES(BASE.url + "/api/templates"),
-        FIELDS(BASE.url + "/api/fields");
+        FIELDS(BASE.url + "/api/fields"),
+
+        UPDATE_TIER_NAME(BASE.url + "/api/tiers/updateName");
 
         public final String url;
 
@@ -73,6 +75,11 @@ public class ConnectionService implements IConnectionService {
     @Override
     public String putJSON(ApiEndpoint endpoint, String pathVariable, String json) throws IOException, ExecutionException, InterruptedException {
         return executeRequest(endpoint.url + "/" + pathVariable, "PUT", json);
+    }
+
+    @Override
+    public String putJSON(ApiEndpoint endpoint, String json) throws IOException, ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url, "PUT", json);
     }
 
     private String executeRequest(String apiUrl, String method, String json) throws ExecutionException, InterruptedException {

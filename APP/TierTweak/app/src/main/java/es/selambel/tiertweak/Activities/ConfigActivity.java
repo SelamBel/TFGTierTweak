@@ -62,7 +62,7 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         toggle.syncState();
 
         navigationView.setNavigationItemSelectedListener(this);
-        navigationView.setCheckedItem(R.id.nav_home);
+        navigationView.setCheckedItem(R.id.nav_settings);
 
         //region Rellena el Nav superior con datos de user
         View headerView = navigationView.getHeaderView(0);

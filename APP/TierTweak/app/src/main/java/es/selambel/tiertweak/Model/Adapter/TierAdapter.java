@@ -1,5 +1,7 @@
 package es.selambel.tiertweak.Model.Adapter;
 
+import static es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles.cleanString;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
@@ -41,15 +44,23 @@ public class TierAdapter extends ArrayAdapter<TierTInfoDTO> {
         String UserName = tieresDelUsuario.get(position).getName();
         String TierHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
         String TemplateHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
-        String Fecha = tieresDelUsuario.get(position).getDate_creation().toString();
 
-        tierName.setText(UserName);
-        txtTierHechaPor.setText(getContext().getString(R.string.TierCreatedBy) + " " + TierHechaPor);
-        txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + TemplateHechaPor);
+        String Fecha = null;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
+            Fecha = tieresDelUsuario.get(position).getDate_creation().format(formatter);
+        } else {
+            Fecha = tieresDelUsuario.get(position).getDate_creation().toString();
+        }
+
+        tierName.setText(cleanString(UserName));
+        txtTierHechaPor.setText(getContext().getString(R.string.TierCreatedBy) + " " + cleanString(TierHechaPor));
+        txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + cleanString(TemplateHechaPor));
         txtFecha.setText(Fecha);
 
         return miFila;
-
     }
+
+
 
 }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserCreateDTO;
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserLoginDTO;
+import es.selambel.tiertweak.Model.DTOs.ChangeTierName.ChangeTierNameDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
@@ -60,7 +61,7 @@ public class TierTweakService implements ITierTweakService {
     }
 
     @Override
-    public String updateTier(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException {
+    public String updateTierFields(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException {
         String json = ConverterJSON.toJSON(fields);
         return connectionService.putJSON(ConnectionService.ApiEndpoint.FIELDS, email + "/" + tierName, json);
     }
@@ -69,5 +70,18 @@ public class TierTweakService implements ITierTweakService {
     public String updateUser(String email, UserGUserDTO user) throws ExecutionException, IOException, InterruptedException {
         String json = ConverterJSON.toJSON(user);
         return connectionService.postJSON(ConnectionService.ApiEndpoint.USERS, email, json);
+    }
+
+    @Override
+    public String deleteTier(String email, String tierName) throws ExecutionException, IOException, InterruptedException {
+//        String json = ConverterJSON.toJSON(user);
+//        return connectionService.postJSON(ConnectionService.ApiEndpoint.USERS, email, json);
+        return "Not implemented";
+    }
+
+    @Override
+    public String updateTierName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException {
+        String json = ConverterJSON.toJSON(new ChangeTierNameDTO(email, oldName, newName));
+        return connectionService.putJSON(ConnectionService.ApiEndpoint.UPDATE_TIER_NAME, json);
     }
 }
