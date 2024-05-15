@@ -35,4 +35,9 @@
     <string name="topMenuWatchTierAdd">Add</string>
     <string name="editTableTitle">Edit name</string>
     <string name="editTableBtn">CONFIRM NAME</string>
+    <string name="moreInfoMusicPlay">Play</string>
+    <string name="moreInfoMusicPause">Stop</string>
+    <string name="moreInfoMusicStop">Restart</string>
+    <string name="moreInfoMusicTitle">Music</string>
+    <string name="moreInfoOptionsTitle">Options</string>
 </resources>

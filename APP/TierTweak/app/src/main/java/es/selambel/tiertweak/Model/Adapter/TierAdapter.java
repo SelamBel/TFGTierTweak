@@ -42,7 +42,7 @@ public class TierAdapter extends ArrayAdapter<TierTInfoDTO> {
         TextView txtFecha = miFila.findViewById(R.id.txtFechaCreacionTier);
 
         String UserName = tieresDelUsuario.get(position).getName();
-        String TierHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
+        String TierHechaPor = tieresDelUsuario.get(position).getUserCreator().getName();
         String TemplateHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
 
         String Fecha = null;

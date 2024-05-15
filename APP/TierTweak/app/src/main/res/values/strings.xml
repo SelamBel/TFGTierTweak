@@ -63,4 +63,11 @@
     <string name="editTableTitle">Editar nombre</string>
     <string name="editTableBtn">CONFIRMAR NOMBRE</string>
 
+    <!-- MUSIC BUTTONS -->
+    <string name="moreInfoMusicPlay">Reproducir</string>
+    <string name="moreInfoMusicPause">Pausar</string>
+    <string name="moreInfoMusicStop">Reiniciar</string>
+    <string name="moreInfoMusicTitle">Musica</string>
+    <string name="moreInfoOptionsTitle">Opciones</string>
+
 </resources>

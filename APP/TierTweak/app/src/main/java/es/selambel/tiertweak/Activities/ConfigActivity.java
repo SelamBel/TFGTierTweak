@@ -1,5 +1,6 @@
 package es.selambel.tiertweak.Activities;
 
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +10,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -29,12 +31,14 @@ import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
+import es.selambel.tiertweak.Model.Service.MediaPlayer.MusicPlayer;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityConfigBinding;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 public class ConfigActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+    MusicPlayer musicPlayer;
     private final String FILE_NAME_SAVEALLOWED = "saveAllowed";
     private final String PREF_SAVE_USER = "saveUser";
     private final String PREF_SAVE_PASS = "savePass";
@@ -49,6 +53,7 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         setContentView(b.getRoot());
         cambiarTituloToolbar();
         setSwitchesByPreferences();
+        musicPlayer = MusicPlayer.getInstance(this, R.raw.achiles);
 
         //region Drawer
         DrawerLayout drawer = b.drawerLayout;
@@ -72,6 +77,7 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         txtUserMail.setText(user.getEmail());
         //endregion
         //endregion
+
         b.btnSavePref.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -79,8 +85,32 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
             }
         });
 
+        //region Botones Musica
+        b.btnMusicPause.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                musicPlayer.pauseMusic();
+            }
+        });
+
+        b.btnMusicPlay.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                musicPlayer.playMusic();
+            }
+        });
+
+        b.btnMusicStop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                musicPlayer.stopMusic();
+            }
+        });
+        //endregion
+
     }
 
+    //region Preferences
     private void savePreferences() {
         Boolean user = b.switchUser.isChecked();
         Boolean pass = b.switchPass.isChecked();
@@ -98,6 +128,7 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         b.switchUser.setChecked(user);
         b.switchPass.setChecked(pass);
     }
+    //endregion
 
     //region Drawer Methods
     @Override
@@ -152,5 +183,4 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         setSupportActionBar(toolbar);
     }
     //endregion
-
 }
