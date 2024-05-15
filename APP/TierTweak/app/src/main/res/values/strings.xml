@@ -58,6 +58,7 @@
     <string name="configUser">Guardar usuario en preferencias</string>
     <string name="configPass">Guardar contraseña en preferencias</string>
     <string name="configSaveBtn">Guardar configuracion</string>
+    <string name="configGoToGithub" translatable="false">Github</string>
 
     <!-- EDIT TABLE -->
     <string name="editTableTitle">Editar nombre</string>

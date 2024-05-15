@@ -11,6 +11,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -78,13 +79,6 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         //endregion
         //endregion
 
-        b.btnSavePref.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                savePreferences();
-            }
-        });
-
         //region Botones Musica
         b.btnMusicPause.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -108,6 +102,22 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         });
         //endregion
 
+        //region Botones Preferencias / Github
+        b.btnSavePref.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                savePreferences();
+            }
+        });
+
+        b.btnGoToGithub.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent goToGithub = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/SelamBel"));
+                startActivity(goToGithub);
+            }
+        });
+        //endregion
     }
 
     //region Preferences
