@@ -84,4 +84,10 @@ public class TierTweakService implements ITierTweakService {
         String json = ConverterJSON.toJSON(new ChangeTierNameDTO(email, oldName, newName));
         return connectionService.putJSON(ConnectionService.ApiEndpoint.UPDATE_TIER_NAME, json);
     }
+
+    @Override
+    public String updateTemplateName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException {
+        String json = ConverterJSON.toJSON(new ChangeTierNameDTO(email, oldName, newName));
+        return connectionService.putJSON(ConnectionService.ApiEndpoint.UPDATE_TEMPLATE_NAME, json);
+    }
 }

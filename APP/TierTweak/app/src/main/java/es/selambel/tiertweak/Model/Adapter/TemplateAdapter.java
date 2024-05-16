@@ -1,5 +1,7 @@
 package es.selambel.tiertweak.Model.Adapter;
 
+import static es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles.cleanString;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -38,11 +40,11 @@ public class TemplateAdapter extends ArrayAdapter<TemplateTempInfoDTO> {
         TextView txtTemplateHechaPor = miFila.findViewById(R.id.txtTemplateHechaPor);
         TextView txtFecha = miFila.findViewById(R.id.txtFechaCreacionTemplate);
 
-        String UserName = templatesDeUser.get(position).getName();
+        String tempName = templatesDeUser.get(position).getName();
         String TemplateHechaPor = templatesDeUser.get(position).getUserCreator().getName();
         String Fecha = templatesDeUser.get(position).getDate_creation().toString();
 
-        txtTemplateName.setText(UserName);
+        txtTemplateName.setText(cleanString(tempName));
         txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + TemplateHechaPor);
         txtFecha.setText(Fecha);
 

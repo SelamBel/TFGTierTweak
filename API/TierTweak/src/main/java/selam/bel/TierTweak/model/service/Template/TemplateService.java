@@ -44,4 +44,15 @@ public class TemplateService implements ITemplateService {
     public List<Template> findByMail(String mail) {
         return templateRepository.findByMail(mail);
     }
+
+    @Override
+    public Template findByMailAndName(String mail, String name) {
+        return templateRepository.findByMailAndName(mail, name);
+    }
+
+    @Override
+    public void updateTemplateName(String newName, Template template) {
+        template.setName(newName);
+        templateRepository.save(template);
+    }
 }

@@ -43,7 +43,8 @@ public class ConnectionService implements IConnectionService {
         TEMPLATES(BASE.url + "/api/templates"),
         FIELDS(BASE.url + "/api/fields"),
 
-        UPDATE_TIER_NAME(BASE.url + "/api/tiers/updateName");
+        UPDATE_TIER_NAME(BASE.url + "/api/tiers/updateName"),
+        UPDATE_TEMPLATE_NAME(BASE.url + "/api/templates/updateName");
 
         public final String url;
 

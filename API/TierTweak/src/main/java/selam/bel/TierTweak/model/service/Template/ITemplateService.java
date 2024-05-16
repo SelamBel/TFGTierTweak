@@ -13,4 +13,6 @@ public interface ITemplateService {
     void delete(Long id);
     Template update(Long id, Template template);
     List<Template> findByMail(String mail);
+    Template findByMailAndName(String mail, String name);
+    void updateTemplateName(String newName, Template template);
 }

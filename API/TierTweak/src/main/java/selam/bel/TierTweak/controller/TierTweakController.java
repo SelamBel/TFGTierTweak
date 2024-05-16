@@ -15,9 +15,10 @@ import selam.bel.TierTweak.mappers.FieldMapper;
 import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
-import selam.bel.TierTweak.model.dto.ChangeTierName.ChangeTierNameDTO;
+import selam.bel.TierTweak.model.dto.ChangeName.ChangeNameDTO;
 import selam.bel.TierTweak.model.dto.GetTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
+import selam.bel.TierTweak.model.entity.Template;
 import selam.bel.TierTweak.model.entity.Tier;
 import selam.bel.TierTweak.model.service.Field.IFieldService;
 import selam.bel.TierTweak.model.service.Template.ITemplateService;
@@ -113,9 +114,9 @@ public class TierTweakController {
             @ApiResponse(responseCode = "400", description = "Error al actualizar el tier del usuario",
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
-    public ResponseEntity<?> updateTierName(@RequestBody ChangeTierNameDTO changeTierNameDTO) {
-        Tier tier = tierService.findByMailAndName(changeTierNameDTO.getMail(), changeTierNameDTO.getName());
-        tierService.updateTierName(changeTierNameDTO.getNewName(), tier);
+    public ResponseEntity<?> updateTierName(@RequestBody ChangeNameDTO changeNameDTO) {
+        Tier tier = tierService.findByMailAndName(changeNameDTO.getMail(), changeNameDTO.getName());
+        tierService.updateTierName(changeNameDTO.getNewName(), tier);
         String message = "Valores del tier actualizados correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
@@ -163,6 +164,22 @@ public class TierTweakController {
     })
     public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail) {
         return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
+    }
+
+    @PutMapping("/templates/updateName")
+    @Operation(summary = "Actualizar el nombre del template del usuario del correo especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha actualizado el template correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al actualizar el template del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> updateTemplateName(@RequestBody ChangeNameDTO changeNameDTO) {
+        Template template = templateService.findByMailAndName(changeNameDTO.getMail(), changeNameDTO.getName());
+        templateService.updateTemplateName(changeNameDTO.getNewName(), template);
+        String message = "Valores del template actualizados correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
     //endregion
 

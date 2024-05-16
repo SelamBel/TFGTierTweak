@@ -1,6 +1,7 @@
 package es.selambel.tiertweak.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -32,6 +33,7 @@ import es.selambel.tiertweak.Model.Adapter.TemplateAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
+import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
@@ -184,7 +186,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
-        TierTInfoDTO tierSelected = (TierTInfoDTO) b.listView.getItemAtPosition(info.position);
+        TemplateTempInfoDTO templateSelected = (TemplateTempInfoDTO) b.listView.getItemAtPosition(info.position);
 
         int id = item.getItemId();
         switch (id) {
@@ -193,12 +195,12 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
                 break;
 
             case R.id.eliminar:
-                pedirConfirmacionDeBorrado(tierSelected);
+                pedirConfirmacionDeBorrado(templateSelected);
                 break;
 
             case R.id.editar:
                 Intent intent = new Intent(this, EditTableName.class);
-                intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
                 if (intent.resolveActivity(getPackageManager()) != null) {
                     startActivityForResult(intent, EditTableName.REQUEST_CODE);
                 }
@@ -207,16 +209,16 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         return super.onContextItemSelected(item);
     }
 
-    private void pedirConfirmacionDeBorrado(TierTInfoDTO tierSelected) {
+    private void pedirConfirmacionDeBorrado(TemplateTempInfoDTO templateSelected) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Confirmación");
-        builder.setMessage("¿Estás seguro de borrar " + tierSelected.getName() + "?");
+        builder.setMessage("¿Estás seguro de borrar " + templateSelected.getName() + "?");
         builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTier(tierSelected.getName(), user.getEmail());
+                    tierTweakService.deleteTier(templateSelected.getName(), user.getEmail());
                 } catch (ExecutionException | InterruptedException | IOException e) {
 
                     Toast.makeText(TemplateTableActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
@@ -244,5 +246,30 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
         Toast.makeText(this, "Se ha pulsado " + listaTemp.get(position).getName(), Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == EditTableName.REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                String mail = user.getEmail();
+                String oldName = data.getStringExtra("OLD_NAME");
+                String newName = data.getStringExtra("NEW_NAME");
+
+                TierTweakService tierTweakService = new TierTweakService();
+                try {
+                    tierTweakService.updateTemplateName(mail, oldName, newName);
+                    cargarListaTemplates();
+                    miadaptador.notifyDataSetChanged();
+                    Toast.makeText(this, "Nombre cambiado a " + CleanTitles.cleanString(newName), Toast.LENGTH_SHORT).show();
+                } catch (ExecutionException | InterruptedException | IOException e) {
+                    Toast.makeText(this, "Error al cambiar el nombre", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(this, "Se ha cancelado el cambio de nombre", Toast.LENGTH_SHORT).show();
+            }
+        }
+
     }
 }

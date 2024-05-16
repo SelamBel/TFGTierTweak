@@ -1,4 +1,4 @@
-package selam.bel.TierTweak.model.dto.ChangeTierName;
+package selam.bel.TierTweak.model.dto.ChangeName;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ChangeTierNameDTO {
+public class ChangeNameDTO {
     private String mail;
     private String name;
     private String newName;
