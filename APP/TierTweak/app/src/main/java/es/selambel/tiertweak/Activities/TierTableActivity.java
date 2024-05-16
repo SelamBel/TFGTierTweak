@@ -25,7 +25,6 @@ import com.google.android.material.navigation.NavigationView;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
@@ -34,7 +33,6 @@ import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
-import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
@@ -57,6 +55,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
         cargarListaTieres();
         cambiarTituloToolbar();
+
         //region Botón Añadir Tier
         setSupportActionBar(b.appBarMain.toolbar);
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
@@ -179,7 +178,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     //region MENU CONTEXTUAL
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        getMenuInflater().inflate(R.menu.contextual_table, menu);
+        getMenuInflater().inflate(R.menu.contextual_table_tier, menu);
         super.onCreateContextMenu(menu, v, menuInfo);
     }
 

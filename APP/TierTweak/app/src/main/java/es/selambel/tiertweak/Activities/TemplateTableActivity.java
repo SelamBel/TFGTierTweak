@@ -7,8 +7,11 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
@@ -19,6 +22,7 @@ import android.widget.Toast;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.android.material.navigation.NavigationView;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -26,6 +30,7 @@ import java.util.concurrent.ExecutionException;
 import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Model.Adapter.TemplateAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
+import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
@@ -36,6 +41,7 @@ import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 public class TemplateTableActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
+    private TemplateAdapter miadaptador;
     private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
     private static ArrayList<TemplateTempInfoDTO> listaTemp;
     public static final int REQUEST_CODE = 811;
@@ -84,6 +90,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         //endregion
         //endregion
 
+        registerForContextMenu(b.listView);
     }
 
     //region Lista Templates
@@ -95,7 +102,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         }
 
         ListView listView = b.listView;
-        TemplateAdapter miadaptador = new TemplateAdapter(this, R.layout.template_card, listaTemp);
+        miadaptador = new TemplateAdapter(this, R.layout.template_card, listaTemp);
 
         listView.setAdapter(miadaptador);
         listView.setOnItemClickListener(this);
@@ -166,7 +173,73 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     }
     //endregion
 
+    //region MENU CONTEXTUAL
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        getMenuInflater().inflate(R.menu.contextual_table_template, menu);
+        super.onCreateContextMenu(menu, v, menuInfo);
+    }
 
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+
+        AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        TierTInfoDTO tierSelected = (TierTInfoDTO) b.listView.getItemAtPosition(info.position);
+
+        int id = item.getItemId();
+        switch (id) {
+            case R.id.crearTierConTemplate:
+                Toast.makeText(this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
+                break;
+
+            case R.id.eliminar:
+                pedirConfirmacionDeBorrado(tierSelected);
+                break;
+
+            case R.id.editar:
+                Intent intent = new Intent(this, EditTableName.class);
+                intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                if (intent.resolveActivity(getPackageManager()) != null) {
+                    startActivityForResult(intent, EditTableName.REQUEST_CODE);
+                }
+                break;
+        }
+        return super.onContextItemSelected(item);
+    }
+
+    private void pedirConfirmacionDeBorrado(TierTInfoDTO tierSelected) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Confirmación");
+        builder.setMessage("¿Estás seguro de borrar " + tierSelected.getName() + "?");
+        builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                TierTweakService tierTweakService = new TierTweakService();
+                try {
+                    tierTweakService.deleteTier(tierSelected.getName(), user.getEmail());
+                } catch (ExecutionException | InterruptedException | IOException e) {
+
+                    Toast.makeText(TemplateTableActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
+                }
+
+                miadaptador.notifyDataSetChanged();
+                dialog.dismiss();
+            }
+        });
+
+        builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(TemplateTableActivity.this, "No se ha eliminado", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            }
+        });
+
+        // Mostrar el diálogo
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+    //endregion
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {

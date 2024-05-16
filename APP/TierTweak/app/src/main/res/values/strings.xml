@@ -19,6 +19,13 @@
     <string name="topMenuWatchTierSave">Guardar</string>
     <string name="topMenuWatchTierRevert">Revertir</string>
 
+    <!-- CONTEXT MENU -->
+    <string name="contextMenuEdit">Editar</string>
+    <string name="contextMenuDelete">Eliminar</string>
+    <string name="contextCreateWithTemplate">Nuevo Tier</string>
+
+
+
     <!-- DRAWER -->
     <string name="menu_inicio">Inicio</string>
     <string name="menu_templates">Plantillas</string>

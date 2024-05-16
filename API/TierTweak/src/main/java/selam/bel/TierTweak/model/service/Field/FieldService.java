@@ -6,13 +6,18 @@ import selam.bel.TierTweak.model.entity.Field;
 import selam.bel.TierTweak.model.entity.Tier;
 import selam.bel.TierTweak.model.entity.TierValue;
 import selam.bel.TierTweak.model.repository.IFieldRepository;
+import selam.bel.TierTweak.model.repository.ITierRepository;
+import selam.bel.TierTweak.model.repository.ITierValueRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class FieldService implements IFieldService {
     @Autowired
     private IFieldRepository fieldRepository;
+    @Autowired
+    private ITierRepository tierRepository;
 
     @Override
     public List<Field> findByMailAndName(String mail, String name) {
@@ -20,33 +25,33 @@ public class FieldService implements IFieldService {
     }
 
     @Override
-    public void save(String mail, String name, List<Field> newFields) {
-        List<Field> existingFields = findByMailAndName(mail, name);
-        Tier tier = new Tier();
+    public void save(String mail, String name, List<Field> newFields, Tier tier) {
+        List<Field> oldFields = findByMailAndName(mail, name);
 
         for (int i = 0; i < newFields.size(); i++) {
             Field newField = newFields.get(i);
             List<TierValue> newValues = newField.getFieldValues();
-            Field existingField = existingFields.get(i);
-            List<TierValue> tierValues = existingField.getFieldValues();
+            Field oldField = oldFields.get(i);
+            List<TierValue> oldValues = new ArrayList<>(oldField.getFieldValues());
             for (int j = 0; j < newValues.size(); j++) {
                 TierValue newTierValue = newValues.get(j);
                 // Si ya existía este valor, lo actualiza, si no, crea uno nuevo
-                if (j < tierValues.size()) {
-                    TierValue tierValue = tierValues.get(j);
+                if (j < oldValues.size()) {
+                    TierValue tierValue = oldValues.get(j);
                     tierValue.setValue(newTierValue.getValue());
-                    // Guarda los valores del tier, para poder asignarlos a los nuevos valores que no tengan los datos
-                    tier = tierValue.getOfTier();
                 } else {
-                    newTierValue.setOfField(existingField);
+                    newTierValue.setOfField(oldField);
                     newTierValue.setOfTier(tier);
-                    tierValues.add(newTierValue);
+                    oldValues.add(newTierValue);
+                    // Si no había valores previos, añade una lista al repository del tier
+                    if (tier.getValues().isEmpty()) {
+                        tier.setValues(new ArrayList<>(oldValues));
+                        tierRepository.save(tier);
+                    }
                 }
             }
+            oldField.setFieldValues(oldValues); // Set the new list to the field
         }
-
-        fieldRepository.saveAll(existingFields);
+        fieldRepository.saveAll(oldFields);
     }
-
-
 }

@@ -5,6 +5,7 @@
     <string name="topMenuMainOpenSideMenu">Options</string>
     <string name="topMenuOptGoBack">Go Back</string>
     <string name="drawerGoToLogIn">Log In</string>
+    <string name="contextMenuEdit">Edit</string>
     <string name="menu_inicio">Home</string>
     <string name="menu_templates">Templates</string>
     <string name="menu_config">Settings</string>
@@ -40,4 +41,6 @@
     <string name="moreInfoMusicStop">Restart</string>
     <string name="moreInfoMusicTitle">Music</string>
     <string name="moreInfoOptionsTitle">Options</string>
+    <string name="contextMenuDelete">Delete</string>
+    <string name="contextCreateWithTemplate">New Tier</string>
 </resources>

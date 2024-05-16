@@ -3,11 +3,17 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
+        android:id="@+id/crearTierConTemplate"
+        android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        android:title="@string/contextCreateWithTemplate" />
+    <item
         android:id="@+id/editar"
         android:icon="@android:drawable/ic_menu_edit"
-        android:title="Editar" />
+        android:title="@string/contextMenuEdit" />
     <item
         android:id="@+id/eliminar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:icon="@android:drawable/ic_menu_close_clear_cancel"
-        android:title="Eliminar" />
+        android:title="@string/contextMenuDelete" />
 </menu>

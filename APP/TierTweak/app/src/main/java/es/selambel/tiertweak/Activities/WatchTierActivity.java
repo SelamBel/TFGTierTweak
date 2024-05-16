@@ -22,6 +22,7 @@ import java.util.List;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.TierValue_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
+import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
@@ -183,7 +184,8 @@ public class WatchTierActivity extends AppCompatActivity {
 
     public void introducirToolbar() {
         setSupportActionBar(b.include.myToolBar);
-        getSupportActionBar().setTitle(getIntent().getStringExtra("tier"));
+        String titulo = CleanTitles.cleanString(getIntent().getStringExtra("tier"));
+        getSupportActionBar().setTitle(titulo);
     }
     //endregion
 
