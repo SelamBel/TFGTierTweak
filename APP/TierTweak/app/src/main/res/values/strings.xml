@@ -25,7 +25,6 @@
     <string name="contextCreateWithTemplate">Nuevo Tier</string>
 
 
-
     <!-- DRAWER -->
     <string name="menu_inicio">Inicio</string>
     <string name="menu_templates">Plantillas</string>
@@ -62,6 +61,7 @@
     <string name="TemplateCreatedBy">Plantilla creada por</string>
 
     <!-- CONFIG -->
+    <string name="configToolbar">Configuracion</string>
     <string name="configUser">Guardar usuario en preferencias</string>
     <string name="configPass">Guardar contraseña en preferencias</string>
     <string name="configSaveBtn">Guardar configuracion</string>
@@ -77,5 +77,17 @@
     <string name="moreInfoMusicStop">Reiniciar</string>
     <string name="moreInfoMusicTitle">Musica</string>
     <string name="moreInfoOptionsTitle">Opciones</string>
+
+    <!-- CREATE TEMPLATE -->
+    <string name="createTemplateToolbar">Creación de plantilla</string>
+    <string name="createTemplateTitle">Titulo de la plantilla</string>
+    <string name="createTemplateAttributes">Atributos</string>
+    <string name="createTemplateBtn">CREAR</string>
+
+    <!-- CREATE FIELD -->
+    <string name="createFieldToolbar">Creación de atributo</string>
+    <string name="createFieldTitle">Nombre del atributo</string>
+    <string name="createFieldType">Tipo</string>
+    <string name="showFieldWeight">Peso</string>
 
 </resources>

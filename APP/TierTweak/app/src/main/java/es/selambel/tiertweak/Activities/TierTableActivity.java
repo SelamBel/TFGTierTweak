@@ -36,7 +36,6 @@ import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
-
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 public class TierTableActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
@@ -195,10 +194,10 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
                 break;
 
             case R.id.editar:
-                Intent intent = new Intent(this, EditTableName.class);
+                Intent intent = new Intent(this, EditTableNameActivity.class);
                 intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
                 if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(intent, EditTableName.REQUEST_CODE);
+                    startActivityForResult(intent, EditTableNameActivity.REQUEST_CODE);
                 }
                 break;
         }
@@ -242,7 +241,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EditTableName.REQUEST_CODE) {
+        if (requestCode == EditTableNameActivity.REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");

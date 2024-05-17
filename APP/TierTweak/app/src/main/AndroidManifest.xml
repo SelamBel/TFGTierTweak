@@ -19,7 +19,13 @@
         android:theme="@style/Theme.TierTweak"
         tools:targetApi="31">
         <activity
-            android:name=".Activities.EditTableName"
+            android:name=".Activities.CreateFieldActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.CreateTemplateActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.EditTableNameActivity"
             android:exported="false" />
         <activity
             android:name=".Activities.WatchTierActivity"

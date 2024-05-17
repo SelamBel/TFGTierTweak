@@ -25,17 +25,14 @@ import com.google.android.material.navigation.NavigationView;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.Activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.Model.Adapter.TemplateAdapter;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
-import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetUsers.UserGUserDTO;
 import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.Model.Service.ConnectionService.ConnectionService;
-import es.selambel.tiertweak.Model.Service.ConverterService.ConverterJSON;
 import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
 import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
@@ -64,7 +61,8 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(TemplateTableActivity.this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(TemplateTableActivity.this, CreateTemplateActivity.class);
+                startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
             }
         });
         //endregion
@@ -199,10 +197,10 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
                 break;
 
             case R.id.editar:
-                Intent intent = new Intent(this, EditTableName.class);
+                Intent intent = new Intent(this, EditTableNameActivity.class);
                 intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
                 if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(intent, EditTableName.REQUEST_CODE);
+                    startActivityForResult(intent, EditTableNameActivity.REQUEST_CODE);
                 }
                 break;
         }
@@ -251,7 +249,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EditTableName.REQUEST_CODE) {
+        if (requestCode == EditTableNameActivity.REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");

@@ -43,4 +43,13 @@
     <string name="moreInfoOptionsTitle">Options</string>
     <string name="contextMenuDelete">Delete</string>
     <string name="contextCreateWithTemplate">New Tier</string>
+    <string name="createTemplateTitle">Title of Template</string>
+    <string name="createTemplateBtn">CREATE</string>
+    <string name="createTemplateAttributes">Attributes</string>
+    <string name="createTemplateToolbar">Template Creation</string>
+    <string name="configToolbar">Configuration</string>
+    <string name="showFieldWeight">Weight</string>
+    <string name="createFieldToolbar">Attribute Creation</string>
+    <string name="createFieldTitle">Attribute\'s name</string>
+    <string name="createFieldType">Type</string>
 </resources>

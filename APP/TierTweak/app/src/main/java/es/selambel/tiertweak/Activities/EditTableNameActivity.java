@@ -15,7 +15,7 @@ import es.selambel.tiertweak.Model.Service.CleanTitles.CleanTitles;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityEditTableNameBinding;
 
-public class EditTableName extends AppCompatActivity {
+public class EditTableNameActivity extends AppCompatActivity {
 
     private static String currentName;
 
