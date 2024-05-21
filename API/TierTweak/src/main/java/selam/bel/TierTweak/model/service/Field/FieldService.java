@@ -54,4 +54,9 @@ public class FieldService implements IFieldService {
         }
         fieldRepository.saveAll(oldFields);
     }
+
+    @Override
+    public void save(Field field) {
+        fieldRepository.save(field);
+    }
 }

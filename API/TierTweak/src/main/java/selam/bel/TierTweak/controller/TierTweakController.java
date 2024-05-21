@@ -16,10 +16,13 @@ import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.dto.ChangeName.ChangeNameDTO;
+import selam.bel.TierTweak.model.dto.CreateTemplate.User_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.GetTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
+import selam.bel.TierTweak.model.entity.Field;
 import selam.bel.TierTweak.model.entity.Template;
 import selam.bel.TierTweak.model.entity.Tier;
+import selam.bel.TierTweak.model.entity.User;
 import selam.bel.TierTweak.model.service.Field.IFieldService;
 import selam.bel.TierTweak.model.service.Template.ITemplateService;
 import selam.bel.TierTweak.model.service.Tier.ITierService;
@@ -177,6 +180,35 @@ public class TierTweakController {
     public ResponseEntity<?> updateTemplateName(@RequestBody ChangeNameDTO changeNameDTO) {
         Template template = templateService.findByMailAndName(changeNameDTO.getMail(), changeNameDTO.getName());
         templateService.updateTemplateName(changeNameDTO.getNewName(), template);
+        String message = "Valores del template actualizados correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
+    }
+
+    @PostMapping("/templates")
+    @Operation(summary = "Crear una nueva template")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha creado la template correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al crear la template del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> createTemplate(@RequestBody User_CreateTempDTO userCreateTempDTO) {
+        User user = userService.findByEmail(userCreateTempDTO.getEmail());
+        Template template = templateMapper.fromCreateTempDTO(userCreateTempDTO.getTemplate());
+
+        List<Field> fields = template.getFields();
+        for (Field field : fields){
+            field.setOfTemplate(template);
+            fieldService.save(field);
+        }
+
+        template.setUserCreator(user);
+        user.getTemplates().add(template);
+        userService.save(user);
+
+//        Template template = templateService.findByMailAndName(changeNameDTO.getMail(), changeNameDTO.getName());
+//        templateService.updateTemplateName(changeNameDTO.getNewName(), template);
         String message = "Valores del template actualizados correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);

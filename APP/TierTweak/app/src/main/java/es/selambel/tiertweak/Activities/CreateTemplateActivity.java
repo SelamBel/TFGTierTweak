@@ -7,6 +7,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -16,11 +17,16 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import es.selambel.tiertweak.Model.Adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Field_CreateTempDTO;
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Template_CreateTempDTO;
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.User_CreateTempDTO;
 import es.selambel.tiertweak.Model.Repository.EFieldType;
+import es.selambel.tiertweak.Model.Service.TierTweakService.TierTweakService;
+import es.selambel.tiertweak.Model.UserSingleton;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateTemplateBinding;
 
@@ -104,6 +110,24 @@ public class CreateTemplateActivity extends AppCompatActivity {
     }
 
     private void createTemplate() {
+        Template_CreateTempDTO template = new Template_CreateTempDTO();
+        template.setName(b.etxtNewTemplateName.getText().toString());
+        template.setFields(fieldList);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            template.setDate_creation(LocalDateTime.now());
+        }
+        String email = UserSingleton.getInstance().getUser().getEmail();
+        User_CreateTempDTO user = new User_CreateTempDTO(email, template);
+
+        try {
+            TierTweakService service = new TierTweakService();
+            service.createTemplate(user);
+            Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
+            setResult(RESULT_OK);
+            finish();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
+        }
     }
     //endregion
 

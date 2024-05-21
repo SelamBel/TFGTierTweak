@@ -269,5 +269,12 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             }
         }
 
+        if (requestCode == CreateTemplateActivity.REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                cargarListaTemplates();
+                miadaptador.notifyDataSetChanged();
+            }
+        }
+
     }
 }

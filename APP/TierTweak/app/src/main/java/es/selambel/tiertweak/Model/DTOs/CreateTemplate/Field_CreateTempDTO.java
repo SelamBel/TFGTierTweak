@@ -5,7 +5,6 @@ public class Field_CreateTempDTO {
     private Double weight;
     private Template_CreateTempDTO ofTemplate;
     private String fieldType;
-
     private String constraint;
 
     public Field_CreateTempDTO(String fieldName, Double weight, Template_CreateTempDTO ofTemplate, String fieldType, String constraint) {

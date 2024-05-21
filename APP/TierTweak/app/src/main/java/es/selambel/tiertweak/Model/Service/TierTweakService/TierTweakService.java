@@ -5,6 +5,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserCreateDTO;
 import es.selambel.tiertweak.Model.DTOs.Authentication.UserLoginDTO;
 import es.selambel.tiertweak.Model.DTOs.ChangeTierName.ChangeTierNameDTO;
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Template_CreateTempDTO;
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.User_CreateTempDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
@@ -89,5 +91,11 @@ public class TierTweakService implements ITierTweakService {
     public String updateTemplateName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException {
         String json = ConverterJSON.toJSON(new ChangeTierNameDTO(email, oldName, newName));
         return connectionService.putJSON(ConnectionService.ApiEndpoint.UPDATE_TEMPLATE_NAME, json);
+    }
+
+    @Override
+    public String createTemplate(User_CreateTempDTO user) throws ExecutionException, IOException, InterruptedException {
+        String json = ConverterJSON.toJSON(user);
+        return connectionService.postJSON(ConnectionService.ApiEndpoint.TEMPLATES, json);
     }
 }

@@ -1,6 +1,9 @@
 package es.selambel.tiertweak.Model.Service.TierTweakService;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Template_CreateTempDTO;
+import es.selambel.tiertweak.Model.DTOs.CreateTemplate.User_CreateTempDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.Model.DTOs.GetTiersInfo.TierTInfoDTO;
@@ -24,4 +27,5 @@ public interface ITierTweakService {
     String deleteTier(String email, String tierName) throws ExecutionException, IOException, InterruptedException;
     String updateTierName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
     String updateTemplateName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
+    String createTemplate(User_CreateTempDTO user) throws ExecutionException, IOException, InterruptedException;
 }

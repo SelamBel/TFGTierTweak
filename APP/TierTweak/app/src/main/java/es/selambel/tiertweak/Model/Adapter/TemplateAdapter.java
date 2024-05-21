@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 import es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo.TemplateTempInfoDTO;
@@ -42,7 +43,14 @@ public class TemplateAdapter extends ArrayAdapter<TemplateTempInfoDTO> {
 
         String tempName = templatesDeUser.get(position).getName();
         String TemplateHechaPor = templatesDeUser.get(position).getUserCreator().getName();
-        String Fecha = templatesDeUser.get(position).getDate_creation().toString();
+
+        String Fecha;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
+            Fecha = templatesDeUser.get(position).getDate_creation().format(formatter);
+        } else {
+            Fecha = templatesDeUser.get(position).getDate_creation().toString();
+        }
 
         txtTemplateName.setText(cleanString(tempName));
         txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + TemplateHechaPor);

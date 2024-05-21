@@ -45,7 +45,7 @@ public class TierAdapter extends ArrayAdapter<TierTInfoDTO> {
         String TierHechaPor = tieresDelUsuario.get(position).getUserCreator().getName();
         String TemplateHechaPor = tieresDelUsuario.get(position).getMadeWithTemplate().getUserCreator().getName();
 
-        String Fecha = null;
+        String Fecha;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
             Fecha = tieresDelUsuario.get(position).getDate_creation().format(formatter);

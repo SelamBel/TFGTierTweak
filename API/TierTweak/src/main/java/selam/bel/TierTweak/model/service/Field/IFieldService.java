@@ -8,4 +8,5 @@ import java.util.List;
 public interface IFieldService {
     List<Field> findByMailAndName(String mail, String name);
     void save(String mail, String name, List<Field> field, Tier tier);
+    void save(Field field);
 }

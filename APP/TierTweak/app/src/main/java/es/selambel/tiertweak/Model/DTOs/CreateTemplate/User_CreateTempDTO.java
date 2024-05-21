@@ -1,42 +1,17 @@
 package es.selambel.tiertweak.Model.DTOs.CreateTemplate;
 
+import java.util.List;
+
 public class User_CreateTempDTO {
-    private String name;
-    private String surname;
     private String email;
+    private Template_CreateTempDTO template;
 
     public User_CreateTempDTO() {
     }
 
-    public User_CreateTempDTO(String name, String surname, String email) {
-        this.name = name;
-        this.surname = surname;
+    public User_CreateTempDTO(String email, Template_CreateTempDTO templates) {
         this.email = email;
-    }
-
-    @Override
-    public String toString() {
-        return "User_CreateTempDTO{" +
-                "name='" + name + '\'' +
-                ", surname='" + surname + '\'' +
-                ", email='" + email + '\'' +
-                '}';
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getSurname() {
-        return surname;
-    }
-
-    public void setSurname(String surname) {
-        this.surname = surname;
+        this.template = templates;
     }
 
     public String getEmail() {
@@ -45,5 +20,13 @@ public class User_CreateTempDTO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Template_CreateTempDTO getTemplate() {
+        return template;
+    }
+
+    public void setTemplates(Template_CreateTempDTO template) {
+        this.template = template;
     }
 }

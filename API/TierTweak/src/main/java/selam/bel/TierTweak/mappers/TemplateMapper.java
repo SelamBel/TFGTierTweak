@@ -4,6 +4,7 @@ import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import selam.bel.TierTweak.model.dto.CreateTemplate.Template_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.GetTemplates.TemplateTempInfoDTO;
 import selam.bel.TierTweak.model.entity.Template;
 
@@ -15,6 +16,7 @@ public class TemplateMapper {
     @Autowired
     private ModelMapper modelMapper;
 
+    //region GetTemplatesInfo
     public TemplateTempInfoDTO toTInfoDTO(Template template) {
         return modelMapper.map(template, TemplateTempInfoDTO.class);
     }
@@ -30,4 +32,24 @@ public class TemplateMapper {
     public List<Template> fromTInfoDTO(List<TemplateTempInfoDTO> templateTempInfoDTOList) {
         return templateTempInfoDTOList.stream().map(this::fromTInfoDTO).toList();
     }
+    //endregion
+
+    //region CreateTemplate
+    public Template_CreateTempDTO toCreateTempDTO(Template template) {
+        return modelMapper.map(template, Template_CreateTempDTO.class);
+    }
+
+    public Template fromCreateTempDTO(Template_CreateTempDTO template_createTempDTO) {
+        return modelMapper.map(template_createTempDTO, Template.class);
+    }
+
+    public List<Template_CreateTempDTO> toCreateTempDTO(List<Template> templateList) {
+        return templateList.stream().map(this::toCreateTempDTO).toList();
+    }
+
+    public List<Template> fromCreateTempDTO(List<Template_CreateTempDTO> template_createTempDTOList) {
+        return template_createTempDTOList.stream().map(this::fromCreateTempDTO).toList();
+    }
+
+    //endregion
 }
