@@ -5,14 +5,19 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ListView;
@@ -124,20 +129,29 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
     private void savePreferences() {
         Boolean user = b.switchUser.isChecked();
         Boolean pass = b.switchPass.isChecked();
+        Boolean notif = b.switchNotif.isChecked();
+
         SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putBoolean(PREF_SAVE_USER, user);
         editor.putBoolean(PREF_SAVE_PASS, pass);
         editor.commit();
+
+        changeNotif(notif);
+
         Toast.makeText(this, "Preferencias guardadas", Toast.LENGTH_SHORT).show();
     }
+
     private void setSwitchesByPreferences(){
         SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
         Boolean user = sharedPreferences.getBoolean(PREF_SAVE_USER, false);
         Boolean pass = sharedPreferences.getBoolean(PREF_SAVE_PASS, false);
+        Boolean notif = checkNotif();
         b.switchUser.setChecked(user);
         b.switchPass.setChecked(pass);
+        b.switchNotif.setChecked(notif);
     }
+
     //endregion
 
     //region Drawer Methods
@@ -191,6 +205,40 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         Toolbar toolbar = b.appGoBack.myToolBar;
         toolbar.setTitle("Configuration");
         setSupportActionBar(toolbar);
+    }
+    //endregion
+
+    //region Permisos Notif
+
+    private Boolean checkNotif() {
+        return ContextCompat.checkSelfPermission(ConfigActivity.this, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void changeNotif(Boolean notif) {
+        if (notif){
+            ActivityCompat.requestPermissions(ConfigActivity.this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        } else {
+            Intent intent = new Intent();
+            intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            Uri uri = Uri.fromParts("package", getPackageName(), null);
+            intent.setData(uri);
+            startActivity(intent);
+        }
+    }
+
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        switch (requestCode) {
+            case 1:
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    Toast.makeText(ConfigActivity.this, "Le has concedido permiso a las notificaciones", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(ConfigActivity.this, "No le has concedido permiso a las notificaciones", Toast.LENGTH_SHORT).show();
+                }
+                break;
+        }
     }
     //endregion
 }

@@ -23,7 +23,7 @@
         app:layout_constraintTop_toBottomOf="@+id/app_go_back">
 
         <TextView
-            android:id="@+id/textView3"
+            android:id="@+id/textview10"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
 
@@ -65,7 +65,8 @@
             android:id="@+id/listViewAttr"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:divider="@null">
 
         </ListView>
 

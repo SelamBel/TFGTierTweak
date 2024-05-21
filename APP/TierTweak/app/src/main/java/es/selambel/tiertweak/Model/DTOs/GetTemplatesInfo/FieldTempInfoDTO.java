@@ -3,15 +3,17 @@ package es.selambel.tiertweak.Model.DTOs.GetTemplatesInfo;
 public class FieldTempInfoDTO {
     private String fieldname;
     private Double weight;
-    private FieldTypeTempInfoDTO fieldType;
+    private String fieldType;
+    private String constraint;
 
     public FieldTempInfoDTO() {
     }
 
-    public FieldTempInfoDTO(String fieldname, Double weight, FieldTypeTempInfoDTO fieldType) {
+    public FieldTempInfoDTO(String fieldname, Double weight, String fieldType, String constraint) {
         this.fieldname = fieldname;
         this.weight = weight;
         this.fieldType = fieldType;
+        this.constraint = constraint;
     }
 
     public String getFieldname() {
@@ -30,11 +32,19 @@ public class FieldTempInfoDTO {
         this.weight = weight;
     }
 
-    public FieldTypeTempInfoDTO getFieldType() {
+    public String getFieldType() {
         return fieldType;
     }
 
-    public void setFieldType(FieldTypeTempInfoDTO fieldType) {
+    public void setFieldType(String fieldType) {
         this.fieldType = fieldType;
+    }
+
+    public String getConstraint() {
+        return constraint;
+    }
+
+    public void setConstraint(String constraint) {
+        this.constraint = constraint;
     }
 }

@@ -125,7 +125,7 @@ public class TierTweakController {
 
     //region FIELDS
     @GetMapping("/fields/{mail}/{name}")
-    @Operation(summary = "Obtener el tier del usuario del correo especificado con nombre especificado")
+    @Operation(summary = "Obtener los valores del tier del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se ha obtenido el tier correctamente",
                     content = @Content(schema = @Schema(implementation = String.class))),
@@ -137,7 +137,7 @@ public class TierTweakController {
     }
 
     @PutMapping("/fields/{mail}/{name}")
-    @Operation(summary = "Actualizar el tier del usuario del correo especificado con nombre especificado")
+    @Operation(summary = "Actualizar los valores del tier del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se ha actualizado el tier correctamente",
                     content = @Content(schema = @Schema(implementation = String.class))),

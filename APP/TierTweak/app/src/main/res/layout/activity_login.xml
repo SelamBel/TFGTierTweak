@@ -12,6 +12,8 @@
         style="@style/RedButton"
         android:layout_width="0dp"
         android:layout_height="60dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
         android:text="@string/LOGlogIn"
         android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/btnNewAcc"

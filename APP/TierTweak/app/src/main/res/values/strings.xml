@@ -64,6 +64,7 @@
     <string name="configToolbar">Configuracion</string>
     <string name="configUser">Guardar usuario en preferencias</string>
     <string name="configPass">Guardar contraseña en preferencias</string>
+    <string name="configNotif">Permitir notificaciones</string>
     <string name="configSaveBtn">Guardar configuracion</string>
     <string name="configGoToGithub" translatable="false">Github</string>
 
@@ -84,10 +85,13 @@
     <string name="createTemplateAttributes">Atributos</string>
     <string name="createTemplateBtn">CREAR</string>
 
+
     <!-- CREATE FIELD -->
     <string name="createFieldToolbar">Creación de atributo</string>
     <string name="createFieldTitle">Nombre del atributo</string>
     <string name="createFieldType">Tipo</string>
-    <string name="showFieldWeight">Peso</string>
-
+    <string name="createFieldBtnLow">BAJA</string>
+    <string name="createFieldBtnMedium">MEDIA</string>
+    <string name="createFieldBtnHigh">ALTA</string>
+    <string name="createFieldWeight">Importancia</string>
 </resources>

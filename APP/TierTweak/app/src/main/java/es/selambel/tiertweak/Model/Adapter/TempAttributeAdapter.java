@@ -13,10 +13,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
 import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Field_CreateTempDTO;
+import es.selambel.tiertweak.Model.Repository.EFieldType;
 import es.selambel.tiertweak.R;
 
 public class TempAttributeAdapter extends ArrayAdapter<Field_CreateTempDTO> {
@@ -42,17 +41,55 @@ public class TempAttributeAdapter extends ArrayAdapter<Field_CreateTempDTO> {
         TextView txtFieldWeight = miFila.findViewById(R.id.txtFieldWeight);
         ImageView imgFieldType = miFila.findViewById(R.id.imgFieldType);
 
-        String fieldName = listaAtributos.get(position).getFieldName();
-        String fieldType = listaAtributos.get(position).getFieldType().getName();
+        Field_CreateTempDTO field = listaAtributos.get(position);
+        String fieldName = field.getFieldName();
         String fieldWeight = listaAtributos.get(position).getWeight().toString();
 
+        EFieldType type = EFieldType.valueOf(field.getFieldType());
+        String constraint = field.getConstraint();
+        String fieldTypeString = type.toString() + " - " + constraint;
+
+        // La parte del peso del campo
         txtFieldName.setText(fieldName);
-        txtFieldType.setText(fieldType);
-        txtFieldWeight.setText(getContext().getString(R.string.showFieldWeight) + ": " + cleanString(fieldWeight));
+        txtFieldType.setText(fieldTypeString);
+        switch (fieldWeight) {
+            case "0.75":
+                fieldWeight = getContext().getString(R.string.createFieldBtnLow);
+                break;
+            case "1.0":
+                fieldWeight = getContext().getString(R.string.createFieldBtnMedium);
+                break;
+            case "1.25":
+                fieldWeight = getContext().getString(R.string.createFieldBtnHigh);
+                break;
+        }
+        txtFieldWeight.setText(getContext().getString(R.string.createFieldWeight) + ": " + fieldWeight);
+
+        // La parte de la Imagen
+        switch (type) {
+            case DECIMAL:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_decimal_white);
+                break;
+            case INTEGER:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_zero_white);
+                break;
+            case ENUM:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_list_white);
+                break;
+            case STARS:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_rating_white);
+                break;
+            case SWITCH:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_switch_white);
+                break;
+            case STRING:
+                imgFieldType.setImageResource(R.drawable.ic_attribute_text_white);
+                break;
+        }
+
 
         return miFila;
     }
-
 
 
 }

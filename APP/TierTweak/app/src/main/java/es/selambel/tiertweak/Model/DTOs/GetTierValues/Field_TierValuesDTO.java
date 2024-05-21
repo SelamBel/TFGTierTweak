@@ -6,17 +6,19 @@ import java.util.List;
 public class Field_TierValuesDTO {
     private String fieldname;
     private Double weight;
-    private FieldType_TierValuesDTO fieldType;
+    private String fieldType;
+    private String constraint;
     private List<TierValue_TierValuesDTO> fieldValues;
 
     public Field_TierValuesDTO() {
     }
 
-    public Field_TierValuesDTO(String fieldname, Double weight, FieldType_TierValuesDTO fieldType, List<TierValue_TierValuesDTO> fieldValues) {
+    public Field_TierValuesDTO(String fieldname, Double weight, String fieldType, List<TierValue_TierValuesDTO> fieldValues, String constraint) {
         this.fieldname = fieldname;
         this.weight = weight;
         this.fieldType = fieldType;
         this.fieldValues = fieldValues;
+        this.constraint = constraint;
     }
 
     public String getFieldname() {
@@ -35,11 +37,11 @@ public class Field_TierValuesDTO {
         this.weight = weight;
     }
 
-    public FieldType_TierValuesDTO getFieldType() {
+    public String getFieldType() {
         return fieldType;
     }
 
-    public void setFieldType(FieldType_TierValuesDTO fieldType) {
+    public void setFieldType(String fieldType) {
         this.fieldType = fieldType;
     }
 
@@ -49,5 +51,13 @@ public class Field_TierValuesDTO {
 
     public void setFieldValues(List<TierValue_TierValuesDTO> fieldValues) {
         this.fieldValues = fieldValues;
+    }
+
+    public String getConstraint() {
+        return constraint;
+    }
+
+    public void setConstraint(String constraint) {
+        this.constraint = constraint;
     }
 }

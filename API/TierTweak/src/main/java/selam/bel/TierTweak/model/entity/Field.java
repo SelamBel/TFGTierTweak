@@ -26,15 +26,16 @@ public class Field {
         @Column(nullable = false)
         private Double weight;
 
+        @Column(nullable = false)
+        private String fieldType;
+
+        @Column
+        private String constraint;
+
         // El campo es de X plantilla
         @ManyToOne(cascade = CascadeType.ALL)
         @JoinColumn(referencedColumnName = "id", name = "id_template")
         private Template ofTemplate;
-
-        // El campo es del tipo X
-        @ManyToOne(cascade = CascadeType.ALL)
-        @JoinColumn(referencedColumnName = "id", name = "id_fieldtype")
-        private FieldType fieldType;
 
         // El campo tiene X posibles valores
         @OneToMany(mappedBy = "ofField", cascade = CascadeType.ALL, fetch = FetchType.EAGER)

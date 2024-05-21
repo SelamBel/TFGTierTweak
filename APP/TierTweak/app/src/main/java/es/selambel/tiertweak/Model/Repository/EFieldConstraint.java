@@ -2,7 +2,7 @@ package es.selambel.tiertweak.Model.Repository;
 
 import java.util.ArrayList;
 
-public enum EFieldTypes {
+public enum EFieldConstraint {
     POS("Solo positivos"),
     NEG("Solo negativos"),
     PAN("Positivos y Negativos"),
@@ -11,7 +11,7 @@ public enum EFieldTypes {
 
     private final String type;
 
-    EFieldTypes(String type) {
+    EFieldConstraint(String type) {
         this.type = type;
     }
 
@@ -32,5 +32,14 @@ public enum EFieldTypes {
         nonNumericTypes.add(ALL.type);
         nonNumericTypes.add(TXT.type);
         return nonNumericTypes;
+    }
+
+    public static EFieldConstraint fromDisplayName(String displayName) {
+        for (EFieldConstraint e : EFieldConstraint.values()) {
+            if (e.getType().equals(displayName)) {
+                return e;
+            }
+        }
+        throw new IllegalArgumentException("No enum constant " + displayName);
     }
 }

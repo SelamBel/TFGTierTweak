@@ -23,16 +23,17 @@
         app:layout_constraintTop_toBottomOf="@+id/app_go_back">
 
         <TextView
-            android:id="@+id/textView3"
+            android:id="@+id/textview10"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
 
+            android:layout_marginBottom="20dp"
             android:layout_weight="1"
             android:text="@string/createFieldTitle"
             android:textSize="24sp" />
 
         <EditText
-            android:id="@+id/etxtNewTemplateName"
+            android:id="@+id/etxtNewAttributeName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
 
@@ -48,10 +49,10 @@
         android:layout_height="0dp"
         android:orientation="vertical"
         android:padding="20dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnCreateTemplate"
+        app:layout_constraintBottom_toTopOf="@+id/btnCreateAttribute"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout">
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
 
         <TextView
             android:id="@+id/textView4"
@@ -68,11 +69,11 @@
             android:layout_marginBottom="20dp" />
 
         <LinearLayout
-            android:id="@+id/linearLayoutType"
+            android:id="@+id/linearLayoutConstraint"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/btnCreateTemplate"
+            app:layout_constraintBottom_toTopOf="@+id/btnCreateAttribute"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/linearLayout">
@@ -81,11 +82,69 @@
 
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/linearLayout4"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout">
+
+        <TextView
+            android:id="@+id/textview11"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:layout_weight="1"
+            android:text="@string/createFieldWeight"
+            android:textSize="24sp" />
+
+        <RadioGroup
+            android:id="@+id/weightGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center|center_horizontal|fill_horizontal"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/btnLow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="@string/createFieldBtnLow"
+                android:textSize="20sp" />
+
+            <RadioButton
+                android:id="@+id/btnMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="@string/createFieldBtnMedium"
+                android:textSize="20sp" />
+
+            <RadioButton
+                android:id="@+id/btnHigh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="@string/createFieldBtnHigh"
+                android:textSize="20sp" />
+
+        </RadioGroup>
+
+    </LinearLayout>
+
     <Button
-        android:id="@+id/btnCreateTemplate"
+        android:id="@+id/btnCreateAttribute"
         style="@style/RedButton"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="60dp"
         android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginEnd="@dimen/sidesPadding"
         android:layout_marginBottom="@dimen/topBottomPadding"

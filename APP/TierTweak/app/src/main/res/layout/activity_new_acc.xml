@@ -16,8 +16,10 @@
 
     <Button
         android:id="@+id/btnCreateAcc"
-        android:layout_width="0dp"
         style="@style/RedButton"
+        android:layout_width="0dp"
+        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginEnd="@dimen/sidesPadding"
         android:layout_marginBottom="@dimen/topBottomPadding"
         android:includeFontPadding="false"
         android:padding="10dp"

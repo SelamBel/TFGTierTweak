@@ -48,8 +48,12 @@
     <string name="createTemplateAttributes">Attributes</string>
     <string name="createTemplateToolbar">Template Creation</string>
     <string name="configToolbar">Configuration</string>
-    <string name="showFieldWeight">Weight</string>
     <string name="createFieldToolbar">Attribute Creation</string>
     <string name="createFieldTitle">Attribute\'s name</string>
     <string name="createFieldType">Type</string>
+    <string name="createFieldWeight">Weight</string>
+    <string name="createFieldBtnLow">LOW</string>
+    <string name="createFieldBtnMedium">MEDIUM</string>
+    <string name="createFieldBtnHigh">High</string>
+    <string name="configNotif">Enable notifications</string>
 </resources>

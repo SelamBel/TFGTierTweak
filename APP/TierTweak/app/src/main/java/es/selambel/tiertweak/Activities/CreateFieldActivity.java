@@ -1,10 +1,11 @@
 package es.selambel.tiertweak.Activities;
 
-import static es.selambel.tiertweak.Model.Repository.EFieldNames.*;
+import static es.selambel.tiertweak.Model.Repository.EFieldType.*;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -14,11 +15,14 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
 import android.widget.Spinner;
+import android.widget.Toast;
+
 import java.util.List;
 
-import es.selambel.tiertweak.Model.Repository.EFieldNames;
-import es.selambel.tiertweak.Model.Repository.EFieldTypes;
+import es.selambel.tiertweak.Model.Repository.EFieldType;
+import es.selambel.tiertweak.Model.Repository.EFieldConstraint;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateFieldBinding;
 
@@ -26,6 +30,11 @@ public class CreateFieldActivity extends AppCompatActivity {
     public static final int REQUEST_CODE = 821;
 
     private static ActivityCreateFieldBinding b;
+
+    private static String typeConstraint;
+    private static EFieldType typeName;
+    private static String attributeName;
+    private static Double weightVal;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,12 +44,91 @@ public class CreateFieldActivity extends AppCompatActivity {
 
         setMenu();
         setMainTypeSpinner();
-
+        setCreateButton();
     }
 
+
+
+    //region Creación Atributo
+    private void startAttributeCreation() {
+        if (!checkIfFieldIsCorrect()) {
+            return;
+        }
+
+        // Weight / Importancia
+        RadioButton weight = findViewById(b.weightGroup.getCheckedRadioButtonId());
+        switch (weight.getId()){
+            case R.id.btnLow:
+                weightVal = 0.75;
+                break;
+            case R.id.btnMedium:
+                weightVal = 1.0;
+                break;
+            case R.id.btnHigh:
+                weightVal = 1.25;
+                break;
+        }
+
+        switch (typeName) {
+            case ENUM:
+                EditText editText = (EditText) b.linearLayoutConstraint.getChildAt(0);
+                typeConstraint = editText.getText().toString();
+                break;
+            case INTEGER:
+            case DECIMAL:
+            case STRING:
+                Spinner spinner = (Spinner) b.linearLayoutConstraint.getChildAt(0);
+                String value = spinner.getSelectedItem().toString();
+                typeConstraint = EFieldConstraint.fromDisplayName(value).toString();
+                break;
+            default:
+                break;
+        }
+
+        Intent intent = new Intent();
+        intent.putExtra("attributeName", attributeName);
+        intent.putExtra("typeName", typeName.toString());
+        intent.putExtra("typeConstraint", typeConstraint);
+        intent.putExtra("weightVal", weightVal);
+        setResult(RESULT_OK, intent);
+        finish();
+    }
+
+    private boolean checkIfFieldIsCorrect() {
+        attributeName = b.etxtNewAttributeName.getText().toString();
+        typeName = EFieldType.fromDisplayName(b.spinnerFieldType.getSelectedItem().toString());
+
+        if (attributeName.isEmpty()) {
+            Toast.makeText(this, "Nombre del atributo vacio", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (b.weightGroup.getCheckedRadioButtonId() == -1){
+            Toast.makeText(this, "Selecciona un peso", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        if (typeName == ENUM) {
+            EditText editText = (EditText) b.linearLayoutConstraint.getChildAt(0);
+            String enumer = editText.getText().toString();
+            if (enumer.isEmpty()){
+                Toast.makeText(this, "Rellena los posibles valores del Enumerador", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+
+            if (enumer.split(",").length < 2){
+                Toast.makeText(this, "El Enumerador debe tener al menos dos valores", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+        }
+        return true;
+    }
+    //endregion
+
+    //region Crear spinners
     private void setMainTypeSpinner() {
         Spinner spinner = b.spinnerFieldType;
-        List<String> fieldNames = EFieldNames.getNames();
+        List<String> fieldNames = EFieldType.getNames();
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, fieldNames);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
@@ -48,25 +136,23 @@ public class CreateFieldActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selectedField = (String) parent.getItemAtPosition(position);
-                EFieldNames fieldName = EFieldNames.fromDisplayName(selectedField);
+                EFieldType fieldName = EFieldType.fromDisplayName(selectedField);
                 System.out.println(fieldName);
-                b.linearLayoutType.removeAllViews();
+                b.linearLayoutConstraint.removeAllViews();
                 switch (fieldName) {
                     case ENUM:
-                        b.linearLayoutType.addView(createEditText());
+                        b.linearLayoutConstraint.addView(createEditText());
                         break;
                     case INTEGER:
                     case DECIMAL:
-                        b.linearLayoutType.addView(createNewSpinner(false));
+                        b.linearLayoutConstraint.addView(createNewSpinner(false));
                         break;
                     case STRING:
-                        b.linearLayoutType.addView(createNewSpinner(true));
+                        b.linearLayoutConstraint.addView(createNewSpinner(true));
                         break;
                     default:
                         break;
                 }
-
-
             }
 
             @Override
@@ -89,9 +175,9 @@ public class CreateFieldActivity extends AppCompatActivity {
         List<String> fieldTypes;
 
         if (isTextType) {
-            fieldTypes = EFieldTypes.getTextTypes();
+            fieldTypes = EFieldConstraint.getTextTypes();
         } else {
-            fieldTypes = EFieldTypes.getNumericTypes();
+            fieldTypes = EFieldConstraint.getNumericTypes();
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, fieldTypes);
@@ -99,6 +185,7 @@ public class CreateFieldActivity extends AppCompatActivity {
         spinner.setAdapter(adapter);
         return spinner;
     }
+    //endregion
 
     //region MENU SUPERIOR OPCIONAL
     // Añade el menú superior
@@ -127,4 +214,13 @@ public class CreateFieldActivity extends AppCompatActivity {
         getSupportActionBar().setTitle(title);
     }
     //endregion
+
+    private void setCreateButton() {
+        b.btnCreateAttribute.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startAttributeCreation();
+            }
+        });
+    }
 }

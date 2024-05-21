@@ -1,18 +1,19 @@
 package es.selambel.tiertweak.Model.DTOs.CreateTemplate;
 
-import es.selambel.tiertweak.Model.Repository.EFieldTypesAndNames;
-
 public class Field_CreateTempDTO {
     private String fieldName;
     private Double weight;
     private Template_CreateTempDTO ofTemplate;
-    private EFieldTypesAndNames fieldType;
+    private String fieldType;
 
-    public Field_CreateTempDTO(String fieldName, Double weight, Template_CreateTempDTO ofTemplate, EFieldTypesAndNames fieldType) {
+    private String constraint;
+
+    public Field_CreateTempDTO(String fieldName, Double weight, Template_CreateTempDTO ofTemplate, String fieldType, String constraint) {
         this.fieldName = fieldName;
         this.weight = weight;
         this.ofTemplate = ofTemplate;
         this.fieldType = fieldType;
+        this.constraint = constraint;
     }
 
     public Field_CreateTempDTO() {
@@ -52,11 +53,19 @@ public class Field_CreateTempDTO {
         this.ofTemplate = ofTemplate;
     }
 
-    public EFieldTypesAndNames getFieldType() {
+    public String getFieldType() {
         return fieldType;
     }
 
-    public void setFieldType(EFieldTypesAndNames fieldType) {
+    public void setFieldType(String fieldType) {
         this.fieldType = fieldType;
+    }
+
+    public String getConstraint() {
+        return constraint;
+    }
+
+    public void setConstraint(String constraint) {
+        this.constraint = constraint;
     }
 }

@@ -2,8 +2,6 @@
 <resources>
     <style name="RedButton">
         <item name="android:layout_height">60dp</item>
-        <item name="android:layout_marginStart">@dimen/sidesPadding</item>
-        <item name="android:layout_marginEnd">@dimen/sidesPadding</item>
         <item name="android:backgroundTint">@color/red</item>
         <item name="android:textColor">@color/mainWhite</item>
         <item name="android:textColorHint">@color/mainWhite</item>

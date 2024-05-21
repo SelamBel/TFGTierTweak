@@ -6,9 +6,10 @@ import java.io.Serializable;
 public class FieldGUserDTO implements Serializable {
     private String fieldname;
     private Double weight;
-    private FieldTypeGUserDTO fieldType;
+    private String fieldType;
+    private String constraint;
 
-    public FieldGUserDTO(String fieldname, Double weight, FieldTypeGUserDTO fieldType) {
+    public FieldGUserDTO(String fieldname, Double weight, String fieldType, String constraint) {
         this.fieldname = fieldname;
         this.weight = weight;
         this.fieldType = fieldType;
@@ -33,11 +34,19 @@ public class FieldGUserDTO implements Serializable {
         this.weight = weight;
     }
 
-    public FieldTypeGUserDTO getFieldType() {
+    public String getFieldType() {
         return fieldType;
     }
 
-    public void setFieldType(FieldTypeGUserDTO fieldType) {
+    public void setFieldType(String fieldType) {
         this.fieldType = fieldType;
+    }
+
+    public String getConstraint() {
+        return constraint;
+    }
+
+    public void setConstraint(String constraint) {
+        this.constraint = constraint;
     }
 }

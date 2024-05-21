@@ -20,6 +20,7 @@ import java.util.ArrayList;
 
 import es.selambel.tiertweak.Model.Adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Field_CreateTempDTO;
+import es.selambel.tiertweak.Model.Repository.EFieldType;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateTemplateBinding;
 
@@ -27,6 +28,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
     public static final int REQUEST_CODE = 820;
     public static ActivityCreateTemplateBinding b;
     private static ArrayList<Field_CreateTempDTO> fieldList = new ArrayList<>();
+    private static TempAttributeAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,10 +63,11 @@ public class CreateTemplateActivity extends AppCompatActivity {
 
         b.listViewAttr.addFooterView(footerView);
 
-        TempAttributeAdapter adapter = new TempAttributeAdapter(this, R.layout.field_card, fieldList);
+        adapter = new TempAttributeAdapter(this, R.layout.field_card, fieldList);
         b.listViewAttr.setAdapter(adapter);
     }
 
+    //region CREACION DE LA TEMPLATE
     private void checkCreation() {
 
         String titulo = b.etxtNewTemplateName.getText().toString();
@@ -102,6 +105,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
 
     private void createTemplate() {
     }
+    //endregion
 
     //region MENU SUPERIOR OPCIONAL
     // Añade el menú superior
@@ -128,6 +132,40 @@ public class CreateTemplateActivity extends AppCompatActivity {
         setSupportActionBar(b.appGoBack.myToolBar);
         String title = getResources().getString(R.string.createTemplateToolbar);
         getSupportActionBar().setTitle(title);
+    }
+    //endregion
+
+    //region ACTUALIZACION DE LA LISTA DE ATRIBUTOS
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == CreateFieldActivity.REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                if (data == null) {
+                    Toast.makeText(this, "Error al recibir los datos de la actividad anterior", Toast.LENGTH_SHORT).show();
+                }
+
+                String attributeName = data.getStringExtra("attributeName");
+                String typeName = data.getStringExtra("typeName");
+                String typeConstraint = data.getStringExtra("typeConstraint");
+                Double weightVal = data.getDoubleExtra("weightVal", 1);
+                EFieldType fieldType = EFieldType.valueOf(typeName);
+
+                Field_CreateTempDTO field = new Field_CreateTempDTO();
+                field.setFieldType(fieldType.toString());
+                field.setConstraint(typeConstraint);
+                field.setFieldName(attributeName);
+                field.setWeight(weightVal);
+
+                fieldList.add(field);
+                adapter.notifyDataSetChanged();
+            }
+
+            if (resultCode == RESULT_CANCELED) {
+                Toast.makeText(this, "Nuevo atributo cancelado", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
     //endregion
 }
