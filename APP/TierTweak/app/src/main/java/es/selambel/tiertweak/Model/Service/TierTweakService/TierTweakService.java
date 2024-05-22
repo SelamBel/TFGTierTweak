@@ -98,4 +98,10 @@ public class TierTweakService implements ITierTweakService {
         String json = ConverterJSON.toJSON(user);
         return connectionService.postJSON(ConnectionService.ApiEndpoint.TEMPLATES, json);
     }
+
+    @Override
+    public Template_CreateTempDTO getTemplateFields(String email, String templateName) throws ExecutionException, JsonProcessingException, InterruptedException {
+        String userJson = connectionService.getJSON(ConnectionService.ApiEndpoint.TEMPLATES, email + "/" + templateName);
+        return ConverterJSON.fromJSON(userJson, Template_CreateTempDTO.class);
+    }
 }

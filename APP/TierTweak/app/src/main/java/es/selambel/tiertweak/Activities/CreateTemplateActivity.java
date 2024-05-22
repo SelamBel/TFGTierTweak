@@ -19,6 +19,7 @@ import android.widget.Toast;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Objects;
 
 import es.selambel.tiertweak.Model.Adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.Model.DTOs.CreateTemplate.Field_CreateTempDTO;
@@ -35,6 +36,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
     public static ActivityCreateTemplateBinding b;
     private static ArrayList<Field_CreateTempDTO> fieldList = new ArrayList<>();
     private static TempAttributeAdapter adapter;
+    private static String mode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +45,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
         setContentView(b.getRoot());
 
         setMenu();
+        setMode();
         setListView();
 
         b.btnCreateTemplate.setOnClickListener(new View.OnClickListener() {
@@ -53,21 +56,43 @@ public class CreateTemplateActivity extends AppCompatActivity {
         });
     }
 
-    private void setListView() {
-        // Añade al footer el botón de añadir atributo a la template
-        View footerView = ((LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE))
-                .inflate(R.layout.plus_button, null, false);
+    private void setMode() {
+        mode = getIntent().getStringExtra("mode");
+        assert mode != null;
+        if (mode.equals("watch")) {
+            try {
+                String email = UserSingleton.getInstance().getUser().getEmail();
+                String templateName = getIntent().getStringExtra("templateName");
+                TierTweakService service = new TierTweakService();
+                Template_CreateTempDTO template = service.getTemplateFields(email, templateName);
+                fieldList = (ArrayList<Field_CreateTempDTO>) template.getFields();
+                b.etxtNewTemplateName.setText(templateName);
+                b.btnCreateTemplate.setVisibility(View.GONE);
 
-        Button addAtt = footerView.findViewById(R.id.txtAddAttribute);
-        addAtt.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(CreateTemplateActivity.this, CreateFieldActivity.class);
-                startActivityForResult(intent, CreateFieldActivity.REQUEST_CODE);
+            } catch (Exception e) {
+                Toast.makeText(this, "Error al cargar los atributos de la plantilla", Toast.LENGTH_SHORT).show();
+                setResult(RESULT_CANCELED);
+                finish();
             }
-        });
+        }
+    }
 
-        b.listViewAttr.addFooterView(footerView);
+    private void setListView() {
+        if (Objects.equals(mode, "create")) {
+            // Añade al footer el botón de añadir atributo a la template
+            View footerView = ((LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE))
+                    .inflate(R.layout.plus_button, null, false);
+
+            Button addAtt = footerView.findViewById(R.id.txtAddAttribute);
+            addAtt.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(CreateTemplateActivity.this, CreateFieldActivity.class);
+                    startActivityForResult(intent, CreateFieldActivity.REQUEST_CODE);
+                }
+            });
+            b.listViewAttr.addFooterView(footerView);
+        }
 
         adapter = new TempAttributeAdapter(this, R.layout.field_card, fieldList);
         b.listViewAttr.setAdapter(adapter);
@@ -118,15 +143,16 @@ public class CreateTemplateActivity extends AppCompatActivity {
         }
         String email = UserSingleton.getInstance().getUser().getEmail();
         User_CreateTempDTO user = new User_CreateTempDTO(email, template);
-
-        try {
-            TierTweakService service = new TierTweakService();
-            service.createTemplate(user);
-            Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
-            setResult(RESULT_OK);
-            finish();
-        } catch (Exception e) {
-            Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
+        if (Objects.equals(mode, "create")) {
+            try {
+                TierTweakService service = new TierTweakService();
+                service.createTemplate(user);
+                Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
+                setResult(RESULT_OK);
+                finish();
+            } catch (Exception e) {
+                Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
+            }
         }
     }
     //endregion

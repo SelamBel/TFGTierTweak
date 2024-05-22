@@ -28,4 +28,6 @@ public interface ITierTweakService {
     String updateTierName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
     String updateTemplateName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
     String createTemplate(User_CreateTempDTO user) throws ExecutionException, IOException, InterruptedException;
+    Template_CreateTempDTO getTemplateFields(String email, String templateName) throws ExecutionException, JsonProcessingException, InterruptedException;
+
 }

@@ -12,7 +12,6 @@ import lombok.Setter;
 public class Field_CreateTempDTO {
     private String fieldName;
     private Double weight;
-    private Template_CreateTempDTO ofTemplate;
     private String fieldType;
     private String constraint;
 }

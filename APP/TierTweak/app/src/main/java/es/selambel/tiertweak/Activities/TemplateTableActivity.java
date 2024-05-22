@@ -62,6 +62,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(TemplateTableActivity.this, CreateTemplateActivity.class);
+                intent.putExtra("mode", "create");
                 startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
             }
         });
@@ -243,7 +244,10 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        Toast.makeText(this, "Se ha pulsado " + listaTemp.get(position).getName(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, CreateTemplateActivity.class);
+        intent.putExtra("mode", "watch");
+        intent.putExtra("templateName", listaTemp.get(position).getName());
+        startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
     }
 
     @Override

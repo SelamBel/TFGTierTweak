@@ -16,6 +16,7 @@ import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.dto.ChangeName.ChangeNameDTO;
+import selam.bel.TierTweak.model.dto.CreateTemplate.Template_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.CreateTemplate.User_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.GetTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
@@ -206,12 +207,23 @@ public class TierTweakController {
         template.setUserCreator(user);
         user.getTemplates().add(template);
         userService.save(user);
-
-//        Template template = templateService.findByMailAndName(changeNameDTO.getMail(), changeNameDTO.getName());
-//        templateService.updateTemplateName(changeNameDTO.getNewName(), template);
         String message = "Valores del template actualizados correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
+    }
+
+    @GetMapping("/templates/{mail}/{name}")
+    @Operation(summary = "Obtener la template del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha obtenido la template correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener la template del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTemplateByMailAndName(@PathVariable String mail, @PathVariable String name) {
+        Template template = templateService.findByMailAndName(mail, name);
+        Template_CreateTempDTO dto = templateMapper.toCreateTempDTO(template);
+        return ResponseEntity.ok(dto);
     }
     //endregion
 
