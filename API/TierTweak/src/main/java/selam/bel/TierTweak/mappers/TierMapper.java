@@ -4,7 +4,7 @@ import lombok.NoArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import selam.bel.TierTweak.model.dto.GetTiersInfo.TierTInfoDTO;
+import selam.bel.TierTweak.model.dto.getTiersInfo.TierTInfoDTO;
 import selam.bel.TierTweak.model.entity.Tier;
 
 import java.util.List;

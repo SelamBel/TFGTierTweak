@@ -21,32 +21,32 @@
         android:theme="@style/Theme.TierTweak"
         tools:targetApi="31">
         <activity
-            android:name=".Activities.CreateFieldActivity"
+            android:name=".activities.CreateFieldActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.CreateTemplateActivity"
+            android:name=".activities.CreateTemplateActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.EditTableNameActivity"
+            android:name=".activities.EditTableNameActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.WatchTierActivity"
+            android:name=".activities.WatchTierActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.ConfigActivity"
+            android:name=".activities.ConfigActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.TemplateTableActivity"
+            android:name=".activities.TemplateTableActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.TierTableActivity"
+            android:name=".activities.TierTableActivity"
             android:exported="false"
             app:title="@string/title_TierTable" />
         <activity
-            android:name=".Activities.LogIn.NewAccActivity"
+            android:name=".activities.LogIn.NewAccActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.LogIn.LoginActivity"
+            android:name=".activities.LogIn.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

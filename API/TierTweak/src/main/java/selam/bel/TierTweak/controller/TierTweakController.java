@@ -15,19 +15,19 @@ import selam.bel.TierTweak.mappers.FieldMapper;
 import selam.bel.TierTweak.mappers.TemplateMapper;
 import selam.bel.TierTweak.mappers.TierMapper;
 import selam.bel.TierTweak.mappers.UserMapper;
-import selam.bel.TierTweak.model.dto.ChangeName.ChangeNameDTO;
-import selam.bel.TierTweak.model.dto.CreateTemplate.Template_CreateTempDTO;
-import selam.bel.TierTweak.model.dto.CreateTemplate.User_CreateTempDTO;
-import selam.bel.TierTweak.model.dto.GetTierValues.Field_TierValuesDTO;
-import selam.bel.TierTweak.model.dto.GetUsers.UserGUserDTO;
+import selam.bel.TierTweak.model.dto.changeName.ChangeNameDTO;
+import selam.bel.TierTweak.model.dto.createTemplate.Template_CreateTempDTO;
+import selam.bel.TierTweak.model.dto.createTemplate.User_CreateTempDTO;
+import selam.bel.TierTweak.model.dto.getTierValues.Field_TierValuesDTO;
+import selam.bel.TierTweak.model.dto.getUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.Field;
 import selam.bel.TierTweak.model.entity.Template;
 import selam.bel.TierTweak.model.entity.Tier;
 import selam.bel.TierTweak.model.entity.User;
-import selam.bel.TierTweak.model.service.Field.IFieldService;
-import selam.bel.TierTweak.model.service.Template.ITemplateService;
-import selam.bel.TierTweak.model.service.Tier.ITierService;
-import selam.bel.TierTweak.model.service.User.IUserService;
+import selam.bel.TierTweak.model.service.field.IFieldService;
+import selam.bel.TierTweak.model.service.template.ITemplateService;
+import selam.bel.TierTweak.model.service.tier.ITierService;
+import selam.bel.TierTweak.model.service.user.IUserService;
 
 import java.util.List;
 

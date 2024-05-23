@@ -15,7 +15,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import selam.bel.TierTweak.model.entity.User;
-import selam.bel.TierTweak.model.service.User.CustomUserDetailsService;
+import selam.bel.TierTweak.model.service.user.CustomUserDetailsService;
 
 import java.io.IOException;
 

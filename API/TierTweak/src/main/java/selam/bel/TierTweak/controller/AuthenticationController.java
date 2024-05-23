@@ -11,13 +11,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import selam.bel.TierTweak.model.dto.Authentication.UserCreateDTO;
-import selam.bel.TierTweak.model.dto.Authentication.UserLoginDTO;
+import selam.bel.TierTweak.model.dto.authentication.UserCreateDTO;
+import selam.bel.TierTweak.model.dto.authentication.UserLoginDTO;
 import selam.bel.TierTweak.exception.Response;
 import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.entity.User;
-import selam.bel.TierTweak.model.service.Authentication.IAuthenticationService;
-import selam.bel.TierTweak.model.service.User.IUserService;
+import selam.bel.TierTweak.model.service.authentication.IAuthenticationService;
+import selam.bel.TierTweak.model.service.user.IUserService;
 import selam.bel.TierTweak.security.JwtTokenProvider;
 
 @RequestMapping("/auth")
