@@ -25,6 +25,7 @@ public interface ITierTweakService {
     String updateTierFields(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException;
     String updateUser(String email, UserGUserDTO user) throws ExecutionException, IOException, InterruptedException;
     String deleteTier(String email, String tierName) throws ExecutionException, IOException, InterruptedException;
+    String deleteTemplate(String email, String tempName) throws ExecutionException, IOException, InterruptedException;
     String updateTierName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
     String updateTemplateName(String email, String oldName, String newName) throws ExecutionException, IOException, InterruptedException;
     String createTemplate(User_CreateTempDTO user) throws ExecutionException, IOException, InterruptedException;

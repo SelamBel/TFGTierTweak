@@ -76,9 +76,12 @@ public class TierTweakService implements ITierTweakService {
 
     @Override
     public String deleteTier(String email, String tierName) throws ExecutionException, IOException, InterruptedException {
-//        String json = ConverterJSON.toJSON(user);
-//        return connectionService.postJSON(ConnectionService.ApiEndpoint.USERS, email, json);
-        return "Not implemented";
+        return connectionService.delete(ConnectionService.ApiEndpoint.TIERS, email + "/" + tierName);
+    }
+
+    @Override
+    public String deleteTemplate(String email, String tempName) throws ExecutionException, IOException, InterruptedException {
+        return connectionService.delete(ConnectionService.ApiEndpoint.TEMPLATES, email + "/" + tempName);
     }
 
     @Override

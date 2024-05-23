@@ -217,12 +217,13 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTier(templateSelected.getName(), user.getEmail());
+                    tierTweakService.deleteTemplate(user.getEmail(), templateSelected.getName());
+                    Toast.makeText(TemplateTableActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
-
-                    Toast.makeText(TemplateTableActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(TemplateTableActivity.this, "Error al borrar la template", Toast.LENGTH_SHORT).show();
                 }
 
+                cargarListaTemplates();
                 miadaptador.notifyDataSetChanged();
                 dialog.dismiss();
             }

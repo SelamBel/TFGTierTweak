@@ -10,4 +10,5 @@ public interface IConnectionService {
     public String postJSON(ConnectionService.ApiEndpoint endpoint, String pathVariable, String json) throws IOException, ExecutionException, InterruptedException;
     public String putJSON(ConnectionService.ApiEndpoint endpoint, String pathVariable, String json) throws IOException, ExecutionException, InterruptedException;
     public String putJSON(ConnectionService.ApiEndpoint endpoint, String json) throws IOException, ExecutionException, InterruptedException;
+    public String delete(ConnectionService.ApiEndpoint endpoint, String pathVariable) throws IOException, ExecutionException, InterruptedException;
 }

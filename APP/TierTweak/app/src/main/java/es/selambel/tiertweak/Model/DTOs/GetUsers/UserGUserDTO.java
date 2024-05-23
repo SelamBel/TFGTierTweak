@@ -7,17 +7,11 @@ public class UserGUserDTO implements Serializable {
     private String name;
     private String surname;
     private String email;
-    private List<RoleGUserDTO> roles;
-    private List<TemplateGUserDTO> templates;
-    private List<TierGUserDTO> tiers;
 
-    public UserGUserDTO(String name, String surname, String email, List<RoleGUserDTO> roles, List<TemplateGUserDTO> templates, List<TierGUserDTO> tiers) {
+    public UserGUserDTO(String name, String surname, String email) {
         this.name = name;
         this.surname = surname;
         this.email = email;
-        this.roles = roles;
-        this.templates = templates;
-        this.tiers = tiers;
     }
 
     public UserGUserDTO() {
@@ -47,27 +41,4 @@ public class UserGUserDTO implements Serializable {
         this.email = email;
     }
 
-    public List<RoleGUserDTO> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(List<RoleGUserDTO> roles) {
-        this.roles = roles;
-    }
-
-    public List<TemplateGUserDTO> getTemplates() {
-        return templates;
-    }
-
-    public void setTemplates(List<TemplateGUserDTO> templates) {
-        this.templates = templates;
-    }
-
-    public List<TierGUserDTO> getTiers() {
-        return tiers;
-    }
-
-    public void setTiers(List<TierGUserDTO> tiers) {
-        this.tiers = tiers;
-    }
 }

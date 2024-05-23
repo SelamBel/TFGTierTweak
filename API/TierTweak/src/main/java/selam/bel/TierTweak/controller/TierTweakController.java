@@ -125,6 +125,22 @@ public class TierTweakController {
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
+
+    @DeleteMapping("/tiers/{mail}/{name}")
+    @Operation(summary = "Eliminar el tier del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha eliminado el tier correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al eliminar el tier del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> deleteTierByMailAndName(@PathVariable String mail, @PathVariable String name) {
+        Tier tier = tierService.findByMailAndName(mail, name);
+        tierService.delete(tier.getId());
+        String message = "Tier eliminado correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
+    }
     //endregion
 
     //region FIELDS
@@ -224,6 +240,22 @@ public class TierTweakController {
         Template template = templateService.findByMailAndName(mail, name);
         Template_CreateTempDTO dto = templateMapper.toCreateTempDTO(template);
         return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/templates/{mail}/{name}")
+    @Operation(summary = "Eliminar la template del usuario del correo especificado con nombre especificado")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha eliminado la template correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al eliminar la template del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> deleteTemplateByMailAndName(@PathVariable String mail, @PathVariable String name) {
+        Template template = templateService.findByMailAndName(mail, name);
+        templateService.delete(template.getId());
+        String message = "Template eliminada correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
     //endregion
 

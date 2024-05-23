@@ -83,6 +83,11 @@ public class ConnectionService implements IConnectionService {
         return executeRequest(endpoint.url, "PUT", json);
     }
 
+    @Override
+    public String delete(ApiEndpoint endpoint, String pathVariable) throws IOException, ExecutionException, InterruptedException {
+        return executeRequest(endpoint.url + "/" + pathVariable, "DELETE", null);
+    }
+
     private String executeRequest(String apiUrl, String method, String json) throws ExecutionException, InterruptedException {
         Future<String> future = executorService.submit(new Callable<String>() {
             @Override

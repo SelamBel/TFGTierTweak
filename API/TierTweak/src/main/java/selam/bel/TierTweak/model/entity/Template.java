@@ -38,7 +38,7 @@ public class Template {
         private List<Tier> tiersMadeWithTemplate;
 
         // La plantilla tiene X campos
-        @OneToMany(mappedBy = "ofTemplate")
+        @OneToMany(mappedBy = "ofTemplate", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
         private List<Field> fields;
 
         @Override

@@ -14,7 +14,4 @@ public class UserGUserDTO implements Serializable {
     private String name;
     private String surname;
     private String email;
-    private List<RoleGUserDTO> roles;
-    private List<TemplateGUserDTO> templates;
-    private List<TierGUserDTO> tiers;
 }

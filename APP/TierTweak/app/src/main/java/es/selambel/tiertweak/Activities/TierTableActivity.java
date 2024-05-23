@@ -213,11 +213,13 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTier(tierSelected.getName(), user.getEmail());
+                    tierTweakService.deleteTier(user.getEmail(), tierSelected.getName());
+                    Toast.makeText(TierTableActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
                     Toast.makeText(TierTableActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
                 }
 
+                cargarListaTieres();
                 miadaptador.notifyDataSetChanged();
                 dialog.dismiss();
             }
