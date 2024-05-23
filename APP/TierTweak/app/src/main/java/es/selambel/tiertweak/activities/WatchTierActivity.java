@@ -24,13 +24,13 @@ import es.selambel.tiertweak.model.dtos.getTierValues.TierValue_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
 
 public class WatchTierActivity extends AppCompatActivity {
 
-    private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
+    private static final UserGUserDTO user = ConnectedUser.user;
     private static int headerRows;
     private static int valueRows;
     private static ArrayList<Field_TierValuesDTO> fields;

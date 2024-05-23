@@ -1,5 +1,7 @@
 package es.selambel.tiertweak.activities.LogIn;
 
+import static es.selambel.tiertweak.model.repository.Preferences.*;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -12,21 +14,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import es.selambel.tiertweak.activities.TierTableActivity;
 import es.selambel.tiertweak.exceptions.ExceptionManager;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
+import es.selambel.tiertweak.model.repository.Preferences;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
 
 public class LoginActivity extends AppCompatActivity {
     // TODO Cuando no está encendida la api, revienta la app
     public static final int REQUEST_CODE = 800;
-    private final String FILE_NAME_CREDENTIALS = "userLog";
-    private final String PREF_USER = "user";
-    private final String PREF_PASS = "pass";
-
-    private final String FILE_NAME_SAVEALLOWED = "saveAllowed";
-    private final String PREF_SAVE_USER = "saveUser";
-    private final String PREF_SAVE_PASS = "savePass";
     private ActivityLoginBinding b;
 
     @Override
@@ -80,7 +76,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         saveLastUser();
-        UserSingleton.getInstance().setUser(user);
+        ConnectedUser.user = user;
         Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
@@ -89,32 +85,21 @@ public class LoginActivity extends AppCompatActivity {
 
     //region Guardar y cargar último usuario usado
     private void saveLastUser() {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_CREDENTIALS, MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        if (checkIfSaveAllowed(PREF_USER)) {
-            editor.putString(PREF_USER, b.etxtEMail.getText().toString());
-        }
-
-        if (checkIfSaveAllowed(PREF_PASS)) {
-            editor.putString(PREF_PASS, b.etxtEMail.getText().toString());
-        }
-        editor.commit();
+        Preferences.saveLastUser(this, b.etxtEMail.getText().toString(), b.etxtPassword.getText().toString());
     }
 
     private void chargeLastUser() {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_CREDENTIALS, MODE_PRIVATE);
-        if (checkIfSaveAllowed(PREF_SAVE_USER)) {
-            b.etxtEMail.setText(sharedPreferences.getString(PREF_USER, ""));
+        String[] credentials = Preferences.chargeLastUser(this);
+        if (Preferences.checkIfSaveAllowed(this, PREF_SAVE_USER)) {
+            b.etxtEMail.setText(credentials[0]);
         }
-        if (checkIfSaveAllowed(PREF_SAVE_PASS)) {
-            b.etxtPassword.setText(sharedPreferences.getString(PREF_PASS, ""));
+        if (Preferences.checkIfSaveAllowed(this, PREF_SAVE_PASS)) {
+            b.etxtPassword.setText(credentials[1]);
         }
     }
 
-    private boolean checkIfSaveAllowed(String save) {
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
-        return sharedPreferences.getBoolean(save, false);
-    }
+
+
     //endregion
 
 

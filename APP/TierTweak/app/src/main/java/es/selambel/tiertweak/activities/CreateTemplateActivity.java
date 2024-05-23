@@ -27,7 +27,7 @@ import es.selambel.tiertweak.model.dtos.createTemplate.TemplateCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.UserCreateTempDTO;
 import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateTemplateBinding;
 
@@ -61,7 +61,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
         assert mode != null;
         if (mode.equals("watch")) {
             try {
-                String email = UserSingleton.getInstance().getUser().getEmail();
+                String email = ConnectedUser.user.getEmail();
                 String templateName = getIntent().getStringExtra("templateName");
                 TierTweakService service = new TierTweakService();
                 TemplateCreateTempDTO template = service.getTemplateFields(email, templateName);
@@ -141,7 +141,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             template.setDate_creation(LocalDateTime.now());
         }
-        String email = UserSingleton.getInstance().getUser().getEmail();
+        String email = ConnectedUser.user.getEmail();
         UserCreateTempDTO user = new UserCreateTempDTO(email, template);
         if (Objects.equals(mode, "create")) {
             try {

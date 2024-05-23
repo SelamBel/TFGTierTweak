@@ -34,14 +34,14 @@ import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 public class TemplateTableActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
     private TemplateAdapter miadaptador;
-    private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
+    private static final UserGUserDTO user = ConnectedUser.user;
     private static ArrayList<TemplateTempInfoDTO> listaTemp;
     public static final int REQUEST_CODE = 811;
     private ActivityTierTableBinding b;
@@ -160,7 +160,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     }
 
     private void logout() {
-        UserSingleton.getInstance().setUser(null);
+        ConnectedUser.logOff();
         ConnectionService.TOKEN = null;
         Intent resultIntent = new Intent();
         setResult(RESULT_OK, resultIntent);

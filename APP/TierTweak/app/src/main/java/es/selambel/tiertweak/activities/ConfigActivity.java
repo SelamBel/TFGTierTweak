@@ -1,6 +1,8 @@
 package es.selambel.tiertweak.activities;
 
 
+import static es.selambel.tiertweak.model.repository.Preferences.*;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,18 +28,16 @@ import com.google.android.material.navigation.NavigationView;
 
 import es.selambel.tiertweak.activities.LogIn.LoginActivity;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
+import es.selambel.tiertweak.model.repository.Preferences;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
 import es.selambel.tiertweak.model.service.mediaPlayer.MusicPlayer;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityConfigBinding;
 
 public class ConfigActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     MusicPlayer musicPlayer;
-    private final String FILE_NAME_SAVEALLOWED = "saveAllowed";
-    private final String PREF_SAVE_USER = "saveUser";
-    private final String PREF_SAVE_PASS = "savePass";
-    private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
+    private static UserGUserDTO user = ConnectedUser.user;
     public static final int REQUEST_CODE = 812;
     private ActivityConfigBinding b;
 
@@ -116,28 +116,21 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
 
     //region Preferences
     private void savePreferences() {
-        Boolean user = b.switchUser.isChecked();
-        Boolean pass = b.switchPass.isChecked();
-        Boolean notif = b.switchNotif.isChecked();
-
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putBoolean(PREF_SAVE_USER, user);
-        editor.putBoolean(PREF_SAVE_PASS, pass);
-        editor.commit();
-
+        boolean saveUser = b.switchUser.isChecked();
+        boolean savePass = b.switchPass.isChecked();
+        boolean notif = b.switchNotif.isChecked();
+        
+        Preferences.savePreferences(this, saveUser, savePass);
         changeNotif(notif);
 
         Toast.makeText(this, "Preferencias guardadas", Toast.LENGTH_SHORT).show();
     }
 
     private void setSwitchesByPreferences(){
-        SharedPreferences sharedPreferences = getSharedPreferences(FILE_NAME_SAVEALLOWED, MODE_PRIVATE);
-        Boolean user = sharedPreferences.getBoolean(PREF_SAVE_USER, false);
-        Boolean pass = sharedPreferences.getBoolean(PREF_SAVE_PASS, false);
-        Boolean notif = checkNotif();
-        b.switchUser.setChecked(user);
-        b.switchPass.setChecked(pass);
+        boolean[] preferences = Preferences.setSwitchesByPreferences(this);
+        b.switchUser.setChecked(preferences[0]);
+        b.switchPass.setChecked(preferences[1]);
+        boolean notif = checkNotif();
         b.switchNotif.setChecked(notif);
     }
 
@@ -183,7 +176,7 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
     }
 
     private void logout() {
-        UserSingleton.getInstance().setUser(null);
+        ConnectedUser.logOff();
         ConnectionService.TOKEN = null;
         Intent resultIntent = new Intent();
         setResult(RESULT_OK, resultIntent);

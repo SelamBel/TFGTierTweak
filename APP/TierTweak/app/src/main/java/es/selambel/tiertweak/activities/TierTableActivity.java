@@ -34,13 +34,13 @@ import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.UserSingleton;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
 public class TierTableActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
-    private static final UserGUserDTO user = UserSingleton.getInstance().getUser();
+    private static UserGUserDTO user;
     private static ArrayList<TierTInfoDTO> listaTieres;
     public static final int REQUEST_CODE = 810;
     private TierAdapter miadaptador;
@@ -126,7 +126,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     }
 
     private void logout() {
-        UserSingleton.getInstance().setUser(null);
+        ConnectedUser.logOff();
         ConnectionService.TOKEN = null;
         Intent resultIntent = new Intent();
         setResult(RESULT_OK, resultIntent);
@@ -150,6 +150,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
     //region Lista Tieres
     private void cargarListaTieres() {
+        user = ConnectedUser.user;
        listaTieres = (ArrayList<TierTInfoDTO>) getTieres();
         if (listaTieres == null) {
             Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
