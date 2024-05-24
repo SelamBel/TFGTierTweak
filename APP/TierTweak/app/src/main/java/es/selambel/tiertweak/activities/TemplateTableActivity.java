@@ -56,13 +56,14 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         cargarListaTemplates();
         cambiarTituloToolbar();
 
-        //region Botón Añadir Tier
+        //region Botón Añadir Template
         setSupportActionBar(b.appBarMain.toolbar);
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(TemplateTableActivity.this, CreateTemplateActivity.class);
                 intent.putExtra("mode", "create");
+
                 startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
             }
         });
@@ -134,11 +135,10 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        Intent intent;
         switch (item.getItemId()) {
             default:
-                Intent intent = new Intent(this, TierTableActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
+                goToHome();
                 break;
             case R.id.nav_templates:
                 Toast.makeText(this, "Ya estás en plantillas", Toast.LENGTH_SHORT).show();
@@ -157,6 +157,12 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
         b.drawerLayout.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    private void goToHome() {
+        Intent intent = new Intent(this, TierTableActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
     }
 
     private void logout() {
@@ -187,10 +193,15 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
         TemplateTempInfoDTO templateSelected = (TemplateTempInfoDTO) b.listView.getItemAtPosition(info.position);
 
+        Intent intent;
         int id = item.getItemId();
         switch (id) {
             case R.id.crearTierConTemplate:
-                Toast.makeText(this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
+                intent = new Intent(this, EditTableNameActivity.class);
+                intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
+                intent.putExtra("mode", "create");
+                intent.putExtra("tempCreatorMail", templateSelected.getUserCreator().getEmail());
+                startActivityForResult(intent, EditTableNameActivity.CREATE_TIER_CODE);
                 break;
 
             case R.id.eliminar:
@@ -198,10 +209,11 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
                 break;
 
             case R.id.editar:
-                Intent intent = new Intent(this, EditTableNameActivity.class);
+                intent = new Intent(this, EditTableNameActivity.class);
                 intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
+                intent.putExtra("mode", "editTemp");
                 if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(intent, EditTableNameActivity.REQUEST_CODE);
+                    startActivityForResult(intent, EditTableNameActivity.CHANGE_NAME_CODE);
                 }
                 break;
         }
@@ -254,7 +266,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EditTableNameActivity.REQUEST_CODE) {
+        if (requestCode == EditTableNameActivity.CHANGE_NAME_CODE) {
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");
@@ -278,6 +290,12 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             if (resultCode == RESULT_OK) {
                 cargarListaTemplates();
                 miadaptador.notifyDataSetChanged();
+            }
+        }
+
+        if (requestCode == EditTableNameActivity.CREATE_TIER_CODE) {
+            if (resultCode == RESULT_OK) {
+                goToHome();
             }
         }
 

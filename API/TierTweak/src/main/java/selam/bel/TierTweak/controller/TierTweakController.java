@@ -18,6 +18,7 @@ import selam.bel.TierTweak.mappers.UserMapper;
 import selam.bel.TierTweak.model.dto.changeName.ChangeNameDTO;
 import selam.bel.TierTweak.model.dto.createTemplate.Template_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.createTemplate.User_CreateTempDTO;
+import selam.bel.TierTweak.model.dto.createTier.TierCreateTierDTO;
 import selam.bel.TierTweak.model.dto.getTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.getUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.Field;
@@ -29,6 +30,7 @@ import selam.bel.TierTweak.model.service.template.ITemplateService;
 import selam.bel.TierTweak.model.service.tier.ITierService;
 import selam.bel.TierTweak.model.service.user.IUserService;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @CrossOrigin(origins = {"*"})
@@ -138,6 +140,29 @@ public class TierTweakController {
         Tier tier = tierService.findByMailAndName(mail, name);
         tierService.delete(tier.getId());
         String message = "Tier eliminado correctamente";
+
+        return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
+    }
+
+    @PostMapping("/tiers")
+    @Operation(summary = "Crear un nuevo tier")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se ha creado el tier correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al crear el tier del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> createTier(@RequestBody TierCreateTierDTO tierCreateTierDTO) {
+        User user = userService.findByEmail(tierCreateTierDTO.getUserEmail());
+        User userTemplate = userService.findByEmail(tierCreateTierDTO.getTemplateUserMail());
+        Template template = templateService.findByMailAndName(userTemplate.getEmail(), tierCreateTierDTO.getTemplateName());
+        Tier tier = new Tier();
+        tier.setUserCreator(user);
+        tier.setName(tierCreateTierDTO.getName());
+        tier.setDate_creation(LocalDateTime.now());
+        tier.setMadeWithTemplate(template);
+        tierService.save(tier);
+        String message = "Tier creado correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }

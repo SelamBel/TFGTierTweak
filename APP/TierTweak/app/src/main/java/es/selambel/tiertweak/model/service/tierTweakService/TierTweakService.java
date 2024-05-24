@@ -7,6 +7,7 @@ import es.selambel.tiertweak.model.dtos.authentication.UserLoginDTO;
 import es.selambel.tiertweak.model.dtos.changeTierName.ChangeTierNameDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.TemplateCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.UserCreateTempDTO;
+import es.selambel.tiertweak.model.dtos.createTier.TierCreateTierDTO;
 import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.model.dtos.getTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
@@ -106,5 +107,11 @@ public class TierTweakService implements ITierTweakService {
     public TemplateCreateTempDTO getTemplateFields(String email, String templateName) throws ExecutionException, JsonProcessingException, InterruptedException {
         String userJson = connectionService.getJSON(ConnectionService.ApiEndpoint.TEMPLATES, email + "/" + templateName);
         return ConverterJSON.fromJSON(userJson, TemplateCreateTempDTO.class);
+    }
+
+    @Override
+    public String createTier(TierCreateTierDTO tier) throws ExecutionException, IOException, InterruptedException {
+        String json = ConverterJSON.toJSON(tier);
+        return connectionService.postJSON(ConnectionService.ApiEndpoint.TIERS, json);
     }
 }

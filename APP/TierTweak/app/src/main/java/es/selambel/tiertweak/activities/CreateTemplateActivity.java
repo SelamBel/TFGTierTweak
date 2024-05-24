@@ -44,9 +44,10 @@ public class CreateTemplateActivity extends AppCompatActivity {
         b = ActivityCreateTemplateBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
 
-        setMenu();
+
         setMode();
         setListView();
+        setMenu();
 
         b.btnCreateTemplate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -178,9 +179,17 @@ public class CreateTemplateActivity extends AppCompatActivity {
     }
 
     private void setMenu() {
-        // Añade el menú superior
         setSupportActionBar(b.appGoBack.myToolBar);
-        String title = getResources().getString(R.string.createTemplateToolbar);
+        String title = "";
+        switch (mode) {
+            case "create":
+                title = getResources().getString(R.string.createTemplateToolbarCreate);
+                break;
+            case "watch":
+                title = getResources().getString(R.string.createTemplateToolbarWatch);
+                break;
+        }
+
         getSupportActionBar().setTitle(title);
     }
     //endregion

@@ -20,9 +20,11 @@
     <string name="topMenuWatchTierRevert">Revertir</string>
 
     <!-- CONTEXT MENU -->
-    <string name="contextMenuEdit">Editar</string>
+    <string name="contextMenuEdit">Editar nombre</string>
     <string name="contextMenuDelete">Eliminar</string>
     <string name="contextCreateWithTemplate">Nuevo Tier</string>
+    <string name="contextMenuWatchTemplate">Ver Template</string>
+
 
 
     <!-- DRAWER -->
@@ -69,7 +71,11 @@
     <string name="configGoToGithub" translatable="false">Github</string>
 
     <!-- EDIT TABLE -->
-    <string name="editTableTitle">Editar nombre</string>
+    <string name="editTableToolbar">Editar nombre</string>
+    <string name="createTierToolbar">Creación de Tier</string>
+    <string name="editTableTitleTier">Editar nombre del tier</string>
+    <string name="editTableTitleTemplate">Editar nombre de la plantilla</string>
+    <string name="createTierTitle">Nombre del nuevo tier</string>
     <string name="editTableBtn">CONFIRMAR NOMBRE</string>
 
     <!-- MUSIC BUTTONS -->
@@ -80,7 +86,8 @@
     <string name="moreInfoOptionsTitle">Opciones</string>
 
     <!-- CREATE TEMPLATE -->
-    <string name="createTemplateToolbar">Creación de plantilla</string>
+    <string name="createTemplateToolbarCreate">Creación de plantilla</string>
+    <string name="createTemplateToolbarWatch">Ver plantilla</string>
     <string name="createTemplateTitle">Titulo de la plantilla</string>
     <string name="createTemplateAttributes">Atributos</string>
     <string name="createTemplateBtn">CREAR</string>

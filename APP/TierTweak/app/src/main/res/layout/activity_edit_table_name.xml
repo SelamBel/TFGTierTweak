@@ -14,7 +14,7 @@
         android:layout_marginTop="@dimen/topBottomPadding"
         android:layout_marginEnd="@dimen/sidesPadding"
         android:gravity="center"
-        android:text="@string/editTableTitle"
+        android:text="@string/editTableTitleTier"
         android:textSize="40sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

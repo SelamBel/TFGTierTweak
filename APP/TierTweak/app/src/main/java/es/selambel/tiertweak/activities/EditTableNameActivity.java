@@ -10,18 +10,26 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.Toast;
 
+import java.util.Objects;
+
+import es.selambel.tiertweak.model.dtos.createTier.TierCreateTierDTO;
+import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityEditTableNameBinding;
+import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 
 public class EditTableNameActivity extends AppCompatActivity {
 
     private static String currentName;
 
-    public static final int REQUEST_CODE = 814;
+    public static final int CHANGE_NAME_CODE = 814;
+    public static final int CREATE_TIER_CODE = 815;
 
     private ActivityEditTableNameBinding b;
+    private static String mode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,27 +37,80 @@ public class EditTableNameActivity extends AppCompatActivity {
         b = ActivityEditTableNameBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
 
+        mode = getIntent().getStringExtra("mode");
         setMenu();
         setName();
 
         b.btnEditTableBtn.setOnClickListener(v -> {
-            String name = b.etxtEditTableName.getText().toString();
-            if (name.isEmpty()) {
-                b.etxtEditTableName.setError("El nombre no puede estar vacío");
-                return;
-            }
-
-            Intent intent = new Intent();
-            intent.putExtra("NEW_NAME", formatString(name));
-            intent.putExtra("OLD_NAME", formatString(currentName));
-            setResult(RESULT_OK, intent);
-            finish();
-
+            returnResult();
         });
+    }
+
+    private void returnResult() {
+        if (Objects.equals(mode, "editTier") || Objects.equals(mode, "editTemp")) {
+            editTable();
+        }
+
+        if (Objects.equals(mode, "create")) {
+            createTier();
+        }
+
+    }
+
+    private void createTier() {
+        String name = b.etxtEditTableName.getText().toString();
+        if (name.isEmpty()) {
+            b.etxtEditTableName.setError("El nombre no puede estar vacío");
+            return;
+        }
+
+
+        TierCreateTierDTO tier = new TierCreateTierDTO();
+        tier.setTemplateName(currentName);
+        tier.setUserEmail(ConnectedUser.user.getEmail());
+        tier.setName(name);
+        tier.setTemplateUserMail(getIntent().getStringExtra("tempCreatorMail"));
+        TierTweakService tts = new TierTweakService();
+        try {
+            tts.createTier(tier);
+            Toast.makeText(this, "Tier creado", Toast.LENGTH_SHORT).show();
+            setResult(RESULT_OK);
+            finish();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al crear el tier", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void editTable() {
+        String name = b.etxtEditTableName.getText().toString();
+        if (name.isEmpty()) {
+            b.etxtEditTableName.setError("El nombre no puede estar vacío");
+            return;
+        }
+
+        Intent intent = new Intent();
+        intent.putExtra("NEW_NAME", formatString(name));
+        intent.putExtra("OLD_NAME", formatString(currentName));
+        setResult(RESULT_OK, intent);
+        finish();
     }
 
 
     private void setName() {
+        String title = "";
+        switch (mode){
+            case "editTier":
+                title = getResources().getString(R.string.editTableTitleTier);
+                break;
+            case "editTemp":
+                title = getResources().getString(R.string.editTableTitleTemplate);
+                break;
+            case "create":
+                title = getResources().getString(R.string.createTierTitle);
+                break;
+        }
+
+        b.txtEditTableTitle.setText(title);
         currentName = CleanTitles.cleanString(getIntent().getStringExtra("NAME_OF_SELECTED"));
         b.etxtEditTableName.setText(currentName);
     }
@@ -77,8 +138,17 @@ public class EditTableNameActivity extends AppCompatActivity {
     private void setMenu() {
         // Añade el menú superior
         setSupportActionBar(b.include.myToolBar);
-        // Quita el nombre de la app del menú
-        getSupportActionBar().setTitle("");
+        switch (mode) {
+            case "editTier":
+            case "editTemp":
+                String title = getResources().getString(R.string.editTableToolbar);
+                getSupportActionBar().setTitle(title);
+                break;
+            case "create":
+                title = getResources().getString(R.string.createTierToolbar);
+                getSupportActionBar().setTitle(title);
+                break;
+        }
     }
     //endregion
 }

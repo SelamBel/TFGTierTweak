@@ -34,7 +34,7 @@
     <string name="topMenuWatchTierRevert">Revert</string>
     <string name="topMenuWatchTierGoBack">Go Back</string>
     <string name="topMenuWatchTierAdd">Add</string>
-    <string name="editTableTitle">Edit name</string>
+    <string name="editTableTitleTier">Edit name</string>
     <string name="editTableBtn">CONFIRM NAME</string>
     <string name="moreInfoMusicPlay">Play</string>
     <string name="moreInfoMusicPause">Stop</string>
@@ -46,7 +46,7 @@
     <string name="createTemplateTitle">Title of Template</string>
     <string name="createTemplateBtn">CREATE</string>
     <string name="createTemplateAttributes">Attributes</string>
-    <string name="createTemplateToolbar">Template Creation</string>
+    <string name="createTemplateToolbarCreate">Template Creation</string>
     <string name="configToolbar">Configuration</string>
     <string name="createFieldToolbar">Attribute Creation</string>
     <string name="createFieldTitle">Attribute\'s name</string>
@@ -56,4 +56,10 @@
     <string name="createFieldBtnMedium">MEDIUM</string>
     <string name="createFieldBtnHigh">High</string>
     <string name="configNotif">Enable notifications</string>
+    <string name="editTableTitleTemplate">Edit template\'s name</string>
+    <string name="createTierTitle">New tier\'s name</string>
+    <string name="editTableToolbar">Edit name</string>
+    <string name="createTierToolbar">Tier creation</string>
+    <string name="contextMenuWatchTemplate">Look Template</string>
+    <string name="createTemplateToolbarWatch">Watch Template</string>
 </resources>

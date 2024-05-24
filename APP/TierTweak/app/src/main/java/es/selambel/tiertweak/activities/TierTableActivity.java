@@ -60,7 +60,9 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(TierTableActivity.this, "NOT IMPLEMENTED", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(TierTableActivity.this, CreateTemplateActivity.class);
+                intent.putExtra("mode", "create");
+                startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
             }
         });
         //endregion
@@ -184,21 +186,27 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
 
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
-
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
         TierTInfoDTO tierSelected = (TierTInfoDTO) b.listView.getItemAtPosition(info.position);
-
+        Intent intent;
         int id = item.getItemId();
         switch (id) {
+            case R.id.verTemplate:
+                intent = new Intent(this, CreateTemplateActivity.class);
+                intent.putExtra("mode", "watch");
+                intent.putExtra("templateName", tierSelected.getMadeWithTemplate().getName());
+                startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
+                break;
             case R.id.eliminar:
                 pedirConfirmacionDeBorrado(tierSelected);
                 break;
 
             case R.id.editar:
-                Intent intent = new Intent(this, EditTableNameActivity.class);
+                intent = new Intent(this, EditTableNameActivity.class);
                 intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                intent.putExtra("mode", "editTier");
                 if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(intent, EditTableNameActivity.REQUEST_CODE);
+                    startActivityForResult(intent, EditTableNameActivity.CHANGE_NAME_CODE);
                 }
                 break;
         }
@@ -244,7 +252,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EditTableNameActivity.REQUEST_CODE) {
+        if (requestCode == EditTableNameActivity.CHANGE_NAME_CODE) {
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");
