@@ -178,7 +178,9 @@ public class TierTweakController {
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
     public ResponseEntity<?> getTiersByMailAndName(@PathVariable String mail, @PathVariable String name) {
-        return ResponseEntity.ok(fieldMapper.tofieldTierValuesDTO(fieldService.findByMailAndName(mail, name)));
+        List<Field> fields = fieldService.findByMailAndName(mail, name);
+        List<Field_TierValuesDTO> fieldTierValuesDTO = fieldMapper.tofieldTierValuesDTO(fields);
+        return ResponseEntity.ok(fieldTierValuesDTO);
     }
 
     @PutMapping("/fields/{mail}/{name}")
