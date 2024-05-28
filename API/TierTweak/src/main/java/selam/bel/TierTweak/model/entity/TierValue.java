@@ -30,4 +30,12 @@ public class TierValue {
     @ManyToOne
     @JoinColumn(referencedColumnName = "id", name = "id_field")
     private Field ofField;
+
+    @Override
+    public String toString() {
+        return "TierValue{" +
+                "id=" + id +
+                ", value='" + value + '\'' +
+                '}';
+    }
 }

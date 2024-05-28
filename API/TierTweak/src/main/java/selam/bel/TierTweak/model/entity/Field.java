@@ -33,7 +33,7 @@ public class Field {
         private String constraint;
 
         // El campo es de X plantilla
-        @ManyToOne(cascade = CascadeType.ALL)
+        @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
         @JoinColumn(referencedColumnName = "id", name = "id_template")
         private Template ofTemplate;
 

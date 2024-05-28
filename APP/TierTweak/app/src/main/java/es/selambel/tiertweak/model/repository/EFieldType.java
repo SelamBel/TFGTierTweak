@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public enum EFieldType {
-    DECIMAL("Numero con decimales"),
-    INTEGER("Numero sin decimales"),
-    ENUM("Lista de valores"),
+    DECIMALES("Numero con decimales"),
+    NUMEROS("Numero sin decimales"),
+    LISTA("Lista de valores"),
     STRING("Texto simple"),
-    STARS("Estrellas"),
+    ESTRELLAS("Estrellas"),
     SWITCH("Si / No");
 
     private final String name;

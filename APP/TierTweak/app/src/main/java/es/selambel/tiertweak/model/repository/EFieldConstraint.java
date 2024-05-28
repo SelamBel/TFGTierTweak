@@ -3,11 +3,11 @@ package es.selambel.tiertweak.model.repository;
 import java.util.ArrayList;
 
 public enum EFieldConstraint {
-    POS("Solo positivos"),
-    NEG("Solo negativos"),
-    PAN("Positivos y Negativos"),
-    ALL("Cualquier cosa"),
-    TXT("Solo texto");
+    POSITIVO("Solo positivos"),
+    NEGATIVO("Solo negativos"),
+    POS_Y_NEG("Positivos y Negativos"),
+    TODO("Cualquier cosa"),
+    TEXTO("Solo texto");
 
     private final String type;
 
@@ -21,16 +21,16 @@ public enum EFieldConstraint {
 
     public static ArrayList<String> getNumericTypes() {
         ArrayList<String> numericTypes = new ArrayList<>();
-        numericTypes.add(POS.type);
-        numericTypes.add(NEG.type);
-        numericTypes.add(PAN.type);
+        numericTypes.add(POSITIVO.type);
+        numericTypes.add(NEGATIVO.type);
+        numericTypes.add(POS_Y_NEG.type);
         return numericTypes;
     }
 
     public static ArrayList<String> getTextTypes() {
         ArrayList<String> nonNumericTypes = new ArrayList<>();
-        nonNumericTypes.add(ALL.type);
-        nonNumericTypes.add(TXT.type);
+        nonNumericTypes.add(TODO.type);
+        nonNumericTypes.add(TEXTO.type);
         return nonNumericTypes;
     }
 

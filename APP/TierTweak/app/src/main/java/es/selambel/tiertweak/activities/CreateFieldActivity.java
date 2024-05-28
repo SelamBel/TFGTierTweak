@@ -70,12 +70,12 @@ public class CreateFieldActivity extends AppCompatActivity {
         }
 
         switch (typeName) {
-            case ENUM:
+            case LISTA:
                 EditText editText = (EditText) b.linearLayoutConstraint.getChildAt(0);
                 typeConstraint = editText.getText().toString();
                 break;
-            case INTEGER:
-            case DECIMAL:
+            case NUMEROS:
+            case DECIMALES:
             case STRING:
                 Spinner spinner = (Spinner) b.linearLayoutConstraint.getChildAt(0);
                 String value = spinner.getSelectedItem().toString();
@@ -108,7 +108,7 @@ public class CreateFieldActivity extends AppCompatActivity {
             return false;
         }
 
-        if (typeName == ENUM) {
+        if (typeName == LISTA) {
             EditText editText = (EditText) b.linearLayoutConstraint.getChildAt(0);
             String enumer = editText.getText().toString();
             if (enumer.isEmpty()){
@@ -140,11 +140,11 @@ public class CreateFieldActivity extends AppCompatActivity {
                 System.out.println(fieldName);
                 b.linearLayoutConstraint.removeAllViews();
                 switch (fieldName) {
-                    case ENUM:
+                    case LISTA:
                         b.linearLayoutConstraint.addView(createEditText());
                         break;
-                    case INTEGER:
-                    case DECIMAL:
+                    case NUMEROS:
+                    case DECIMALES:
                         b.linearLayoutConstraint.addView(createNewSpinner(false));
                         break;
                     case STRING:

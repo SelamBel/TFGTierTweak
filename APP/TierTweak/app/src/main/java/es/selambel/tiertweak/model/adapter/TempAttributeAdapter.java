@@ -65,16 +65,16 @@ public class TempAttributeAdapter extends ArrayAdapter<FieldCreateTempDTO> {
 
         // La parte de la Imagen
         switch (type) {
-            case DECIMAL:
+            case DECIMALES:
                 imgFieldType.setImageResource(R.drawable.ic_attribute_decimal_white);
                 break;
-            case INTEGER:
+            case NUMEROS:
                 imgFieldType.setImageResource(R.drawable.ic_attribute_zero_white);
                 break;
-            case ENUM:
+            case LISTA:
                 imgFieldType.setImageResource(R.drawable.ic_attribute_list_white);
                 break;
-            case STARS:
+            case ESTRELLAS:
                 imgFieldType.setImageResource(R.drawable.ic_attribute_rating_white);
                 break;
             case SWITCH:
