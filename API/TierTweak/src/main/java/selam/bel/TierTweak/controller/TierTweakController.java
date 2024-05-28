@@ -31,6 +31,7 @@ import selam.bel.TierTweak.model.service.tier.ITierService;
 import selam.bel.TierTweak.model.service.user.IUserService;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @CrossOrigin(origins = {"*"})
@@ -241,15 +242,22 @@ public class TierTweakController {
         User user = userService.findByEmail(userCreateTempDTO.getEmail());
         Template template = templateMapper.fromCreateTempDTO(userCreateTempDTO.getTemplate());
 
+        // Se separa en dos iteraciones por el error java.util.ConcurrentModificationException
         List<Field> fields = template.getFields();
+        List<Field> fieldsToSave = new ArrayList<>();
         for (Field field : fields){
             field.setOfTemplate(template);
+            fieldsToSave.add(field);
+        }
+
+        for (Field field : fieldsToSave) {
             fieldService.save(field);
         }
 
         template.setUserCreator(user);
         user.getTemplates().add(template);
         userService.save(user);
+        templateService.save(template);
         String message = "Valores del template actualizados correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
