@@ -13,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Field_TierValuesDTO {
     private String fieldname;
+    private Integer position;
     private String constraint;
     private Double weight;
     private String fieldType;

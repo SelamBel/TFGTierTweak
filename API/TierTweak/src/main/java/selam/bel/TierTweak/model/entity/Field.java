@@ -23,6 +23,9 @@ public class Field {
         @Column(nullable = false)
         private String fieldname;
 
+        @Column
+        private Integer position;
+
         @Column(nullable = false)
         private Double weight;
 

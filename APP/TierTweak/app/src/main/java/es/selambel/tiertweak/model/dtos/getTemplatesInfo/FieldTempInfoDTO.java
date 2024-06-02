@@ -2,6 +2,7 @@ package es.selambel.tiertweak.model.dtos.getTemplatesInfo;
 
 public class FieldTempInfoDTO {
     private String fieldname;
+    private Integer position;
     private Double weight;
     private String fieldType;
     private String constraint;
@@ -46,5 +47,13 @@ public class FieldTempInfoDTO {
 
     public void setConstraint(String constraint) {
         this.constraint = constraint;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
     }
 }

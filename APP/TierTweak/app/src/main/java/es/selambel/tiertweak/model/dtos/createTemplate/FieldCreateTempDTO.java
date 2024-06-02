@@ -2,6 +2,7 @@ package es.selambel.tiertweak.model.dtos.createTemplate;
 
 public class FieldCreateTempDTO {
     private String fieldName;
+    private Integer position;
     private Double weight;
     private String fieldType;
     private String constraint;
@@ -55,5 +56,13 @@ public class FieldCreateTempDTO {
 
     public void setConstraint(String constraint) {
         this.constraint = constraint;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
     }
 }

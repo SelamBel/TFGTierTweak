@@ -27,6 +27,7 @@ import android.widget.ToggleButton;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 import es.selambel.tiertweak.model.dtos.getTierValues.Field_TierValuesDTO;
@@ -411,6 +412,7 @@ public class WatchTierActivity extends AppCompatActivity {
         currentTierName = getIntent().getStringExtra("tier");
         try {
             fields = tts.getFieldTierValues(user.getEmail(), currentTierName);
+            fields.sort(Comparator.comparing(Field_TierValuesDTO::getPosition));
         } catch (Exception e) {
             Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);

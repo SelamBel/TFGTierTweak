@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Field_TierValuesDTO {
     private String fieldname;
+    private Integer position;
     private Double weight;
     private String fieldType;
     private String constraint;
@@ -59,5 +60,13 @@ public class Field_TierValuesDTO {
 
     public void setConstraint(String constraint) {
         this.constraint = constraint;
+    }
+
+    public Integer getPosition() {
+        return position;
+    }
+
+    public void setPosition(Integer position) {
+        this.position = position;
     }
 }

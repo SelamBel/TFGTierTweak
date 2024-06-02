@@ -32,6 +32,7 @@ import selam.bel.TierTweak.model.service.user.IUserService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @CrossOrigin(origins = {"*"})
@@ -245,7 +246,7 @@ public class TierTweakController {
         // Se separa en dos iteraciones por el error java.util.ConcurrentModificationException
         List<Field> fields = template.getFields();
         List<Field> fieldsToSave = new ArrayList<>();
-        for (Field field : fields){
+        for (Field field : fields) {
             field.setOfTemplate(template);
             fieldsToSave.add(field);
         }
@@ -273,6 +274,18 @@ public class TierTweakController {
     })
     public ResponseEntity<?> getTemplateByMailAndName(@PathVariable String mail, @PathVariable String name) {
         Template template = templateService.findByMailAndName(mail, name);
+        List<Field> fields = template.getFields();
+        fields.sort((o1, o2) -> {
+            if (o1.getPosition() > o2.getPosition()) {
+                return 1;
+            } else if (o1.getPosition() < o2.getPosition()) {
+                return -1;
+            } else {
+                return 0;
+            }
+        });
+        template.setFields(fields);
+
         Template_CreateTempDTO dto = templateMapper.toCreateTempDTO(template);
         return ResponseEntity.ok(dto);
     }

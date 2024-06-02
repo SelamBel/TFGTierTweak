@@ -216,6 +216,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
                 field.setConstraint(typeConstraint);
                 field.setFieldName(attributeName);
                 field.setWeight(weightVal);
+                field.setPosition(fieldList.size() + 1);
 
                 fieldList.add(field);
                 adapter.notifyDataSetChanged();

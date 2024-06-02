@@ -11,6 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Field_CreateTempDTO {
     private String fieldName;
+    private Integer position;
     private Double weight;
     private String fieldType;
     private String constraint;
