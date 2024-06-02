@@ -13,14 +13,17 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.RatingBar;
 import android.widget.Spinner;
 import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +32,6 @@ import java.util.List;
 import es.selambel.tiertweak.model.dtos.getTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getTierValues.TierValue_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
-import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
@@ -52,13 +54,13 @@ public class WatchTierActivity extends AppCompatActivity {
         b = ActivityWatchTierBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
 
-        cargarTier();
-        rellenarTabla();
-        introducirToolbar();
+        loadTier();
+        fillTable();
+        fillToolbar();
     }
 
     //region Crear las tablas
-    private void rellenarTabla() {
+    private void fillTable() {
         makeTableHeader();
         buildTable();
     }
@@ -107,68 +109,105 @@ public class WatchTierActivity extends AppCompatActivity {
         String type = field.getFieldType();
         List<TierValue_TierValuesDTO> fieldValues = field.getFieldValues();
 
-        EditText editText;
-        Spinner spinner;
-        RatingBar ratingBar;
-        CheckBox checkBox;
         switch (type) {
             case "DECIMALES":
-                editText = new EditText(this);
-                if (setValues && i < fieldValues.size()) {
-                    TierValue_TierValuesDTO value = fieldValues.get(i);
-                    editText.setText(value.getValue());
-                }
-                editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-                addListenerToEditText(editText);
-                applyEditTextStyles(editText);
-                return editText;
+                return createDecimalEditText(fieldValues, i, setValues);
             case "NUMEROS":
-                editText = new EditText(this);
-                if (setValues && i < fieldValues.size()) {
-                    TierValue_TierValuesDTO value = fieldValues.get(i);
-                    editText.setText(value.getValue());
-                }
-                editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-                addListenerToEditText(editText);
-                applyEditTextStyles(editText);
-                return editText;
+                return createNumberEditText(fieldValues, i, setValues);
             case "LISTA":
-                spinner = new Spinner(this);
-                List<String> constraintList = createListOfConstraint(constraint);
-                ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, constraintList);
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-                spinner.setAdapter(adapter);
-                if (setValues && i < fieldValues.size()) {
-                    TierValue_TierValuesDTO value = fieldValues.get(i);
-                    spinner.setSelection(Integer.parseInt(value.getValue()));
-                }
-                aplicarEstilosGenerales(spinner);
-                return spinner;
+                return createSpinner(constraint, fieldValues, i, setValues);
             case "STRING":
-                editText = new EditText(this);
-                if (setValues && i < fieldValues.size()) {
-                    TierValue_TierValuesDTO value = fieldValues.get(i);
-                    editText.setText(value.getValue());
-                }
-                addListenerToEditText(editText);
-                applyEditTextStyles(editText);
-                return editText;
+                return createStringEditText(fieldValues, i, setValues);
             case "ESTRELLAS":
-                ratingBar = new RatingBar(this);
-                ratingBar.setNumStars(5);
-                ratingBar.setStepSize(0.5f);
-                return ratingBar;
+                return createRatingBar(fieldValues, i, setValues);
             case "SWITCH":
-                checkBox = new CheckBox(this);
-                if (setValues && i < fieldValues.size()) {
-                    TierValue_TierValuesDTO value = fieldValues.get(i);
-                    checkBox.setChecked(Boolean.parseBoolean(value.getValue()));
-                }
-                aplicarEstilosGenerales(checkBox);
-                return checkBox;
+                return createToggleButton(fieldValues, i, setValues);
             default:
                 return new EditText(this);
         }
+    }
+
+    private EditText createBaseEditText() {
+        EditText editText = new EditText(this);
+        applyGeneralStyles(editText);
+        applyEditTextStyles(editText);
+        return editText;
+    }
+
+    private EditText createDecimalEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        EditText editText = createBaseEditText();
+        editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            editText.setText(value.getValue());
+        }
+        addListenerToView(editText);
+        return editText;
+    }
+
+    private EditText createNumberEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        EditText editText = createBaseEditText();
+        editText.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            editText.setText(value.getValue());
+        }
+        addListenerToView(editText);
+        return editText;
+    }
+
+    private Spinner createSpinner(String constraint, List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        Spinner spinner = new Spinner(this);
+        List<String> constraintList = createListOfConstraint(constraint);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, constraintList);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            spinner.setSelection(Integer.parseInt(value.getValue()));
+        }
+
+        applyGeneralStyles(spinner);
+        applySpinnerStyles(spinner);
+        addListenerToView(spinner);
+        return spinner;
+    }
+
+    private EditText createStringEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        EditText editText = createBaseEditText();
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            editText.setText(value.getValue());
+        }
+        addListenerToView(editText);
+        return editText;
+    }
+
+    private RatingBar createRatingBar(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        RatingBar ratingBar = new RatingBar(this);
+        applyGeneralStyles(ratingBar);
+        applyStarsStyles(ratingBar);
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            float rating = Float.parseFloat(value.getValue());
+            ratingBar.setRating(rating);
+        }
+        addListenerToView(ratingBar);
+        return ratingBar;
+    }
+
+    private ToggleButton createToggleButton(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
+        ToggleButton toggleButton = new ToggleButton(this);
+        if (setValues && i < fieldValues.size()) {
+            TierValue_TierValuesDTO value = fieldValues.get(i);
+            boolean isChecked = Boolean.parseBoolean(value.getValue());
+            toggleButton.setChecked(isChecked);
+        }
+        applyGeneralStyles(toggleButton);
+        applySwitchStyles(toggleButton);
+        addListenerToView(toggleButton);
+        return toggleButton;
     }
 
     private List<String> createListOfConstraint(String constraint) {
@@ -187,47 +226,96 @@ public class WatchTierActivity extends AppCompatActivity {
         }
         b.tableLayaout.addView(tableRow);
     }
-    //endregion
+
+    private void addListenerToView(View view) {
+        if (view instanceof EditText) {
+            EditText editText = (EditText) view;
+            editText.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    editText.setBackground(getDrawable(R.color.green));
+                }
+            });
+        } else if (view instanceof Spinner) {
+            Spinner spinner = (Spinner) view;
+            spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    spinner.setBackground(getDrawable(R.color.green));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+            });
+        } else if (view instanceof RatingBar) {
+            RatingBar ratingBar = (RatingBar) view;
+            ratingBar.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
+                @Override
+                public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
+                    ratingBar.setBackground(getDrawable(R.color.green));
+                }
+            });
+        } else if (view instanceof ToggleButton) {
+            ToggleButton toggleButton = (ToggleButton) view;
+            toggleButton.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    toggleButton.setBackground(getDrawable(R.color.green));
+                }
+            });
+        }
+    }
 
     //region Aplicar estilos a las tablas
     private void aplicarEstilosHeader(TextView view) {
-        aplicarEstilosGenerales(view);
+        applyGeneralStyles(view);
         view.setBackground(getDrawable(R.color.red));
         view.setGravity(Gravity.CENTER);
         view.setTextSize(25);
-        view.setPadding(30, 10, 30, 10);
+        view.setMinimumHeight(180);
+        view.setPadding(20, 10, 30, 20);
     }
 
     private void applyEditTextStyles(EditText view) {
-        view.setPadding(30, 10, 30, 10);
+        view.setPadding(15, 5, 15, 5);
         view.setGravity(Gravity.CENTER);
         view.setTextSize(20);
-        aplicarEstilosGenerales(view);
     }
 
-    private void aplicarEstilosGenerales(View view) {
+    private void applySpinnerStyles(Spinner spinner) {
+        spinner.setGravity(Gravity.CENTER);
+        spinner.setPadding(30, 20, 30, 20);
+    }
+
+    private void applyStarsStyles(RatingBar ratingBar) {
+        ratingBar.setNumStars(5);
+        ratingBar.setStepSize(1);
+    }
+
+    private void applySwitchStyles(ToggleButton toggleButton) {
+        toggleButton.setGravity(Gravity.CENTER);
+        toggleButton.setTextOn("Sí");
+        toggleButton.setTextOff("No");
+        toggleButton.setPadding(0, 0, 0, 0); // Añade esta línea para eliminar el padding
+    }
+
+    private void applyGeneralStyles(View view) {
         view.setBackground(getDrawable(R.color.mainGray));
         view.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        view.setMinimumHeight(100);
-    }
-
-    private void addListenerToEditText(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                editText.setBackground(getDrawable(R.color.green));
-            }
-        });
+        view.setMinimumHeight(160);
     }
     //endregion
+    //endregion
+
 
     //region MENU SUPERIOR
     // Añade el menú superior
@@ -266,7 +354,7 @@ public class WatchTierActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    public void introducirToolbar() {
+    public void fillToolbar() {
         setSupportActionBar(b.include.myToolBar);
         String titulo = CleanTitles.cleanString(getIntent().getStringExtra("tier"));
         getSupportActionBar().setTitle(titulo);
@@ -278,19 +366,37 @@ public class WatchTierActivity extends AppCompatActivity {
         for (int i = 1; i < filas; i++) {
             TableRow columnas = (TableRow) b.tableLayaout.getChildAt(i);
             for (int j = 0; j < columnas.getChildCount(); j++) {
-                EditText editText = (EditText) columnas.getChildAt(j);
-                // Comprueba si el fondo del campo es verde (en teoría debería haber cambiado el valor)
-                if (editText.getBackground().getConstantState() == getResources().getDrawable(R.color.green).getConstantState()) {
-                    List<TierValue_TierValuesDTO> fieldValues = fields.get(j).getFieldValues();
-                    // Si es una fila nueva, añade un nuevo valor. Si no, actualiza el valor existente.
-                    if (i - 1 >= fieldValues.size()) {
-                        fieldValues.add(new TierValue_TierValuesDTO(editText.getText().toString()));
-                    } else {
-                        fieldValues.get(i - 1).setValue(editText.getText().toString());
-                    }
+                View view = columnas.getChildAt(j);
+                String value = "";
+
+                if (view.getBackground().getConstantState() != getResources().getDrawable(R.color.green).getConstantState()) {
+                    continue;
+                }
+
+                if (view instanceof EditText) {
+                    EditText editText = (EditText) view;
+                    value = editText.getText().toString();
+                } else if (view instanceof Spinner) {
+                    Spinner spinner = (Spinner) view;
+                    value = String.valueOf(spinner.getSelectedItemPosition());
+                } else if (view instanceof RatingBar) {
+                    RatingBar ratingBar = (RatingBar) view;
+                    value = String.valueOf(ratingBar.getRating());
+                } else if (view instanceof ToggleButton) {
+                    ToggleButton toggleButton = (ToggleButton) view;
+                    value = String.valueOf(toggleButton.isChecked());
+                }
+
+                List<TierValue_TierValuesDTO> fieldValues = fields.get(j).getFieldValues();
+                // If it's a new row, add a new value. If not, update the existing value.
+                if (i - 1 >= fieldValues.size()) {
+                    fieldValues.add(new TierValue_TierValuesDTO(value));
+                } else {
+                    fieldValues.get(i - 1).setValue(value);
                 }
             }
         }
+
         TierTweakService tts = new TierTweakService();
         try {
             tts.updateTierFields(user.getEmail(), currentTierName, fields);
@@ -300,7 +406,7 @@ public class WatchTierActivity extends AppCompatActivity {
         }
     }
 
-    private void cargarTier() {
+    private void loadTier() {
         TierTweakService tts = new TierTweakService();
         currentTierName = getIntent().getStringExtra("tier");
         try {

@@ -219,10 +219,12 @@ public class CreateTemplateActivity extends AppCompatActivity {
 
                 fieldList.add(field);
                 adapter.notifyDataSetChanged();
+                return;
             }
 
             if (resultCode == RESULT_CANCELED) {
                 Toast.makeText(this, "Nuevo atributo cancelado", Toast.LENGTH_SHORT).show();
+                return;
             }
         }
     }
