@@ -114,4 +114,26 @@ public class TierTweakService implements ITierTweakService {
         String json = ConverterJSON.toJSON(tier);
         return connectionService.postJSON(ConnectionService.ApiEndpoint.TIERS, json);
     }
+
+    @Override
+    public boolean checkIfTierExists(String email, String tierName) throws ExecutionException, IOException, InterruptedException {
+        List<TierTInfoDTO> tieres = getTieres(email);
+        for (TierTInfoDTO tier : tieres) {
+            if (tier.getName().equalsIgnoreCase(tierName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean checkIfTemplateExists(String email, String templateName) throws ExecutionException, IOException, InterruptedException {
+        List<TemplateTempInfoDTO> templates = getTemplates(email);
+        for (TemplateTempInfoDTO template : templates) {
+            if (template.getName().equalsIgnoreCase(templateName)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

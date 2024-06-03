@@ -256,6 +256,7 @@ public class TierTableActivity extends AppCompatActivity implements NavigationVi
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");
+                oldName = CleanTitles.cleanString(oldName);
                 String newName = data.getStringExtra("NEW_NAME");
 
                 TierTweakService tierTweakService = new TierTweakService();
