@@ -38,9 +38,11 @@ public class TemplateAdapter extends ArrayAdapter<TemplateTempInfoDTO> {
         TextView txtTemplateName = miFila.findViewById(R.id.txtNombreTemplate);
         TextView txtTemplateHechaPor = miFila.findViewById(R.id.txtTemplateHechaPor);
         TextView txtFecha = miFila.findViewById(R.id.txtFechaCreacionTemplate);
+        TextView txtCantidadFields = miFila.findViewById(R.id.txtCantidadFields);
 
         String tempName = templatesDeUser.get(position).getName();
         String TemplateHechaPor = templatesDeUser.get(position).getUserCreator().getName();
+        String cantidadFields = getContext().getString(R.string.TemplateFieldQuantity) + " " + templatesDeUser.get(position).getFields().size();
 
         String Fecha;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -50,6 +52,7 @@ public class TemplateAdapter extends ArrayAdapter<TemplateTempInfoDTO> {
             Fecha = templatesDeUser.get(position).getDate_creation().toString();
         }
 
+        txtCantidadFields.setText(cantidadFields);
         txtTemplateName.setText(cleanString(tempName));
         txtTemplateHechaPor.setText(getContext().getString(R.string.TemplateCreatedBy) + " " + TemplateHechaPor);
         txtFecha.setText(Fecha);

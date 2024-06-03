@@ -61,6 +61,7 @@
     <!-- TIER INFO -->
     <string name="TierCreatedBy">Tier creado por</string>
     <string name="TemplateCreatedBy">Plantilla creada por</string>
+    <string name="TemplateFieldQuantity">Nº Campos:</string>
 
     <!-- CONFIG -->
     <string name="configToolbar">Configuracion</string>
@@ -91,7 +92,6 @@
     <string name="createTemplateTitle">Titulo de la plantilla</string>
     <string name="createTemplateAttributes">Atributos</string>
     <string name="createTemplateBtn">CREAR</string>
-
 
     <!-- CREATE FIELD -->
     <string name="createFieldToolbar">Creación de atributo</string>

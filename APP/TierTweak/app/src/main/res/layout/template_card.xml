@@ -54,8 +54,18 @@
                 android:text="FechaCreacionTemplate"
                 android:textSize="16sp"
                 android:textStyle="italic"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtTemplateHechaPor" />
+
+            <TextView
+                android:id="@+id/txtCantidadFields"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="CantidadDeFields"
+                android:textSize="16sp"
+                android:textStyle="italic"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/txtTemplateHechaPor" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 

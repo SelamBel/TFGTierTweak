@@ -81,6 +81,10 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
                 finish();
             }
         }
+
+        if (mode.equals("create")){
+            fieldList.clear();
+        }
     }
 
     private void setListView() {

@@ -62,4 +62,5 @@
     <string name="createTierToolbar">Tier creation</string>
     <string name="contextMenuWatchTemplate">Look Template</string>
     <string name="createTemplateToolbarWatch">Watch Template</string>
+    <string name="TemplateFieldQuantity">Fields:</string>
 </resources>
