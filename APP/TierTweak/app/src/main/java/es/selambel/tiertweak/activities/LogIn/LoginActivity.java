@@ -3,7 +3,6 @@ package es.selambel.tiertweak.activities.LogIn;
 import static es.selambel.tiertweak.model.repository.Preferences.*;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -11,7 +10,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import es.selambel.tiertweak.activities.TierTableActivity;
+import es.selambel.tiertweak.activities.TableTierActivity;
 import es.selambel.tiertweak.exceptions.ExceptionManager;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.repository.Preferences;
@@ -77,9 +76,9 @@ public class LoginActivity extends AppCompatActivity {
 
         saveLastUser();
         ConnectedUser.user = user;
-        Intent intent = new Intent(LoginActivity.this, TierTableActivity.class);
+        Intent intent = new Intent(LoginActivity.this, TableTierActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
+        startActivityForResult(intent, TableTierActivity.REQUEST_CODE);
     }
 
 

@@ -1,8 +1,6 @@
 package es.selambel.tiertweak.activities;
 
 
-import static es.selambel.tiertweak.model.repository.Preferences.*;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,7 +12,6 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.Manifest;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -151,14 +148,14 @@ public class ConfigActivity extends AppCompatActivity implements NavigationView.
         Intent intent;
         switch (item.getItemId()) {
             default:
-                intent = new Intent(this, TierTableActivity.class);
+                intent = new Intent(this, TableTierActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivityForResult(intent, ConfigActivity.REQUEST_CODE);
                 break;
             case R.id.nav_templates:
-                intent = new Intent(this, TemplateTableActivity.class);
+                intent = new Intent(this, TableTemplateActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, TemplateTableActivity.REQUEST_CODE);
+                startActivityForResult(intent, TableTemplateActivity.REQUEST_CODE);
                 break;
             case R.id.nav_settings:
                 Toast.makeText(this, "Ya estás en Configuración", Toast.LENGTH_SHORT).show();

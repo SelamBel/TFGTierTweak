@@ -1,5 +1,8 @@
 package es.selambel.tiertweak.activities;
 
+import static es.selambel.tiertweak.activities.ManageTemplateActivity.EManageTemplateMode.watch;
+import static es.selambel.tiertweak.activities.ManageTableNameActivity.EManageName.editTier;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -28,8 +31,8 @@ import java.util.ArrayList;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.activities.LogIn.LoginActivity;
-import es.selambel.tiertweak.model.adapter.TemplateAdapter;
-import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
+import es.selambel.tiertweak.model.adapter.TierAdapter;
+import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
@@ -38,33 +41,31 @@ import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 
-public class TemplateTableActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
+public class TableTierActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
-    private TemplateAdapter miadaptador;
-    private static final UserGUserDTO user = ConnectedUser.user;
-    private static ArrayList<TemplateTempInfoDTO> listaTemp;
-    public static final int REQUEST_CODE = 811;
+    private static UserGUserDTO user;
+    private static ArrayList<TierTInfoDTO> listaTieres;
+    public static final int REQUEST_CODE = 810;
+    private TierAdapter miadaptador;
     private ActivityTierTableBinding b;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_template_table);
         b = ActivityTierTableBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
 
-        cargarListaTemplates();
+        cargarListaTieres();
         cambiarTituloToolbar();
 
-        //region Botón Añadir Template
+        //region Botón Añadir Tier
         setSupportActionBar(b.appBarMain.toolbar);
         b.appBarMain.addTier.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(TemplateTableActivity.this, CreateTemplateActivity.class);
+                Intent intent = new Intent(TableTierActivity.this, ManageTemplateActivity.class);
                 intent.putExtra("mode", "create");
-
-                startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
+                startActivityForResult(intent, ManageTemplateActivity.REQUEST_CODE);
             }
         });
         //endregion
@@ -81,49 +82,16 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         toggle.syncState();
 
         navigationView.setNavigationItemSelectedListener(this);
-        navigationView.setCheckedItem(R.id.nav_templates);
-
-        //region Rellena el Nav superior con datos de user
-        View headerView = navigationView.getHeaderView(0);
-        TextView txtUserName = headerView.findViewById(R.id.txtUserName);
-        TextView txtUserMail = headerView.findViewById(R.id.txtUserMail);
-        txtUserName.setText(user.getName() + " " + user.getSurname());
-        txtUserMail.setText(user.getEmail());
-        //endregion
+        navigationView.setCheckedItem(R.id.nav_home);
+        fillTopNav(navigationView);
         //endregion
 
         registerForContextMenu(b.listView);
     }
 
-    //region Lista Templates
-    private void cargarListaTemplates() {
-        listaTemp = (ArrayList<TemplateTempInfoDTO>) getTemplates();
-        if (listaTemp == null) {
-            Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
-            return;
-        }
 
-        ListView listView = b.listView;
-        miadaptador = new TemplateAdapter(this, R.layout.template_card, listaTemp);
 
-        listView.setAdapter(miadaptador);
-        listView.setOnItemClickListener(this);
-    }
-
-    private Object getTemplates() {
-        try {
-            TierTweakService tierTweakService = new TierTweakService();
-            return tierTweakService.getTemplates(user.getEmail());
-        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
-            Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
-            setResult(RESULT_CANCELED);
-            finish();
-        }
-        return null;
-    }
-    //endregion
-
-    //region Drawer
+    //region Drawer Methods
     @Override
     public void onBackPressed() {
         if (b.drawerLayout.isDrawerOpen(GravityCompat.START)) {
@@ -138,15 +106,18 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         Intent intent;
         switch (item.getItemId()) {
             default:
-                goToHome();
+                Toast.makeText(this, "Ya estás en Home", Toast.LENGTH_SHORT).show();
                 break;
             case R.id.nav_templates:
-                Toast.makeText(this, "Ya estás en plantillas", Toast.LENGTH_SHORT).show();
+                intent = new Intent(this, TableTemplateActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, TableTemplateActivity.REQUEST_CODE);
                 break;
             case R.id.nav_settings:
                 intent = new Intent(this, ConfigActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);                break;
+                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);
+                break;
             case R.id.nav_logout:
                 logout();
                 intent = new Intent(this, LoginActivity.class);
@@ -159,12 +130,6 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         return true;
     }
 
-    private void goToHome() {
-        Intent intent = new Intent(this, TierTableActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivityForResult(intent, TierTableActivity.REQUEST_CODE);
-    }
-
     private void logout() {
         ConnectedUser.logOff();
         ConnectionService.TOKEN = null;
@@ -175,67 +140,98 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
 
     public void cambiarTituloToolbar() {
         Toolbar toolbar = b.appBarMain.toolbar;
-        toolbar.setTitle("Template Board");
+        toolbar.setTitle("Tier Board");
         setSupportActionBar(toolbar);
+    }
+
+    private void fillTopNav(NavigationView navigationView) {
+        View headerView = navigationView.getHeaderView(0);
+        TextView txtUserName = headerView.findViewById(R.id.txtUserName);
+        TextView txtUserMail = headerView.findViewById(R.id.txtUserMail);
+        txtUserName.setText(user.getName() + " " + user.getSurname());
+        txtUserMail.setText(user.getEmail());
+    }
+    //endregion
+
+    //region Lista Tieres
+    private void cargarListaTieres() {
+        user = ConnectedUser.user;
+       listaTieres = (ArrayList<TierTInfoDTO>) getTieres();
+        if (listaTieres == null) {
+            Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        ListView listView = b.listView;
+        miadaptador = new TierAdapter(this, R.layout.tier_card, listaTieres);
+
+        listView.setAdapter(miadaptador);
+        listView.setOnItemClickListener(this);
+    }
+
+    private Object getTieres() {
+        String listaTieres = "";
+        try {
+            TierTweakService tierTweakService = new TierTweakService();
+            return tierTweakService.getTieres(user.getEmail());
+        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
+            return null;
+        }
     }
     //endregion
 
     //region MENU CONTEXTUAL
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        getMenuInflater().inflate(R.menu.contextual_table_template, menu);
+        getMenuInflater().inflate(R.menu.contextual_table_tier, menu);
         super.onCreateContextMenu(menu, v, menuInfo);
     }
 
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
-
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
-        TemplateTempInfoDTO templateSelected = (TemplateTempInfoDTO) b.listView.getItemAtPosition(info.position);
-
+        TierTInfoDTO tierSelected = (TierTInfoDTO) b.listView.getItemAtPosition(info.position);
         Intent intent;
         int id = item.getItemId();
         switch (id) {
-            case R.id.crearTierConTemplate:
-                intent = new Intent(this, EditTableNameActivity.class);
-                intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
-                intent.putExtra("mode", "create");
-                intent.putExtra("tempCreatorMail", templateSelected.getUserCreator().getEmail());
-                startActivityForResult(intent, EditTableNameActivity.CREATE_TIER_CODE);
+            case R.id.verTemplate:
+                intent = new Intent(this, ManageTemplateActivity.class);
+                intent.putExtra("mode", watch.toString());
+                intent.putExtra("templateName", tierSelected.getMadeWithTemplate().getName());
+                startActivityForResult(intent, ManageTemplateActivity.REQUEST_CODE);
                 break;
-
             case R.id.eliminar:
-                pedirConfirmacionDeBorrado(templateSelected);
+                pedirConfirmacionDeBorrado(tierSelected);
                 break;
 
             case R.id.editar:
-                intent = new Intent(this, EditTableNameActivity.class);
-                intent.putExtra("NAME_OF_SELECTED", templateSelected.getName());
-                intent.putExtra("mode", "editTemp");
+                intent = new Intent(this, ManageTableNameActivity.class);
+                intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                intent.putExtra("mode", editTier.toString());
                 if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(intent, EditTableNameActivity.CHANGE_NAME_CODE);
+                    startActivityForResult(intent, ManageTableNameActivity.CHANGE_NAME_CODE);
                 }
                 break;
         }
         return super.onContextItemSelected(item);
     }
 
-    private void pedirConfirmacionDeBorrado(TemplateTempInfoDTO templateSelected) {
+    private void pedirConfirmacionDeBorrado(TierTInfoDTO tierSelected) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Confirmación");
-        builder.setMessage("¿Estás seguro de borrar " + templateSelected.getName() + "?");
+        builder.setMessage("¿Estás seguro de borrar " + tierSelected.getName() + "?");
         builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTemplate(user.getEmail(), templateSelected.getName());
-                    Toast.makeText(TemplateTableActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
+                    tierTweakService.deleteTier(user.getEmail(), tierSelected.getName());
+                    Toast.makeText(TableTierActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
-                    Toast.makeText(TemplateTableActivity.this, "Error al borrar la template", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(TableTierActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
                 }
 
-                cargarListaTemplates();
+                cargarListaTieres();
                 miadaptador.notifyDataSetChanged();
                 dialog.dismiss();
             }
@@ -244,7 +240,7 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
         builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                Toast.makeText(TemplateTableActivity.this, "No se ha eliminado", Toast.LENGTH_SHORT).show();
+                Toast.makeText(TableTierActivity.this, "No se ha eliminado", Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             }
         });
@@ -255,27 +251,21 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
     }
     //endregion
 
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        Intent intent = new Intent(this, CreateTemplateActivity.class);
-        intent.putExtra("mode", "watch");
-        intent.putExtra("templateName", listaTemp.get(position).getName());
-        startActivityForResult(intent, CreateTemplateActivity.REQUEST_CODE);
-    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EditTableNameActivity.CHANGE_NAME_CODE) {
+        if (requestCode == ManageTableNameActivity.CHANGE_NAME_CODE) {
             if (resultCode == RESULT_OK) {
                 String mail = user.getEmail();
                 String oldName = data.getStringExtra("OLD_NAME");
+                oldName = CleanTitles.cleanString(oldName);
                 String newName = data.getStringExtra("NEW_NAME");
 
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.updateTemplateName(mail, oldName, newName);
-                    cargarListaTemplates();
+                    tierTweakService.updateTierName(mail, oldName, newName);
+                    cargarListaTieres();
                     miadaptador.notifyDataSetChanged();
                     Toast.makeText(this, "Nombre cambiado a " + CleanTitles.cleanString(newName), Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
@@ -286,18 +276,13 @@ public class TemplateTableActivity extends AppCompatActivity implements Navigati
             }
         }
 
-        if (requestCode == CreateTemplateActivity.REQUEST_CODE) {
-            if (resultCode == RESULT_OK) {
-                cargarListaTemplates();
-                miadaptador.notifyDataSetChanged();
-            }
-        }
+    }
 
-        if (requestCode == EditTableNameActivity.CREATE_TIER_CODE) {
-            if (resultCode == RESULT_OK) {
-                goToHome();
-            }
-        }
-
+    @Override
+    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+        TierTInfoDTO tier = listaTieres.get(position);
+        Intent intent = new Intent(this, WatchTierActivity.class);
+        intent.putExtra("tier", tier.getName());
+        startActivityForResult(intent, WatchTierActivity.REQUEST_CODE);
     }
 }

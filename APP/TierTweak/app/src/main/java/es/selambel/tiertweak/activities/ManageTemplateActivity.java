@@ -18,30 +18,26 @@ import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.Toast;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.model.adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.model.dtos.createTemplate.FieldCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.TemplateCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.UserCreateTempDTO;
-import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
-import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateTemplateBinding;
 
-public class CreateTemplateActivity extends AppCompatActivity implements AdapterView.OnItemClickListener {
+public class ManageTemplateActivity extends AppCompatActivity implements AdapterView.OnItemClickListener {
     public static final int REQUEST_CODE = 820;
     public static ActivityCreateTemplateBinding b;
     private static ArrayList<FieldCreateTempDTO> fieldList = new ArrayList<>();
     private static TempAttributeAdapter adapter;
-    private static String mode;
+    private static EManageTemplateMode mode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,9 +59,10 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
     }
 
     private void setMode() {
-        mode = getIntent().getStringExtra("mode");
-        assert mode != null;
-        if (mode.equals("watch")) {
+        String modeString = getIntent().getStringExtra("mode");
+        assert modeString != null;
+        mode = EManageTemplateMode.valueOf(modeString);
+        if (mode == EManageTemplateMode.watch) {
             try {
                 String email = ConnectedUser.user.getEmail();
                 String templateName = getIntent().getStringExtra("templateName");
@@ -82,7 +79,7 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
             }
         }
 
-        if (mode.equals("create")){
+        if (mode == EManageTemplateMode.create){
             fieldList.clear();
         }
     }
@@ -97,7 +94,7 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
             addAtt.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Intent intent = new Intent(CreateTemplateActivity.this, CreateFieldActivity.class);
+                    Intent intent = new Intent(ManageTemplateActivity.this, CreateFieldActivity.class);
                     startActivityForResult(intent, CreateFieldActivity.REQUEST_CODE);
                 }
             });
@@ -146,7 +143,7 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
         builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                Toast.makeText(CreateTemplateActivity.this, "No se ha creado", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ManageTemplateActivity.this, "No se ha creado", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -168,9 +165,9 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
                 TierTweakService service = new TierTweakService();
                 service.createTemplate(user);
                 Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(this, TemplateTableActivity.class);
+                Intent intent = new Intent(this, TableTemplateActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, TemplateTableActivity.REQUEST_CODE);
+                startActivityForResult(intent, TableTemplateActivity.REQUEST_CODE);
             } catch (Exception e) {
                 Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
             }
@@ -202,10 +199,10 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
         setSupportActionBar(b.appGoBack.myToolBar);
         String title = "";
         switch (mode) {
-            case "create":
+            case create:
                 title = getResources().getString(R.string.createTemplateToolbarCreate);
                 break;
-            case "watch":
+            case watch:
                 title = getResources().getString(R.string.createTemplateToolbarWatch);
                 break;
         }
@@ -273,7 +270,7 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
         builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                Toast.makeText(CreateTemplateActivity.this, "No se ha eliminado \"" + fieldSelected.getFieldName() + "\"", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ManageTemplateActivity.this, "No se ha eliminado \"" + fieldSelected.getFieldName() + "\"", Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             }
         });
@@ -283,4 +280,9 @@ public class CreateTemplateActivity extends AppCompatActivity implements Adapter
         dialog.show();
     }
     //endregion
+
+    public enum EManageTemplateMode {
+        create,
+        watch
+    }
 }

@@ -12,21 +12,14 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.widget.Toast;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.ExecutionException;
-
 import es.selambel.tiertweak.model.dtos.createTier.TierCreateTierDTO;
-import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
-import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityEditTableNameBinding;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 
-public class EditTableNameActivity extends AppCompatActivity {
+public class ManageTableNameActivity extends AppCompatActivity {
 
     private static String currentName;
 
@@ -34,7 +27,7 @@ public class EditTableNameActivity extends AppCompatActivity {
     public static final int CREATE_TIER_CODE = 815;
 
     private ActivityEditTableNameBinding b;
-    private static String mode;
+    private static EManageName mode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +35,10 @@ public class EditTableNameActivity extends AppCompatActivity {
         b = ActivityEditTableNameBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
 
-        mode = getIntent().getStringExtra("mode");
+        String modeString = getIntent().getStringExtra("mode");
+        assert modeString != null;
+        mode = EManageName.valueOf(modeString);
+
         setMenu();
         setName();
 
@@ -52,11 +48,11 @@ public class EditTableNameActivity extends AppCompatActivity {
     }
 
     private void returnResult() {
-        if (Objects.equals(mode, "editTier") || Objects.equals(mode, "editTemp")) {
+        if (mode == EManageName.editTier || mode == EManageName.editTemp) {
             editTable();
         }
 
-        if (Objects.equals(mode, "create")) {
+        if (mode == EManageName.create) {
             createTier();
         }
 
@@ -117,7 +113,7 @@ public class EditTableNameActivity extends AppCompatActivity {
     private boolean checkIfNameExists(String name) {
         TierTweakService tts = new TierTweakService();
         switch (mode) {
-            case "editTier":
+            case editTier:
                 try {
                     if (tts.checkIfTierExists(ConnectedUser.user.getEmail(), name)) {
                         Toast.makeText(this, "Ya existe un tier con ese nombre", Toast.LENGTH_SHORT).show();
@@ -128,7 +124,7 @@ public class EditTableNameActivity extends AppCompatActivity {
                     return true;
                 }
                 break;
-            case "editTemp":
+            case editTemp:
                 try {
                     if (tts.checkIfTemplateExists(ConnectedUser.user.getEmail(), name)) {
                         Toast.makeText(this, "Ya existe una plantilla con ese nombre", Toast.LENGTH_SHORT).show();
@@ -146,15 +142,14 @@ public class EditTableNameActivity extends AppCompatActivity {
 
     private void setName() {
         String title = "";
-        // TODO CAMBIAR ESTO A UN ENUM PUBLICO
         switch (mode){
-            case "editTier":
+            case editTier:
                 title = getResources().getString(R.string.editTableTitleTier);
                 break;
-            case "editTemp":
+            case editTemp:
                 title = getResources().getString(R.string.editTableTitleTemplate);
                 break;
-            case "create":
+            case create:
                 title = getResources().getString(R.string.createTierTitle);
                 break;
         }
@@ -188,16 +183,22 @@ public class EditTableNameActivity extends AppCompatActivity {
         // Añade el menú superior
         setSupportActionBar(b.include.myToolBar);
         switch (mode) {
-            case "editTier":
-            case "editTemp":
+            case editTier:
+            case editTemp:
                 String title = getResources().getString(R.string.editTableToolbar);
                 getSupportActionBar().setTitle(title);
                 break;
-            case "create":
+            case create:
                 title = getResources().getString(R.string.createTierToolbar);
                 getSupportActionBar().setTitle(title);
                 break;
         }
     }
     //endregion
+
+    public enum EManageName {
+        editTier,
+        editTemp,
+        create
+    }
 }

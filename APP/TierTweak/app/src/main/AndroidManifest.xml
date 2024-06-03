@@ -24,10 +24,10 @@
             android:name=".activities.CreateFieldActivity"
             android:exported="false" />
         <activity
-            android:name=".activities.CreateTemplateActivity"
+            android:name=".activities.ManageTemplateActivity"
             android:exported="false" />
         <activity
-            android:name=".activities.EditTableNameActivity"
+            android:name=".activities.ManageTableNameActivity"
             android:exported="false" />
         <activity
             android:name=".activities.WatchTierActivity"
@@ -36,10 +36,10 @@
             android:name=".activities.ConfigActivity"
             android:exported="false" />
         <activity
-            android:name=".activities.TemplateTableActivity"
+            android:name=".activities.TableTemplateActivity"
             android:exported="false" />
         <activity
-            android:name=".activities.TierTableActivity"
+            android:name=".activities.TableTierActivity"
             android:exported="false"
             app:title="@string/title_TierTable" />
         <activity
