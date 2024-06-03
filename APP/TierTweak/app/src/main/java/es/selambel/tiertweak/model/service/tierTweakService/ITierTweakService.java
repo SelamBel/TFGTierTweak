@@ -32,5 +32,7 @@ public interface ITierTweakService {
     String createTemplate(UserCreateTempDTO user) throws ExecutionException, IOException, InterruptedException;
     TemplateCreateTempDTO getTemplateFields(String email, String templateName) throws ExecutionException, JsonProcessingException, InterruptedException;
     String createTier(TierCreateTierDTO tier) throws ExecutionException, IOException, InterruptedException;
+    boolean checkIfTierExists(String email, String tierName) throws ExecutionException, IOException, InterruptedException;
+    boolean checkIfTemplateExists(String email, String templateName) throws ExecutionException, IOException, InterruptedException;
 
 }

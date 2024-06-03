@@ -14,24 +14,29 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.Toast;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.model.adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.model.dtos.createTemplate.FieldCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.TemplateCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.UserCreateTempDTO;
+import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
+import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityCreateTemplateBinding;
 
-public class CreateTemplateActivity extends AppCompatActivity {
+public class CreateTemplateActivity extends AppCompatActivity implements AdapterView.OnItemClickListener {
     public static final int REQUEST_CODE = 820;
     public static ActivityCreateTemplateBinding b;
     private static ArrayList<FieldCreateTempDTO> fieldList = new ArrayList<>();
@@ -93,6 +98,7 @@ public class CreateTemplateActivity extends AppCompatActivity {
                 }
             });
             b.listViewAttr.addFooterView(footerView);
+            b.listViewAttr.setOnItemClickListener(this);
         }
 
         adapter = new TempAttributeAdapter(this, R.layout.field_card, fieldList);
@@ -101,7 +107,6 @@ public class CreateTemplateActivity extends AppCompatActivity {
 
     //region CREACION DE LA TEMPLATE
     private void checkCreation() {
-
         String titulo = b.etxtNewTemplateName.getText().toString();
         if (titulo.isEmpty()) {
             Toast.makeText(this, "El nombre de la plantilla no puede estar vacío", Toast.LENGTH_SHORT).show();
@@ -110,6 +115,17 @@ public class CreateTemplateActivity extends AppCompatActivity {
 
         if (fieldList.isEmpty()) {
             Toast.makeText(this, "La plantilla debe tener al menos un atributo", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        TierTweakService tts = new TierTweakService();
+        try {
+            if (tts.checkIfTemplateExists(ConnectedUser.user.getEmail(), titulo)) {
+                Toast.makeText(this, "Ya existe una plantilla con ese nombre", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al comprobar si ya existe una plantilla con ese nombre", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -134,7 +150,6 @@ public class CreateTemplateActivity extends AppCompatActivity {
         AlertDialog dialog = builder.create();
         dialog.show();
     }
-
     private void createTemplate() {
         TemplateCreateTempDTO template = new TemplateCreateTempDTO();
         template.setName(b.etxtNewTemplateName.getText().toString());
@@ -149,8 +164,9 @@ public class CreateTemplateActivity extends AppCompatActivity {
                 TierTweakService service = new TierTweakService();
                 service.createTemplate(user);
                 Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
-                setResult(RESULT_OK);
-                finish();
+                Intent intent = new Intent(this, TemplateTableActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivityForResult(intent, TemplateTableActivity.REQUEST_CODE);
             } catch (Exception e) {
                 Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
             }
@@ -228,6 +244,39 @@ public class CreateTemplateActivity extends AppCompatActivity {
                 return;
             }
         }
+    }
+
+    @Override
+    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+        if (mode.equals("create"))
+            pedirConfirmacionDeBorrado(position);
+    }
+
+    private void pedirConfirmacionDeBorrado(int position) {
+        FieldCreateTempDTO fieldSelected = fieldList.get(position);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Confirmación");
+        builder.setMessage("¿Estás seguro de borrar \"" + fieldSelected.getFieldName() + "\"?");
+        builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                fieldList.remove(position);
+                adapter.notifyDataSetChanged();
+                dialog.dismiss();
+            }
+        });
+
+        builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(CreateTemplateActivity.this, "No se ha eliminado \"" + fieldSelected.getFieldName() + "\"", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            }
+        });
+
+        // Mostrar el diálogo
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
     //endregion
 }

@@ -12,9 +12,14 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.widget.Toast;
 
+import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.model.dtos.createTier.TierCreateTierDTO;
+import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
+import es.selambel.tiertweak.model.dtos.getTiersInfo.TierTInfoDTO;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.R;
@@ -58,9 +63,20 @@ public class EditTableNameActivity extends AppCompatActivity {
     }
 
     private void createTier() {
+        TierTweakService tts = new TierTweakService();
         String name = b.etxtEditTableName.getText().toString();
         if (name.isEmpty()) {
             b.etxtEditTableName.setError("El nombre no puede estar vacío");
+            return;
+        }
+
+        try {
+            if (tts.checkIfTierExists(ConnectedUser.user.getEmail(),  name)) {
+                Toast.makeText(this, "Ya existe un tier con ese nombre", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al comprobar si existe el tier", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -70,7 +86,6 @@ public class EditTableNameActivity extends AppCompatActivity {
         tier.setUserEmail(ConnectedUser.user.getEmail());
         tier.setName(name);
         tier.setTemplateUserMail(getIntent().getStringExtra("tempCreatorMail"));
-        TierTweakService tts = new TierTweakService();
         try {
             tts.createTier(tier);
             Toast.makeText(this, "Tier creado", Toast.LENGTH_SHORT).show();
@@ -88,6 +103,10 @@ public class EditTableNameActivity extends AppCompatActivity {
             return;
         }
 
+        if (checkIfNameExists(name)) {
+            return;
+        }
+
         Intent intent = new Intent();
         intent.putExtra("NEW_NAME", formatString(name));
         intent.putExtra("OLD_NAME", formatString(currentName));
@@ -95,9 +114,39 @@ public class EditTableNameActivity extends AppCompatActivity {
         finish();
     }
 
+    private boolean checkIfNameExists(String name) {
+        TierTweakService tts = new TierTweakService();
+        switch (mode) {
+            case "editTier":
+                try {
+                    if (tts.checkIfTierExists(ConnectedUser.user.getEmail(), name)) {
+                        Toast.makeText(this, "Ya existe un tier con ese nombre", Toast.LENGTH_SHORT).show();
+                        return true;
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(this, "Error al comprobar si existe el tier", Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+                break;
+            case "editTemp":
+                try {
+                    if (tts.checkIfTemplateExists(ConnectedUser.user.getEmail(), name)) {
+                        Toast.makeText(this, "Ya existe una plantilla con ese nombre", Toast.LENGTH_SHORT).show();
+                        return true;
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(this, "Error al comprobar si existe la plantilla", Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+                break;
+        }
+        return false;
+    }
+
 
     private void setName() {
         String title = "";
+        // TODO CAMBIAR ESTO A UN ENUM PUBLICO
         switch (mode){
             case "editTier":
                 title = getResources().getString(R.string.editTableTitleTier);
