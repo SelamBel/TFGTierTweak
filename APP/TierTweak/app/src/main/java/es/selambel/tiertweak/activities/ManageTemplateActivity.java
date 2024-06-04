@@ -20,7 +20,6 @@ import android.widget.Toast;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Objects;
 
 import es.selambel.tiertweak.model.adapter.TempAttributeAdapter;
 import es.selambel.tiertweak.model.dtos.createTemplate.FieldCreateTempDTO;
@@ -46,7 +45,7 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         setContentView(b.getRoot());
 
 
-        setMode();
+        setModeAndList();
         setListView();
         setMenu();
 
@@ -58,9 +57,8 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         });
     }
 
-    private void setMode() {
+    private void setModeAndList() {
         String modeString = getIntent().getStringExtra("mode");
-        assert modeString != null;
         mode = EManageTemplateMode.valueOf(modeString);
         if (mode == EManageTemplateMode.watch) {
             try {
@@ -71,7 +69,6 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
                 fieldList = (ArrayList<FieldCreateTempDTO>) template.getFields();
                 b.etxtNewTemplateName.setText(templateName);
                 b.btnCreateTemplate.setVisibility(View.GONE);
-
             } catch (Exception e) {
                 Toast.makeText(this, "Error al cargar los atributos de la plantilla", Toast.LENGTH_SHORT).show();
                 setResult(RESULT_CANCELED);
@@ -79,13 +76,13 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
             }
         }
 
-        if (mode == EManageTemplateMode.create){
+        if (mode == EManageTemplateMode.create) {
             fieldList.clear();
         }
     }
 
     private void setListView() {
-        if (Objects.equals(mode, "create")) {
+        if (mode == EManageTemplateMode.create) {
             // Añade al footer el botón de añadir atributo a la template
             View footerView = ((LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE))
                     .inflate(R.layout.plus_button, null, false);
@@ -94,6 +91,10 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
             addAtt.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (fieldList.size() >= 10) {
+                        Toast.makeText(ManageTemplateActivity.this, "No se pueden añadir más de 10 atributos", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     Intent intent = new Intent(ManageTemplateActivity.this, CreateFieldActivity.class);
                     startActivityForResult(intent, CreateFieldActivity.REQUEST_CODE);
                 }
@@ -151,6 +152,7 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         AlertDialog dialog = builder.create();
         dialog.show();
     }
+
     private void createTemplate() {
         TemplateCreateTempDTO template = new TemplateCreateTempDTO();
         template.setName(b.etxtNewTemplateName.getText().toString());
@@ -160,18 +162,17 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         }
         String email = ConnectedUser.user.getEmail();
         UserCreateTempDTO user = new UserCreateTempDTO(email, template);
-        if (Objects.equals(mode, "create")) {
-            try {
-                TierTweakService service = new TierTweakService();
-                service.createTemplate(user);
-                Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(this, TableTemplateActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, TableTemplateActivity.REQUEST_CODE);
-            } catch (Exception e) {
-                Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
-            }
+        try {
+            TierTweakService service = new TierTweakService();
+            service.createTemplate(user);
+            Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, TableTemplateActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivityForResult(intent, TableTemplateActivity.REQUEST_CODE);
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al crear la plantilla", Toast.LENGTH_SHORT).show();
         }
+
     }
     //endregion
 
@@ -249,8 +250,9 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        if (mode.equals("create"))
+        if (mode == EManageTemplateMode.create) {
             pedirConfirmacionDeBorrado(position);
+        }
     }
 
     private void pedirConfirmacionDeBorrado(int position) {
