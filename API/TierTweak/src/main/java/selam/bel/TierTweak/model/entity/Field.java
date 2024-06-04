@@ -46,10 +46,6 @@ public class Field {
 
         @Override
         public String toString() {
-                return "Field{" +
-                        "weight=" + weight +
-                        ", fieldname='" + fieldname + '\'' +
-                        ", id=" + id +
-                        '}';
+                return "Fieldname: " + fieldname + ", Posicion: " + position;
         }
 }

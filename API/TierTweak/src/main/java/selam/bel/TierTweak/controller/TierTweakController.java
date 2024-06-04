@@ -194,8 +194,8 @@ public class TierTweakController {
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
     public ResponseEntity<?> updateTiersByMailAndName(@PathVariable String mail, @PathVariable String name, @RequestBody List<Field_TierValuesDTO> fieldTierValuesDTO) {
-        Tier tier = tierService.findByMailAndName(mail, name);
-        fieldService.save(mail, name, fieldMapper.fromTierValueGFieldValDTO(fieldTierValuesDTO), tier);
+
+        fieldService.save(mail, name, fieldMapper.fromTierValueGFieldValDTO(fieldTierValuesDTO));
         String message = "Valores del tier actualizados correctamente";
 
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);

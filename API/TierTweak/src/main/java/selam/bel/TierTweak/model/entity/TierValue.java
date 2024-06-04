@@ -33,9 +33,6 @@ public class TierValue {
 
     @Override
     public String toString() {
-        return "TierValue{" +
-                "id=" + id +
-                ", value='" + value + '\'' +
-                '}';
+        return "Value: " + value;
     }
 }

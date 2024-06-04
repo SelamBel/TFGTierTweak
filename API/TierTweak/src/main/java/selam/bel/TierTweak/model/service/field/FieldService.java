@@ -24,13 +24,14 @@ public class FieldService implements IFieldService {
     }
 
     @Override
-    public void save(String mail, String name, List<Field> newFields, Tier tier) {
+    public void save(String mail, String name, List<Field> newFields) {
         List<Field> oldFields = findByMailAndName(mail, name);
-
+        oldFields.sort((f1, f2) -> f1.getPosition().compareTo(f2.getPosition()));
+        Tier oldTier = tierRepository.findByMailAndName(mail, name);
         for (int i = 0; i < newFields.size(); i++) {
             Field newField = newFields.get(i);
-            List<TierValue> newValues = newField.getFieldValues();
             Field oldField = oldFields.get(i);
+            List<TierValue> newValues = newField.getFieldValues();
             List<TierValue> oldValues = new ArrayList<>(oldField.getFieldValues());
             for (int j = 0; j < newValues.size(); j++) {
                 TierValue newTierValue = newValues.get(j);
@@ -40,12 +41,12 @@ public class FieldService implements IFieldService {
                     tierValue.setValue(newTierValue.getValue());
                 } else {
                     newTierValue.setOfField(oldField);
-                    newTierValue.setOfTier(tier);
+                    newTierValue.setOfTier(oldTier);
                     oldValues.add(newTierValue);
-                    // Si no había valores previos, añade una lista al repository del tier
-                    if (tier.getValues().isEmpty()) {
-                        tier.setValues(new ArrayList<>(oldValues));
-                        tierRepository.save(tier);
+                    // Si no había valores previos, añade una lista al repository del oldTier
+                    if (oldTier.getValues().isEmpty()) {
+                        oldTier.setValues(new ArrayList<>(oldValues));
+                        tierRepository.save(oldTier);
                     }
                 }
             }
