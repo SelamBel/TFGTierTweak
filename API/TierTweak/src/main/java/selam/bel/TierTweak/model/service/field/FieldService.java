@@ -26,7 +26,7 @@ public class FieldService implements IFieldService {
     @Override
     public void save(String mail, String name, List<Field> newFields) {
         List<Field> oldFields = findByMailAndName(mail, name);
-        oldFields.sort((f1, f2) -> f1.getPosition().compareTo(f2.getPosition()));
+        oldFields.sort((Field f1, Field f2) -> f1.getPosition().compareTo(f2.getPosition()));
         Tier oldTier = tierRepository.findByMailAndName(mail, name);
         for (int i = 0; i < newFields.size(); i++) {
             Field newField = newFields.get(i);
@@ -50,7 +50,7 @@ public class FieldService implements IFieldService {
                     }
                 }
             }
-            oldField.setFieldValues(oldValues); // Set the new list to the field
+            oldField.setFieldValues(oldValues);
         }
         fieldRepository.saveAll(oldFields);
     }

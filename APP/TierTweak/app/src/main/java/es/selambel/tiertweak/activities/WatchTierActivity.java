@@ -5,6 +5,8 @@ import static es.selambel.tiertweak.model.repository.ConnectedUser.user;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
@@ -17,7 +19,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.RatingBar;
@@ -26,6 +27,7 @@ import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,10 +36,8 @@ import java.util.List;
 
 import es.selambel.tiertweak.model.dtos.getTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getTierValues.TierValue_TierValuesDTO;
-import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
-import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
 
@@ -47,6 +47,7 @@ public class WatchTierActivity extends AppCompatActivity {
     private static ArrayList<Field_TierValuesDTO> fields;
     private static String currentTierName;
     public static final int REQUEST_CODE = 813;
+    private Drawable colorWarning;
     private ActivityWatchTierBinding b;
 
     @Override
@@ -54,6 +55,8 @@ public class WatchTierActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         b = ActivityWatchTierBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
+
+        colorWarning = getDrawable(R.color.colorWarning);
 
         loadTier();
         fillTable();
@@ -207,6 +210,7 @@ public class WatchTierActivity extends AppCompatActivity {
         }
         applyGeneralStyles(toggleButton);
         applySwitchStyles(toggleButton);
+        toggleButton.setChecked(toggleButton.isChecked());
         addListenerToView(toggleButton);
         return toggleButton;
     }
@@ -229,6 +233,7 @@ public class WatchTierActivity extends AppCompatActivity {
     }
 
     private void addListenerToView(View view) {
+
         if (view instanceof EditText) {
             EditText editText = (EditText) view;
             editText.addTextChangedListener(new TextWatcher() {
@@ -242,7 +247,7 @@ public class WatchTierActivity extends AppCompatActivity {
 
                 @Override
                 public void afterTextChanged(Editable s) {
-                    editText.setBackground(getDrawable(R.color.green));
+                    editText.setBackground(colorWarning);
                 }
             });
         } else if (view instanceof Spinner) {
@@ -250,7 +255,7 @@ public class WatchTierActivity extends AppCompatActivity {
             spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                    spinner.setBackground(getDrawable(R.color.green));
+                    spinner.setBackground(colorWarning);
                 }
 
                 @Override
@@ -262,7 +267,7 @@ public class WatchTierActivity extends AppCompatActivity {
             ratingBar.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
                 @Override
                 public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
-                    ratingBar.setBackground(getDrawable(R.color.green));
+                    ratingBar.setBackground(colorWarning);
                 }
             });
         } else if (view instanceof ToggleButton) {
@@ -270,7 +275,7 @@ public class WatchTierActivity extends AppCompatActivity {
             toggleButton.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                    toggleButton.setBackground(getDrawable(R.color.green));
+                    toggleButton.setBackground(colorWarning);
                 }
             });
         }
@@ -300,6 +305,8 @@ public class WatchTierActivity extends AppCompatActivity {
     private void applyStarsStyles(RatingBar ratingBar) {
         ratingBar.setNumStars(5);
         ratingBar.setStepSize(1);
+        ColorStateList colorStateList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red));
+        ratingBar.setProgressTintList(colorStateList);
     }
 
     private void applySwitchStyles(ToggleButton toggleButton) {
@@ -362,6 +369,7 @@ public class WatchTierActivity extends AppCompatActivity {
     }
     //endregion
 
+    //region MANEJO DE DATOS GUARDADO Y CARGA
     private void saveChanges() {
         int filas = b.tableLayaout.getChildCount();
         for (int i = 1; i < filas; i++) {
@@ -370,7 +378,7 @@ public class WatchTierActivity extends AppCompatActivity {
                 View view = columnas.getChildAt(j);
                 String value = "";
 
-                if (view.getBackground().getConstantState() != getResources().getDrawable(R.color.green).getConstantState()) {
+                if (view.getBackground().getConstantState() != colorWarning.getConstantState()) {
                     continue;
                 }
 
@@ -412,7 +420,6 @@ public class WatchTierActivity extends AppCompatActivity {
         currentTierName = getIntent().getStringExtra("tier");
         try {
             fields = tts.getFieldTierValues(user.getEmail(), currentTierName);
-            fields.sort(Comparator.comparing(Field_TierValuesDTO::getPosition));
         } catch (Exception e) {
             Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);
@@ -424,8 +431,12 @@ public class WatchTierActivity extends AppCompatActivity {
             Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);
             finish();
+            return;
         }
+
+        fields.sort(Comparator.comparing(Field_TierValuesDTO::getPosition));
     }
+    //endregion
 
 
 }
