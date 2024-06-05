@@ -1,5 +1,7 @@
 package es.selambel.tiertweak.activities;
 
+import static es.selambel.tiertweak.model.repository.ConnectedUser.user;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -40,8 +42,6 @@ import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
 
 public class WatchTierActivity extends AppCompatActivity {
-
-    private static final UserGUserDTO user = ConnectedUser.user;
     private static int headerRows;
     private static int valueRows;
     private static ArrayList<Field_TierValuesDTO> fields;

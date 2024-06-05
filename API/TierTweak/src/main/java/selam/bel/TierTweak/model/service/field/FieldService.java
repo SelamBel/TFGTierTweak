@@ -20,7 +20,7 @@ public class FieldService implements IFieldService {
 
     @Override
     public List<Field> findByMailAndName(String mail, String name) {
-        return fieldRepository.findByMail(mail, name);
+        return fieldRepository.findByMailAndName(mail, name);
     }
 
     @Override

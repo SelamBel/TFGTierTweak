@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
 
-            android:layout_marginBottom="20dp"
+            android:layout_marginBottom="10dp"
             android:layout_weight="1"
             android:text="@string/createFieldTitle"
             android:textSize="24sp" />
@@ -113,6 +113,7 @@
                 android:id="@+id/btnLow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginRight="20dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:text="@string/createFieldBtnLow"
@@ -122,6 +123,7 @@
                 android:id="@+id/btnMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginRight="20dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:text="@string/createFieldBtnMedium"
@@ -144,7 +146,7 @@
         android:id="@+id/btnCreateAttribute"
         style="@style/RedButton"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/sidesPadding"
         android:layout_marginEnd="@dimen/sidesPadding"
         android:layout_marginBottom="@dimen/topBottomPadding"

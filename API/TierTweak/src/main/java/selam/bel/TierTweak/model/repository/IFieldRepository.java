@@ -20,12 +20,13 @@ public interface IFieldRepository extends CrudRepository<Field, Long> {
 //            "         left join tier_value as tv on tv.id_tier = t.id AND tv.id_field = f.id " +
 //            "WHERE u.email = :mail" +
 //            "  AND t.name = :tierName", nativeQuery = true)
-    @Query(value = "SELECT distinct f.* " +
-            "FROM User u" +
-            "         left join Tier as t on u.id = t.id_user_creator" +
-            "         left join Template as temp on temp.id = t.id_made_with_template" +
-            "         left join Field as f on f.id_template = t.id " +
-            "WHERE u.email = :mail" +
-            "  AND t.name = :tierName", nativeQuery = true)
-    List<Field> findByMail(String mail, String tierName);
+    @Query(value =
+            "SELECT distinct f.* " +
+                    "FROM Field f " +
+                    "left join Template as t on f.id_template = t.id " +
+                    "left join User as u on u.id  = t.id_user_creator_template " +
+                    "left join Tier as tier on tier.id_made_with_template = t.id " +
+                    "where tier.name = :tierName and u.email = :mail"
+            ,nativeQuery = true)
+    List<Field> findByMailAndName(String mail, String tierName);
 }
