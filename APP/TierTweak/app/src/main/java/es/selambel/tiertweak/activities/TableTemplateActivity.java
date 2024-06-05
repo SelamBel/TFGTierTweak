@@ -46,6 +46,10 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
     public static final int REQUEST_CODE = 811;
     private ActivityTierTableBinding b;
 
+    // Atributos de back button
+    private static final int TIME_INTERVAL = 2000;
+    private long mBackPressed;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -128,9 +132,17 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
     public void onBackPressed() {
         if (b.drawerLayout.isDrawerOpen(GravityCompat.START)) {
             b.drawerLayout.closeDrawer(GravityCompat.START);
-        } else {
-            super.onBackPressed();
+            return;
         }
+
+        if (mBackPressed + TIME_INTERVAL > System.currentTimeMillis()) {
+            super.onBackPressed();
+            return;
+        } else {
+            Toast.makeText(getBaseContext(), "Presiona otra vez para salir", Toast.LENGTH_SHORT).show();
+        }
+
+        mBackPressed = System.currentTimeMillis();
     }
 
     @Override

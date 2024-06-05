@@ -24,6 +24,10 @@ public class LoginActivity extends AppCompatActivity {
     public static final int REQUEST_CODE = 800;
     private ActivityLoginBinding b;
 
+    // Atributos de back button
+    private static final int TIME_INTERVAL = 2000;
+    private long mBackPressed;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -96,11 +100,7 @@ public class LoginActivity extends AppCompatActivity {
             b.etxtPassword.setText(credentials[1]);
         }
     }
-
-
-
     //endregion
-
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -112,5 +112,17 @@ public class LoginActivity extends AppCompatActivity {
             b.etxtEMail.setText(email);
             b.etxtPassword.setText(password);
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (mBackPressed + TIME_INTERVAL > System.currentTimeMillis()) {
+            super.onBackPressed();
+            return;
+        } else {
+            Toast.makeText(getBaseContext(), "Presiona otra vez para salir", Toast.LENGTH_SHORT).show();
+        }
+
+        mBackPressed = System.currentTimeMillis();
     }
 }

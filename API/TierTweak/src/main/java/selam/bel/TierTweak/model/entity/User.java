@@ -49,7 +49,6 @@ public class User implements UserDetails {
     private List<Role> roles;
 
     // El usuario ha creado X plantillas
-
     @OneToMany(mappedBy = "userCreator", cascade = CascadeType.ALL)
     private List<Template> templates;
 

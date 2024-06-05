@@ -1,9 +1,12 @@
 package selam.bel.TierTweak.model.service.tier;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import selam.bel.TierTweak.model.entity.Tier;
+import selam.bel.TierTweak.model.entity.TierValue;
 import selam.bel.TierTweak.model.repository.ITierRepository;
+import selam.bel.TierTweak.model.repository.ITierValueRepository;
 
 import java.util.List;
 
@@ -13,6 +16,8 @@ public class TierService implements ITierService {
     @Autowired
     private ITierRepository tierRepository;
 
+    @Autowired
+    private ITierValueRepository tierValueRepository;
 
     @Override
     public List<Tier> findAll() {
@@ -29,8 +34,12 @@ public class TierService implements ITierService {
         return tierRepository.save(tier);
     }
 
+    @Transactional
     @Override
     public void delete(Long id) {
+        Tier tier = findById(id);
+        List<TierValue> values = tier.getValues();
+        tierValueRepository.deleteAll(values);
         tierRepository.deleteById(id);
     }
 

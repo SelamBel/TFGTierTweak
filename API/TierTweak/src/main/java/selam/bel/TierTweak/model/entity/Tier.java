@@ -38,7 +38,7 @@ public class Tier {
     private Template madeWithTemplate;
 
     // Tiene X valores
-    @OneToMany(mappedBy = "ofTier")
+    @OneToMany(mappedBy = "ofTier", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<TierValue> values;
 
     @Override
