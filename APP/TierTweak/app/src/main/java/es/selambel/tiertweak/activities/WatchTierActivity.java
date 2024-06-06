@@ -161,6 +161,7 @@ public class WatchTierActivity extends AppCompatActivity {
         }
 
         // CONSTRAINT
+        InputFilter filter;
         switch (fieldConstraint) {
             case POSITIVO:
                 if (fieldType == EFieldType.DECIMALES) {
@@ -168,6 +169,31 @@ public class WatchTierActivity extends AppCompatActivity {
                 } else {
                     editText.setKeyListener(DigitsKeyListener.getInstance("0123456789"));
                 }
+
+                filter = new InputFilter() {
+                    @Override
+                    public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                        StringBuilder builder = new StringBuilder();
+                        String currentText = dest.toString();
+
+                        // Para el resto de los caracteres, si son dígitos, añadirlos a la cadena
+                        for (int i = start; i < end; i++) {
+                            char currentChar = source.charAt(i);
+                            if (Character.isDigit(currentChar) || (currentChar == '.' && currentText.indexOf('.') == -1)) {
+                                builder.append(currentChar);
+                            }
+                        }
+
+                        // Si no se ha modificado la secuencia de entrada, devolver null
+                        if (builder.length() == end - start) {
+                            return null;
+                        }
+
+                        // De lo contrario, devolver la cadena construida con los caracteres válidos
+                        return builder.toString();
+                    }
+                };
+                editText.setFilters(new InputFilter[]{filter});
                 break;
             case NEGATIVO:
                 if (fieldType == EFieldType.DECIMALES) {
@@ -175,6 +201,40 @@ public class WatchTierActivity extends AppCompatActivity {
                 } else {
                     editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789"));
                 }
+                filter = new InputFilter() {
+                    @Override
+                    public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                        StringBuilder builder = new StringBuilder();
+                        String currentText = dest.toString();
+
+                        // Si el usuario intenta borrar el guión negativo, ignorar esa acción
+                        if (dstart == 0 && dend == 1 && dest.charAt(dstart) == '-') {
+                            return dest.subSequence(dstart, dend);
+                        }
+
+                        // Si no hay caracteres, el primero será el simbolo negativo
+                        if (currentText.isEmpty()) {
+                            builder.append('-');
+                        }
+
+                        // Para el resto de los caracteres, si son dígitos, añadirlos a la cadena
+                        for (int i = start; i < end; i++) {
+                            char currentChar = source.charAt(i);
+                            if (Character.isDigit(currentChar) || (currentChar == '.' && currentText.indexOf('.') == -1)) {
+                                builder.append(currentChar);
+                            }
+                        }
+
+                        // Si no se ha modificado la secuencia de entrada, devolver null
+                        if (builder.length() == end - start) {
+                            return null;
+                        }
+
+                        // De lo contrario, devolver la cadena construida con los caracteres válidos
+                        return builder.toString();
+                    }
+                };
+                editText.setFilters(new InputFilter[]{filter});
                 break;
             case POS_Y_NEG:
                 if (fieldType == EFieldType.DECIMALES) {
@@ -182,9 +242,35 @@ public class WatchTierActivity extends AppCompatActivity {
                 } else {
                     editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789"));
                 }
+                filter = new InputFilter() {
+                    @Override
+                    public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                        StringBuilder builder = new StringBuilder();
+                        String currentText = dest.toString();
+
+                        // Si no se ha modificado la secuencia de entrada, devolver null
+                        if (builder.length() == end - start) {
+                            return null;
+                        }
+
+                        char currentChar = source.charAt(0);
+                        // Para el resto de los caracteres, si son dígitos, añadirlos a la cadena
+                        for (int i = start; i < end; i++) {
+                            if (Character.isDigit(currentChar) || (currentChar == '.' && currentText.indexOf('.') == -1) || (currentChar == '-' && currentText.isEmpty())) {
+                                builder.append(currentChar);
+                            }
+                        }
+
+
+
+                        // De lo contrario, devolver la cadena construida con los caracteres válidos
+                        return builder.toString();
+                    }
+                };
+                editText.setFilters(new InputFilter[]{filter});
                 break;
             case TEXTO:
-                InputFilter filter = new InputFilter() {
+                filter = new InputFilter() {
                     @Override
                     public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
                         StringBuilder builder = new StringBuilder();
