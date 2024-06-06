@@ -10,8 +10,12 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputFilter;
 import android.text.InputType;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.method.DigitsKeyListener;
+import android.text.method.KeyListener;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -27,6 +31,7 @@ import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
+
 import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
@@ -36,6 +41,8 @@ import java.util.List;
 
 import es.selambel.tiertweak.model.dtos.getTierValues.Field_TierValuesDTO;
 import es.selambel.tiertweak.model.dtos.getTierValues.TierValue_TierValuesDTO;
+import es.selambel.tiertweak.model.repository.EFieldConstraint;
+import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.R;
@@ -115,13 +122,11 @@ public class WatchTierActivity extends AppCompatActivity {
 
         switch (type) {
             case "DECIMALES":
-                return createDecimalEditText(fieldValues, i, setValues);
             case "NUMEROS":
-                return createNumberEditText(fieldValues, i, setValues);
+            case "STRING":
+                return createEditText(type, constraint, fieldValues, i, setValues);
             case "LISTA":
                 return createSpinner(constraint, fieldValues, i, setValues);
-            case "STRING":
-                return createStringEditText(fieldValues, i, setValues);
             case "ESTRELLAS":
                 return createRatingBar(fieldValues, i, setValues);
             case "SWITCH":
@@ -131,31 +136,88 @@ public class WatchTierActivity extends AppCompatActivity {
         }
     }
 
-    private EditText createBaseEditText() {
+    private EditText createEditText(String type, String constraint, List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
         EditText editText = new EditText(this);
+        EFieldConstraint fieldConstraint = EFieldConstraint.valueOf(constraint);
+        EFieldType fieldType = EFieldType.valueOf(type);
+
         applyGeneralStyles(editText);
         applyEditTextStyles(editText);
-        return editText;
-    }
 
-    private EditText createDecimalEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
-        EditText editText = createBaseEditText();
-        editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        // TYPE
+        switch (fieldType) {
+            case DECIMALES:
+                editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+                break;
+            case NUMEROS:
+                editText.setInputType(InputType.TYPE_CLASS_NUMBER);
+                break;
+            case STRING:
+                editText.setInputType(InputType.TYPE_CLASS_TEXT);
+                break;
+            default:
+                editText.setInputType(InputType.TYPE_CLASS_TEXT);
+                break;
+        }
+
+        // CONSTRAINT
+        switch (fieldConstraint) {
+            case POSITIVO:
+                if (fieldType == EFieldType.DECIMALES) {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("0123456789."));
+                } else {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("0123456789"));
+                }
+                break;
+            case NEGATIVO:
+                if (fieldType == EFieldType.DECIMALES) {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789."));
+                } else {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789"));
+                }
+                break;
+            case POS_Y_NEG:
+                if (fieldType == EFieldType.DECIMALES) {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789."));
+                } else {
+                    editText.setKeyListener(DigitsKeyListener.getInstance("-0123456789"));
+                }
+                break;
+            case TEXTO:
+                InputFilter filter = new InputFilter() {
+                    @Override
+                    public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                        StringBuilder builder = new StringBuilder();
+
+                        // Cada vez que escribas un caracter, se asegura de que sea letra. Si es, lo añade.
+                        for (int i = start; i < end; i++) {
+                            char currentChar = source.charAt(i);
+                            if (Character.isLetter(currentChar)) {
+                                builder.append(currentChar);
+                            }
+                        }
+
+                        if (builder.length() == end - start) {
+                            return null;
+                        }
+
+                        // De lo contrario, devolver el string construido con los caracteres válidos
+                        return builder.toString();
+                    }
+                };
+                editText.setFilters(new InputFilter[]{filter});
+                break;
+            default:
+                break;
+        }
+
+
+        // Set the value if needed
         if (setValues && i < fieldValues.size()) {
             TierValue_TierValuesDTO value = fieldValues.get(i);
             editText.setText(value.getValue());
         }
-        addListenerToView(editText);
-        return editText;
-    }
 
-    private EditText createNumberEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
-        EditText editText = createBaseEditText();
-        editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-        if (setValues && i < fieldValues.size()) {
-            TierValue_TierValuesDTO value = fieldValues.get(i);
-            editText.setText(value.getValue());
-        }
         addListenerToView(editText);
         return editText;
     }
@@ -176,16 +238,6 @@ public class WatchTierActivity extends AppCompatActivity {
         applySpinnerStyles(spinner);
         addListenerToView(spinner);
         return spinner;
-    }
-
-    private EditText createStringEditText(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
-        EditText editText = createBaseEditText();
-        if (setValues && i < fieldValues.size()) {
-            TierValue_TierValuesDTO value = fieldValues.get(i);
-            editText.setText(value.getValue());
-        }
-        addListenerToView(editText);
-        return editText;
     }
 
     private RatingBar createRatingBar(List<TierValue_TierValuesDTO> fieldValues, int i, boolean setValues) {
@@ -221,15 +273,6 @@ public class WatchTierActivity extends AppCompatActivity {
             constraintList = constraintList.stream().map(String::trim).toList();
         }
         return constraintList;
-    }
-
-    private void addValueRow() {
-        TableRow tableRow = new TableRow(this);
-        for (Field_TierValuesDTO field : fields) {
-            View newView = createViewByTypeAndConstraint(field, -1, false);
-            tableRow.addView(newView);
-        }
-        b.tableLayaout.addView(tableRow);
     }
 
     private void addListenerToView(View view) {
@@ -281,6 +324,15 @@ public class WatchTierActivity extends AppCompatActivity {
         }
     }
 
+    private void addValueRow() {
+        TableRow tableRow = new TableRow(this);
+        for (Field_TierValuesDTO field : fields) {
+            View newView = createViewByTypeAndConstraint(field, -1, false);
+            tableRow.addView(newView);
+        }
+        b.tableLayaout.addView(tableRow);
+    }
+
     //region Aplicar estilos a las tablas
     private void aplicarEstilosHeader(TextView view) {
         applyGeneralStyles(view);
@@ -321,12 +373,12 @@ public class WatchTierActivity extends AppCompatActivity {
         view.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         view.setMinimumHeight(160);
     }
-    //endregion
-    //endregion
+//endregion
+//endregion
 
 
     //region MENU SUPERIOR
-    // Añade el menú superior
+// Añade el menú superior
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -367,7 +419,7 @@ public class WatchTierActivity extends AppCompatActivity {
         String titulo = CleanTitles.cleanString(getIntent().getStringExtra("tier"));
         getSupportActionBar().setTitle(titulo);
     }
-    //endregion
+//endregion
 
     //region MANEJO DE DATOS GUARDADO Y CARGA
     private void saveChanges() {
@@ -436,7 +488,7 @@ public class WatchTierActivity extends AppCompatActivity {
 
         fields.sort(Comparator.comparing(Field_TierValuesDTO::getPosition));
     }
-    //endregion
+//endregion
 
 
 }
