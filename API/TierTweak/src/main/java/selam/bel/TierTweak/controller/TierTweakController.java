@@ -19,6 +19,7 @@ import selam.bel.TierTweak.model.dto.changeName.ChangeNameDTO;
 import selam.bel.TierTweak.model.dto.createTemplate.Template_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.createTemplate.User_CreateTempDTO;
 import selam.bel.TierTweak.model.dto.createTier.TierCreateTierDTO;
+import selam.bel.TierTweak.model.dto.getTemplates.TemplateTempInfoDTO;
 import selam.bel.TierTweak.model.dto.getTierValues.Field_TierValuesDTO;
 import selam.bel.TierTweak.model.dto.getUsers.UserGUserDTO;
 import selam.bel.TierTweak.model.entity.Field;
@@ -112,6 +113,18 @@ public class TierTweakController {
     })
     public ResponseEntity<?> getTiersByMail(@PathVariable String mail) {
         return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
+    }
+
+    @GetMapping("/tiers")
+    @Operation(summary = "Obtener los tieres de todos los usuarios")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido los tieres correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener los tiers del usuario",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTiers() {
+        return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findAll()));
     }
 
     @PutMapping("/tiers/updateName")
@@ -208,11 +221,27 @@ public class TierTweakController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Se han obtenido las plantillas correctamente",
                     content = @Content(schema = @Schema(implementation = String.class))),
-            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas del usuario",
+            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas",
                     content = @Content(schema = @Schema(implementation = Response.class)))
     })
     public ResponseEntity<?> getTemplatesByMail(@PathVariable String mail) {
-        return ResponseEntity.ok(templateMapper.toTInfoDTO(templateService.findByMail(mail)));
+        List<Template> templates = templateService.findByMail(mail);
+        List<TemplateTempInfoDTO> templateTempInfoDTO = templateMapper.toTInfoDTO(templates);
+        return ResponseEntity.ok(templateTempInfoDTO);
+    }
+
+    @GetMapping("/templates")
+    @Operation(summary = "Obtener las plantillas / templates de todos los usuarios")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Se han obtenido las plantillas correctamente",
+                    content = @Content(schema = @Schema(implementation = String.class))),
+            @ApiResponse(responseCode = "400", description = "Error al obtener las plantillas",
+                    content = @Content(schema = @Schema(implementation = Response.class)))
+    })
+    public ResponseEntity<?> getTemplates() {
+        List<Template> templates = templateService.findAll();
+        List<TemplateTempInfoDTO> templateTempInfoDTO = templateMapper.toTInfoDTO(templates);
+        return ResponseEntity.ok(templateTempInfoDTO);
     }
 
     @PutMapping("/templates/updateName")

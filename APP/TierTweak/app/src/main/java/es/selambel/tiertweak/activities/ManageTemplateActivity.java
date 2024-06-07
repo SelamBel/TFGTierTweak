@@ -62,7 +62,7 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         mode = EManageTemplateMode.valueOf(modeString);
         if (mode == EManageTemplateMode.watch) {
             try {
-                String email = ConnectedUser.user.getEmail();
+                String email = getIntent().getStringExtra("templateMail");
                 String templateName = getIntent().getStringExtra("templateName");
                 TierTweakService service = new TierTweakService();
                 TemplateCreateTempDTO template = service.getTemplateFields(email, templateName);

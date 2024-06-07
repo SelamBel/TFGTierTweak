@@ -556,8 +556,9 @@ public class WatchTierActivity extends AppCompatActivity {
     private void loadTier() {
         TierTweakService tts = new TierTweakService();
         currentTierName = getIntent().getStringExtra("tier");
+        String tierMail = getIntent().getStringExtra("tierMail");
         try {
-            fields = tts.getFieldTierValues(user.getEmail(), currentTierName);
+            fields = tts.getFieldTierValues(tierMail, currentTierName);
         } catch (Exception e) {
             Toast.makeText(this, "Error cargando el tier", Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);

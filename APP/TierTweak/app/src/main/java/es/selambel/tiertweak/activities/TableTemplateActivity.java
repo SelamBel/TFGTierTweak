@@ -41,7 +41,7 @@ import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
 public class TableTemplateActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
     private TemplateAdapter miadaptador;
-    private static final UserGUserDTO user = ConnectedUser.user;
+    private static UserGUserDTO user;
     private static ArrayList<TemplateTempInfoDTO> listaTemp;
     public static final int REQUEST_CODE = 811;
     private ActivityTierTableBinding b;
@@ -56,6 +56,8 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
         setContentView(R.layout.activity_template_table);
         b = ActivityTierTableBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
+
+        user = ConnectedUser.user;
 
         cargarListaTemplates();
         cambiarTituloToolbar();
@@ -117,8 +119,8 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
     private Object getTemplates() {
         try {
             TierTweakService tierTweakService = new TierTweakService();
-            return tierTweakService.getTemplates(user.getEmail());
-        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
+            return tierTweakService.getTemplates();
+        } catch (Exception e) {
             Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
             setResult(RESULT_CANCELED);
             finish();
@@ -158,7 +160,8 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
             case R.id.nav_settings:
                 intent = new Intent(this, ConfigActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);                break;
+                startActivityForResult(intent, ConfigActivity.REQUEST_CODE);
+                break;
             case R.id.nav_logout:
                 logout();
                 intent = new Intent(this, LoginActivity.class);
@@ -272,6 +275,7 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
         Intent intent = new Intent(this, ManageTemplateActivity.class);
         intent.putExtra("mode", "watch");
         intent.putExtra("templateName", listaTemp.get(position).getName());
+        intent.putExtra("templateMail", listaTemp.get(position).getUserCreator().getEmail());
         startActivityForResult(intent, ManageTemplateActivity.REQUEST_CODE);
     }
 

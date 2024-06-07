@@ -20,8 +20,10 @@ public interface ITierTweakService {
     String createAccount(String name, String surname, String email, String password, List<Long> roleIds) throws ExecutionException, IOException, InterruptedException;
     String getToken(String email, String password) throws ExecutionException, IOException, InterruptedException;
     UserGUserDTO getLoggedUser(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
-    ArrayList<TierTInfoDTO> getTieres(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
-    ArrayList<TemplateTempInfoDTO> getTemplates(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
+    ArrayList<TierTInfoDTO> getTieresDeUser(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
+    ArrayList<TierTInfoDTO> getTieres() throws Exception;
+    ArrayList<TemplateTempInfoDTO> getTemplatesDeUser(String email) throws ExecutionException, JsonProcessingException, InterruptedException;
+    ArrayList<TemplateTempInfoDTO> getTemplates() throws Exception;
     ArrayList<Field_TierValuesDTO> getFieldTierValues(String email, String tierName) throws ExecutionException, JsonProcessingException, InterruptedException;
     String updateTierFields(String email, String tierName, ArrayList<Field_TierValuesDTO> fields) throws IOException, ExecutionException, InterruptedException;
     String updateUser(String email, UserGUserDTO user) throws ExecutionException, IOException, InterruptedException;

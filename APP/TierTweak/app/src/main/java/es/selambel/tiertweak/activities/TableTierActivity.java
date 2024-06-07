@@ -94,7 +94,6 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
     }
 
 
-
     //region Drawer Methods
     @Override
     public void onBackPressed() {
@@ -168,7 +167,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
     //region Lista Tieres
     private void cargarListaTieres() {
         user = ConnectedUser.user;
-       listaTieres = (ArrayList<TierTInfoDTO>) getTieres();
+        listaTieres = (ArrayList<TierTInfoDTO>) getTieres();
         if (listaTieres == null) {
             Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
             return;
@@ -185,9 +184,12 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
         String listaTieres = "";
         try {
             TierTweakService tierTweakService = new TierTweakService();
-            return tierTweakService.getTieres(user.getEmail());
-        } catch (ExecutionException | InterruptedException | JsonProcessingException e) {
-            return null;
+            if (ConnectedUser.isAdmin()) {
+                return tierTweakService.getTieres();
+            } else
+                return tierTweakService.getTieresDeUser(user.getEmail());
+        } catch (Exception e) {
+            throw null;
         }
     }
     //endregion
@@ -210,6 +212,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
                 intent = new Intent(this, ManageTemplateActivity.class);
                 intent.putExtra("mode", watch.toString());
                 intent.putExtra("templateName", tierSelected.getMadeWithTemplate().getName());
+                intent.putExtra("templateMail", tierSelected.getMadeWithTemplate().getUserCreator().getEmail());
                 startActivityForResult(intent, ManageTemplateActivity.REQUEST_CODE);
                 break;
             case R.id.eliminar:
@@ -295,6 +298,8 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
         TierTInfoDTO tier = listaTieres.get(position);
         Intent intent = new Intent(this, WatchTierActivity.class);
         intent.putExtra("tier", tier.getName());
+        String tierMail = tier.getUserCreator().getEmail();
+        intent.putExtra("tierMail", tierMail);
         startActivityForResult(intent, WatchTierActivity.REQUEST_CODE);
     }
 }

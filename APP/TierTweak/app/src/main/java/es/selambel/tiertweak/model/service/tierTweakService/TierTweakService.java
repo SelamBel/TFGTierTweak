@@ -44,15 +44,29 @@ public class TierTweakService implements ITierTweakService {
     }
 
     @Override
-    public ArrayList<TierTInfoDTO> getTieres(String email) throws ExecutionException, JsonProcessingException, InterruptedException {
+    public ArrayList<TierTInfoDTO> getTieresDeUser(String email) throws ExecutionException, JsonProcessingException, InterruptedException {
         String listaTieres = connectionService.getJSON(ConnectionService.ApiEndpoint.TIERS, email);
         List<TierTInfoDTO> tieres = Arrays.asList(ConverterJSON.fromJSON(listaTieres, TierTInfoDTO[].class));
         return new ArrayList<>(tieres);
     }
 
     @Override
-    public ArrayList<TemplateTempInfoDTO> getTemplates(String email) throws ExecutionException, JsonProcessingException, InterruptedException {
+    public ArrayList<TierTInfoDTO> getTieres() throws Exception {
+        String listaTieres = connectionService.getJSON(ConnectionService.ApiEndpoint.TIERS);
+        List<TierTInfoDTO> tieres = Arrays.asList(ConverterJSON.fromJSON(listaTieres, TierTInfoDTO[].class));
+        return new ArrayList<>(tieres);
+    }
+
+    @Override
+    public ArrayList<TemplateTempInfoDTO> getTemplatesDeUser(String email) throws ExecutionException, JsonProcessingException, InterruptedException {
         String listaTemplate = connectionService.getJSON(ConnectionService.ApiEndpoint.TEMPLATES, email);
+        List<TemplateTempInfoDTO> templates = Arrays.asList(ConverterJSON.fromJSON(listaTemplate, TemplateTempInfoDTO[].class));
+        return new ArrayList<>(templates);
+    }
+
+    @Override
+    public ArrayList<TemplateTempInfoDTO> getTemplates() throws Exception {
+        String listaTemplate = connectionService.getJSON(ConnectionService.ApiEndpoint.TEMPLATES);
         List<TemplateTempInfoDTO> templates = Arrays.asList(ConverterJSON.fromJSON(listaTemplate, TemplateTempInfoDTO[].class));
         return new ArrayList<>(templates);
     }
@@ -117,7 +131,7 @@ public class TierTweakService implements ITierTweakService {
 
     @Override
     public boolean checkIfTierExists(String email, String tierName) throws ExecutionException, IOException, InterruptedException {
-        List<TierTInfoDTO> tieres = getTieres(email);
+        List<TierTInfoDTO> tieres = getTieresDeUser(email);
         for (TierTInfoDTO tier : tieres) {
             if (tier.getName().equalsIgnoreCase(tierName)) {
                 return true;
@@ -128,7 +142,7 @@ public class TierTweakService implements ITierTweakService {
 
     @Override
     public boolean checkIfTemplateExists(String email, String templateName) throws ExecutionException, IOException, InterruptedException {
-        List<TemplateTempInfoDTO> templates = getTemplates(email);
+        List<TemplateTempInfoDTO> templates = getTemplatesDeUser(email);
         for (TemplateTempInfoDTO template : templates) {
             if (template.getName().equalsIgnoreCase(templateName)) {
                 return true;

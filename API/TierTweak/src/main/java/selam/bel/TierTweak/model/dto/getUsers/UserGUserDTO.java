@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -13,4 +14,5 @@ public class UserGUserDTO implements Serializable {
     private String name;
     private String surname;
     private String email;
+    private List<RoleGUserDTO> roles;
 }
