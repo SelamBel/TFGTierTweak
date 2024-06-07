@@ -9,6 +9,7 @@ import selam.bel.TierTweak.model.repository.IFieldRepository;
 import selam.bel.TierTweak.model.repository.ITierRepository;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 @Service
@@ -19,8 +20,26 @@ public class FieldService implements IFieldService {
     private ITierRepository tierRepository;
 
     @Override
-    public List<Field> findByMailAndName(String mail, String name) {
-        return fieldRepository.findByMailAndName(mail, name);
+    public List<Field> findByMailAndName(String mail, String tierName) {
+        List<Field> fields = fieldRepository.findByMailAndName(mail, tierName);
+        Tier correctTier = tierRepository.findByMailAndName(mail, tierName);
+        Iterator<Field> fieldIterator = fields.iterator();
+        while (fieldIterator.hasNext()) {
+            Field field = fieldIterator.next();
+            Iterator<TierValue> valueIterator = field.getFieldValues().iterator();
+            while (valueIterator.hasNext()) {
+                TierValue value = valueIterator.next();
+                if (value.getOfTier() == null) {
+                    valueIterator.remove();
+                    continue;
+                }
+
+                if (!value.getOfTier().equals(correctTier)) {
+                    valueIterator.remove();
+                }
+            }
+        }
+        return fields;
     }
 
     @Override
@@ -31,28 +50,28 @@ public class FieldService implements IFieldService {
         for (int i = 0; i < newFields.size(); i++) {
             Field newField = newFields.get(i);
             Field oldField = oldFields.get(i);
-            List<TierValue> newValues = newField.getFieldValues();
-            List<TierValue> oldValues = new ArrayList<>(oldField.getFieldValues());
-            for (int j = 0; j < newValues.size(); j++) {
-                TierValue newTierValue = newValues.get(j);
+            List<TierValue> newValueList = newField.getFieldValues();
+            List<TierValue> oldValueList = new ArrayList<>(oldField.getFieldValues());
+
+            if (oldTier.getValues().isEmpty()) {
+                oldTier.setValues(new ArrayList<>(oldValueList));
+            }
+
+            for (int j = 0; j < newValueList.size(); j++) {
+                TierValue newValue = newValueList.get(j);
                 // Si ya existía este valor, lo actualiza, si no, crea uno nuevo
-                if (j < oldValues.size()) {
-                    TierValue tierValue = oldValues.get(j);
-                    tierValue.setValue(newTierValue.getValue());
+                if (j < oldValueList.size()) {
+                    TierValue tierValue = oldValueList.get(j);
+                    tierValue.setValue(newValue.getValue());
                 } else {
-                    newTierValue.setOfField(oldField);
-                    newTierValue.setOfTier(oldTier);
-                    oldValues.add(newTierValue);
-                    // Si no había valores previos, añade una lista al repository del oldTier
-                    if (oldTier.getValues().isEmpty()) {
-                        oldTier.setValues(new ArrayList<>(oldValues));
-                        tierRepository.save(oldTier);
-                    }
+                    newValue.setOfField(oldField);
+                    newValue.setOfTier(oldTier);
+                    oldValueList.add(newValue);
                 }
             }
-            oldField.setFieldValues(oldValues);
+            oldField.setFieldValues(oldValueList);
+            tierRepository.save(oldTier);
         }
-        fieldRepository.saveAll(oldFields);
     }
 
     @Override

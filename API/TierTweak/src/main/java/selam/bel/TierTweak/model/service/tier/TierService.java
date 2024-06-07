@@ -34,12 +34,17 @@ public class TierService implements ITierService {
         return tierRepository.save(tier);
     }
 
-    @Transactional
     @Override
+    @Transactional
     public void delete(Long id) {
         Tier tier = findById(id);
-        List<TierValue> values = tier.getValues();
-        tierValueRepository.deleteAll(values);
+        if (tier == null) {
+            return;
+        }
+        List<TierValue> tierValues = tier.getValues();
+        tierValues.forEach(tierValue -> tierValue.setOfTier(null));
+        tier.setValues(null);
+        tierRepository.save(tier);
         tierRepository.deleteById(id);
     }
 
