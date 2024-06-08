@@ -451,7 +451,8 @@ public class WatchTierActivity extends AppCompatActivity {
         toggleButton.setGravity(Gravity.CENTER);
         toggleButton.setTextOn("Sí");
         toggleButton.setTextOff("No");
-        toggleButton.setPadding(0, 0, 0, 0); // Añade esta línea para eliminar el padding
+        toggleButton.setPadding(0, 0, 0, 0);
+        toggleButton.setTextSize(20);
     }
 
     private void applyGeneralStyles(View view) {

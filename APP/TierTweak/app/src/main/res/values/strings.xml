@@ -68,7 +68,7 @@
     <string name="configUser">Guardar usuario en preferencias</string>
     <string name="configPass">Guardar contraseña en preferencias</string>
     <string name="configNotif">Permitir notificaciones</string>
-    <string name="configSaveBtn">Guardar configuracion</string>
+    <string name="configSaveBtn">Guardar</string>
     <string name="configGoToGithub" translatable="false">Github</string>
 
     <!-- EDIT TABLE -->
@@ -77,7 +77,7 @@
     <string name="editTableTitleTier">Editar nombre del tier</string>
     <string name="editTableTitleTemplate">Editar nombre de la plantilla</string>
     <string name="createTierTitle">Nombre del nuevo tier</string>
-    <string name="editTableBtn">CONFIRMAR NOMBRE</string>
+    <string name="editTableBtn">CONFIRMAR</string>
 
     <!-- MUSIC BUTTONS -->
     <string name="moreInfoMusicPlay">Reproducir</string>

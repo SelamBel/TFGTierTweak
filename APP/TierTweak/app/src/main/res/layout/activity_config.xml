@@ -60,7 +60,7 @@
                     android:layout_marginEnd="5dp"
                     android:layout_weight="1"
                     android:text="@string/moreInfoMusicPause"
-                    android:textSize="16sp" />
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnMusicPlay"
@@ -71,7 +71,7 @@
                     android:layout_marginEnd="5dp"
                     android:layout_weight="1"
                     android:text="@string/moreInfoMusicPlay"
-                    android:textSize="16sp" />
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnMusicStop"
@@ -82,7 +82,7 @@
                     android:layout_marginEnd="0dp"
                     android:layout_weight="1"
                     android:text="@string/moreInfoMusicStop"
-                    android:textSize="16sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 

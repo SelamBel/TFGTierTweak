@@ -78,7 +78,8 @@
         android:layout_marginEnd="@dimen/sidesPadding"
         android:text="@string/NewAccTitle"
         android:textColor="@color/mainWhite"
-        android:textSize="48sp"
+        android:textSize="35sp"
+        style="@style/titleText"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/include" />

@@ -49,4 +49,6 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.1'
     implementation group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-jsr310', version: '2.3.0-rc1'
 
+    // Animación Login
+    implementation 'com.airbnb.android:lottie:3.7.0'
 }
