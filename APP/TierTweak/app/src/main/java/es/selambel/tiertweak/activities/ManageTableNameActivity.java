@@ -94,6 +94,7 @@ public class ManageTableNameActivity extends AppCompatActivity {
 
     private void editTable() {
         String name = b.etxtEditTableName.getText().toString();
+        name = name.trim();
         if (name.isEmpty()) {
             b.etxtEditTableName.setError("El nombre no puede estar vacío");
             return;
@@ -106,6 +107,7 @@ public class ManageTableNameActivity extends AppCompatActivity {
         Intent intent = new Intent();
         intent.putExtra("NEW_NAME", formatString(name));
         intent.putExtra("OLD_NAME", formatString(currentName));
+        intent.putExtra("mail", getIntent().getStringExtra("mail"));
         setResult(RESULT_OK, intent);
         finish();
     }

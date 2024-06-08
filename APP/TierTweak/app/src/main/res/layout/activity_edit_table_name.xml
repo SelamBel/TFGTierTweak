@@ -8,15 +8,15 @@
 
     <TextView
         android:id="@+id/txtEditTableTitle"
+        style="@style/titleText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/sidesPadding"
+        android:layout_marginStart="35dp"
         android:layout_marginTop="@dimen/topBottomPadding"
-        android:layout_marginEnd="@dimen/sidesPadding"
+        android:layout_marginEnd="35dp"
         android:gravity="center"
         android:text="@string/editTableTitleTier"
-        android:textSize="35sp"
-        style="@style/titleText"
+        android:textSize="30sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/include" />

@@ -26,7 +26,7 @@ public interface IFieldRepository extends CrudRepository<Field, Long> {
                     "left join template as t on f.id_template = t.id " +
                     "left join user as u on u.id  = t.id_user_creator_template " +
                     "left join tier as tier on tier.id_made_with_template = t.id " +
-//                    "left join tier_value as tv on tv.id_tier = tier.id AND tv.id_field = f.id " +
+                    "left join tier_value as tv on tv.id_tier = tier.id AND tv.id_field = f.id " +
                     "where tier.name = :tierName and u.email = :mail"
             ,nativeQuery = true)
     List<Field> findByMailAndName(String mail, String tierName);

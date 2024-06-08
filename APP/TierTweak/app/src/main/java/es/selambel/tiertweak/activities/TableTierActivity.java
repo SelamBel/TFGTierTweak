@@ -222,6 +222,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
             case R.id.editar:
                 intent = new Intent(this, ManageTableNameActivity.class);
                 intent.putExtra("NAME_OF_SELECTED", tierSelected.getName());
+                intent.putExtra("mail", tierSelected.getUserCreator().getEmail());
                 intent.putExtra("mode", editTier.toString());
                 if (intent.resolveActivity(getPackageManager()) != null) {
                     startActivityForResult(intent, ManageTableNameActivity.CHANGE_NAME_CODE);
@@ -272,7 +273,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == ManageTableNameActivity.CHANGE_NAME_CODE) {
             if (resultCode == RESULT_OK) {
-                String mail = user.getEmail();
+                String mail = data.getStringExtra("mail");
                 String oldName = data.getStringExtra("OLD_NAME");
                 oldName = CleanTitles.cleanString(oldName);
                 String newName = data.getStringExtra("NEW_NAME");

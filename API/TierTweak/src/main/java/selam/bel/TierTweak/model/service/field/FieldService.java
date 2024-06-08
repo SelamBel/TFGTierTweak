@@ -21,8 +21,8 @@ public class FieldService implements IFieldService {
 
     @Override
     public List<Field> findByMailAndName(String mail, String tierName) {
-        List<Field> fields = fieldRepository.findByMailAndName(mail, tierName);
         Tier correctTier = tierRepository.findByMailAndName(mail, tierName);
+        List<Field> fields = correctTier.getMadeWithTemplate().getFields();
         Iterator<Field> fieldIterator = fields.iterator();
         while (fieldIterator.hasNext()) {
             Field field = fieldIterator.next();
