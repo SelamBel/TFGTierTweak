@@ -80,24 +80,6 @@ public class SecurityConfig
                                 auth.dispatcherTypeMatchers(FORWARD, ERROR).permitAll()
                                         .requestMatchers("/auth/**").permitAll()
                                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
-
-//                                        // ADMIN METODOS 1, 4, 5
-//                                        .requestMatchers(HttpMethod.POST,"/api/mecanico").hasRole(ERole.ADMIN.name())
-//                                        .requestMatchers(HttpMethod.POST,"/api/comprarPiezas/**").hasRole(ERole.ADMIN.name())
-//                                        .requestMatchers(HttpMethod.DELETE,"/api/mecanico**").hasRole(ERole.ADMIN.name())
-//
-//                                        // ADMIN CONSULTAS 1, 2, 5
-//                                        .requestMatchers(HttpMethod.GET,"/api/factura/**").hasRole(ERole.ADMIN.name())
-//                                        .requestMatchers(HttpMethod.GET,"/api/mecanicos/pieza/**").hasRole(ERole.ADMIN.name())
-//
-//                                        // GUEST CONSULTAS 6, 7
-//                                        .requestMatchers(HttpMethod.GET,"/api/reparaciones/**").hasRole(ERole.GUEST.name())
-//
-//                                        // Swagger
-//                                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-//
-//                                        // RESTO DE CONSULTAS / METODOS
-//                                        .requestMatchers("/api/**").hasAnyRole(ERole.ADMIN.name(), ERole.USER.name())
                                         .anyRequest().authenticated()
                 );
 

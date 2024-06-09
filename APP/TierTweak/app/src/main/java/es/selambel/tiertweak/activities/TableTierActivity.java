@@ -241,8 +241,11 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTier(tierSelected.getUserCreator().getEmail(), tierSelected.getName());
-                    Toast.makeText(TableTierActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
+                    String resultado = tierTweakService.deleteTier(tierSelected.getUserCreator().getEmail(), tierSelected.getName());
+                    if (resultado.contains("Borrado correctamente"))
+                        Toast.makeText(TableTierActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
+                    else
+                        Toast.makeText(TableTierActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
                     Toast.makeText(TableTierActivity.this, "Error al borrar el tier", Toast.LENGTH_SHORT).show();
                 }

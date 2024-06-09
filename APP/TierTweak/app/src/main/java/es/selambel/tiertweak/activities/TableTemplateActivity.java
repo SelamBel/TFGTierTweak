@@ -249,8 +249,11 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
             public void onClick(DialogInterface dialog, int which) {
                 TierTweakService tierTweakService = new TierTweakService();
                 try {
-                    tierTweakService.deleteTemplate(templateSelected.getUserCreator().getEmail(), templateSelected.getName());
-                    Toast.makeText(TableTemplateActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
+                    String resultado = tierTweakService.deleteTemplate(templateSelected.getUserCreator().getEmail(), templateSelected.getName());
+                    if (resultado.contains("Borrado correctamente"))
+                        Toast.makeText(TableTemplateActivity.this, "Borrado correctamente", Toast.LENGTH_SHORT).show();
+                    else
+                        Toast.makeText(TableTemplateActivity.this, "Error al borrar la template", Toast.LENGTH_SHORT).show();
                 } catch (ExecutionException | InterruptedException | IOException e) {
                     Toast.makeText(TableTemplateActivity.this, "Error al borrar la template", Toast.LENGTH_SHORT).show();
                 }

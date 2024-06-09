@@ -62,6 +62,19 @@ public class TierTweakController {
 
 
     //region USERS
+    /**
+     * Método para obtener todos los usuarios con todos sus datos.
+     * Este método no toma ninguna entrada y devuelve una lista de todos los usuarios en la base de datos.
+     * Utiliza el método findAll del servicio de usuarios para obtener todos los usuarios.
+     * Los usuarios se mapean a UserGUserDTO utilizando el UserMapper.
+     * Finalmente, se devuelve una respuesta con la lista de UserGUserDTO.
+     *
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de UserGUserDTO.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getUsers al endpoint /users/all.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/users/all")
     @Operation(summary = "Obtener todos los usuarios con todos sus datos")
     @ApiResponses(value = {
@@ -74,6 +87,20 @@ public class TierTweakController {
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findAll()));
     }
 
+    /**
+     * Método para obtener un usuario específico por su correo electrónico.
+     * Este método toma un correo electrónico como entrada y devuelve los detalles del usuario asociado a ese correo electrónico.
+     * Utiliza el método findByEmail del servicio de usuarios para obtener el usuario.
+     * El usuario se mapea a UserGUserDTO utilizando el UserMapper.
+     * Finalmente, se devuelve una respuesta con el UserGUserDTO.
+     *
+     * @param mail Este es el correo electrónico del usuario que se quiere obtener.
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con el UserGUserDTO del usuario.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getUserByMail al endpoint /users/{mail}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/users/{mail}")
     @Operation(summary = "Obtener el usuario del main con todos sus datos")
     @ApiResponses(value = {
@@ -86,6 +113,23 @@ public class TierTweakController {
         return ResponseEntity.ok(userMapper.toGUserDTO(userService.findByEmail(mail)));
     }
 
+    /**
+     * Método para actualizar un usuario existente.
+     * Este método toma un correo electrónico y un objeto UserGUserDTO como entrada.
+     * El correo electrónico se utiliza para identificar al usuario que se va a actualizar.
+     * El objeto UserGUserDTO contiene los nuevos detalles del usuario.
+     * Los detalles del usuario se mapean a un objeto User utilizando el UserMapper.
+     * El objeto User se pasa al método update del servicio de usuarios para actualizar al usuario.
+     * Si la actualización es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param mail Este es el correo electrónico del usuario que se va a actualizar.
+     * @param userDTO Este es un objeto DTO que contiene los nuevos detalles del usuario.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la actualización es exitosa.
+     *
+     * @PutMapping Esta anotación se utiliza para mapear el método de actualización al endpoint /users/{mail}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PutMapping("/users/{mail}")
     @Operation(summary = "Actualizar el usuario del correo especificado")
     @ApiResponses(value = {
@@ -103,6 +147,20 @@ public class TierTweakController {
     //endregion
 
     //region TIERS
+    /**
+     * Método para obtener los tiers de un usuario específico por su correo electrónico.
+     * Este método toma un correo electrónico como entrada y devuelve los tiers asociados a ese correo electrónico.
+     * Utiliza el método findByMail del servicio de tiers para obtener los tiers.
+     * Los tiers se mapean a TInfoDTO utilizando el TierMapper.
+     * Finalmente, se devuelve una respuesta con la lista de TInfoDTO.
+     *
+     * @param mail Este es el correo electrónico del usuario cuyos tiers se quieren obtener.
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de TInfoDTO de los tiers del usuario.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTiersByMail al endpoint /tiers/{mail}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/tiers/{mail}")
     @Operation(summary = "Obtener los tieres del usuario del correo especificado")
     @ApiResponses(value = {
@@ -115,6 +173,19 @@ public class TierTweakController {
         return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findByMail(mail)));
     }
 
+    /**
+     * Método para obtener todos los tiers de todos los usuarios.
+     * Este método no toma ninguna entrada y devuelve una lista de todos los tiers en la base de datos.
+     * Utiliza el método findAll del servicio de tiers para obtener todos los tiers.
+     * Los tiers se mapean a TInfoDTO utilizando el TierMapper.
+     * Finalmente, se devuelve una respuesta con la lista de TInfoDTO.
+     *
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de TInfoDTO de los tiers.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTiers al endpoint /tiers.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/tiers")
     @Operation(summary = "Obtener los tieres de todos los usuarios")
     @ApiResponses(value = {
@@ -127,6 +198,20 @@ public class TierTweakController {
         return ResponseEntity.ok(tierMapper.toTInfoDTO(tierService.findAll()));
     }
 
+    /**
+     * Método para actualizar el nombre de un tier específico.
+     * Este método toma un objeto ChangeNameDTO como entrada que contiene el correo electrónico del usuario, el nombre actual del tier y el nuevo nombre del tier.
+     * Utiliza el método findByMailAndName del servicio de tiers para obtener el tier que se va a actualizar.
+     * Luego, utiliza el método updateTierName del servicio de tiers para actualizar el nombre del tier.
+     * Si la actualización es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param changeNameDTO Este es un objeto DTO que contiene el correo electrónico del usuario, el nombre actual del tier y el nuevo nombre del tier.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la actualización es exitosa.
+     *
+     * @PutMapping Esta anotación se utiliza para mapear el método de actualización al endpoint /tiers/updateName.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PutMapping("/tiers/updateName")
     @Operation(summary = "Actualizar el nombre del tier del usuario del correo especificado")
     @ApiResponses(value = {
@@ -143,6 +228,23 @@ public class TierTweakController {
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
+    /**
+     * Método para eliminar un tier específico de un usuario.
+     * Este método toma un correo electrónico y un nombre de tier como entrada.
+     * El correo electrónico se utiliza para identificar al usuario propietario del tier.
+     * El nombre del tier se utiliza para identificar el tier específico que se va a eliminar.
+     * Utiliza el método findByMailAndName del servicio de tiers para obtener el tier que se va a eliminar.
+     * Luego, utiliza el método delete del servicio de tiers para eliminar el tier.
+     * Si la eliminación es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param mail Este es el correo electrónico del usuario propietario del tier.
+     * @param name Este es el nombre del tier que se va a eliminar.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la eliminación es exitosa.
+     *
+     * @DeleteMapping Esta anotación se utiliza para mapear el método de eliminación al endpoint /tiers/{mail}/{name}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @DeleteMapping("/tiers/{mail}/{name}")
     @Operation(summary = "Eliminar el tier del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {
@@ -159,6 +261,22 @@ public class TierTweakController {
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
+    /**
+     * Método para crear un nuevo tier.
+     * Este método toma un objeto TierCreateTierDTO como entrada que contiene el correo electrónico del usuario, el correo electrónico del usuario de la plantilla y el nombre de la plantilla.
+     * Utiliza el método findByEmail del servicio de usuarios para obtener el usuario y el usuario de la plantilla.
+     * Utiliza el método findByMailAndName del servicio de plantillas para obtener la plantilla.
+     * Crea un nuevo objeto Tier y establece el usuario creador, el nombre, la fecha de creación y la plantilla con la que se hizo.
+     * Utiliza el método save del servicio de tiers para guardar el nuevo tier.
+     * Si la creación es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param tierCreateTierDTO Este es un objeto DTO que contiene el correo electrónico del usuario, el correo electrónico del usuario de la plantilla y el nombre de la plantilla.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la creación es exitosa.
+     *
+     * @PostMapping Esta anotación se utiliza para mapear el método de creación al endpoint /tiers.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PostMapping("/tiers")
     @Operation(summary = "Crear un nuevo tier")
     @ApiResponses(value = {
@@ -184,6 +302,23 @@ public class TierTweakController {
     //endregion
 
     //region FIELDS
+    /**
+     * Método para obtener los valores de un tier específico de un usuario por su correo electrónico y nombre del tier.
+     * Este método toma un correo electrónico y un nombre de tier como entrada.
+     * El correo electrónico se utiliza para identificar al usuario propietario del tier.
+     * El nombre del tier se utiliza para identificar el tier específico cuyos valores se van a obtener.
+     * Utiliza el método findByMailAndName del servicio de campos para obtener los campos del tier.
+     * Los campos se mapean a Field_TierValuesDTO utilizando el FieldMapper.
+     * Finalmente, se devuelve una respuesta con la lista de Field_TierValuesDTO.
+     *
+     * @param mail Este es el correo electrónico del usuario propietario del tier.
+     * @param name Este es el nombre del tier cuyos valores se quieren obtener.
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de Field_TierValuesDTO de los valores del tier.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTiersByMailAndName al endpoint /fields/{mail}/{name}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/fields/{mail}/{name}")
     @Operation(summary = "Obtener los valores del tier del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {
@@ -216,6 +351,20 @@ public class TierTweakController {
     //endregion
 
     //region TEMPLATES
+    /**
+     * Método para obtener las plantillas de un usuario específico por su correo electrónico.
+     * Este método toma un correo electrónico como entrada y devuelve las plantillas asociadas a ese correo electrónico.
+     * Utiliza el método findByMail del servicio de plantillas para obtener las plantillas.
+     * Las plantillas se mapean a TemplateTempInfoDTO utilizando el TemplateMapper.
+     * Finalmente, se devuelve una respuesta con la lista de TemplateTempInfoDTO.
+     *
+     * @param mail Este es el correo electrónico del usuario cuyas plantillas se quieren obtener.
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de TemplateTempInfoDTO de las plantillas del usuario.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTemplatesByMail al endpoint /templates/{mail}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/templates/{mail}")
     @Operation(summary = "Obtener las plantillas / templates del usuario del correo especificado")
     @ApiResponses(value = {
@@ -230,6 +379,19 @@ public class TierTweakController {
         return ResponseEntity.ok(templateTempInfoDTO);
     }
 
+    /**
+     * Método para obtener todas las plantillas de todos los usuarios.
+     * Este método no toma ninguna entrada y devuelve una lista de todas las plantillas en la base de datos.
+     * Utiliza el método findAll del servicio de plantillas para obtener todas las plantillas.
+     * Las plantillas se mapean a TemplateTempInfoDTO utilizando el TemplateMapper.
+     * Finalmente, se devuelve una respuesta con la lista de TemplateTempInfoDTO.
+     *
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con la lista de TemplateTempInfoDTO de las plantillas.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTemplates al endpoint /templates.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/templates")
     @Operation(summary = "Obtener las plantillas / templates de todos los usuarios")
     @ApiResponses(value = {
@@ -244,6 +406,22 @@ public class TierTweakController {
         return ResponseEntity.ok(templateTempInfoDTO);
     }
 
+    /**
+     * Método para actualizar el nombre de una plantilla específica.
+     * Este método toma un objeto ChangeNameDTO como entrada que contiene el correo electrónico del usuario y el nombre actual y nuevo de la plantilla.
+     * El correo electrónico se utiliza para identificar al usuario propietario de la plantilla.
+     * El nombre actual de la plantilla se utiliza para identificar la plantilla específica cuyo nombre se va a actualizar.
+     * Utiliza el método findByMailAndName del servicio de plantillas para obtener la plantilla que se va a actualizar.
+     * Luego, utiliza el método updateTemplateName del servicio de plantillas para actualizar el nombre de la plantilla.
+     * Si la actualización es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param changeNameDTO Este es un objeto DTO que contiene el correo electrónico del usuario, el nombre actual de la plantilla y el nuevo nombre de la plantilla.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la actualización es exitosa.
+     *
+     * @PutMapping Esta anotación se utiliza para mapear el método de actualización al endpoint /templates/updateName.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PutMapping("/templates/updateName")
     @Operation(summary = "Actualizar el nombre del template del usuario del correo especificado")
     @ApiResponses(value = {
@@ -260,6 +438,24 @@ public class TierTweakController {
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
+    /**
+     * Método para crear una nueva plantilla.
+     * Este método toma un objeto User_CreateTempDTO como entrada que contiene el correo electrónico del usuario y la plantilla a crear.
+     * Utiliza el método findByEmail del servicio de usuarios para obtener el usuario.
+     * Mapea el objeto Template_CreateTempDTO a un objeto Template utilizando el TemplateMapper.
+     * Itera sobre los campos de la plantilla y los guarda en una lista de campos para guardar.
+     * Luego, guarda cada campo en la base de datos utilizando el método save del servicio de campos.
+     * Establece el usuario creador de la plantilla y agrega la plantilla a la lista de plantillas del usuario.
+     * Guarda el usuario y la plantilla en la base de datos utilizando los métodos save del servicio de usuarios y del servicio de plantillas, respectivamente.
+     * Si la creación es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param userCreateTempDTO Este es un objeto DTO que contiene el correo electrónico del usuario y la plantilla a crear.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la creación es exitosa.
+     *
+     * @PostMapping Esta anotación se utiliza para mapear el método de creación al endpoint /templates.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PostMapping("/templates")
     @Operation(summary = "Crear una nueva template")
     @ApiResponses(value = {
@@ -293,6 +489,24 @@ public class TierTweakController {
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
+    /**
+     * Método para obtener una plantilla específica de un usuario por su correo electrónico y nombre de la plantilla.
+     * Este método toma un correo electrónico y un nombre de plantilla como entrada.
+     * El correo electrónico se utiliza para identificar al usuario propietario de la plantilla.
+     * El nombre de la plantilla se utiliza para identificar la plantilla específica que se va a obtener.
+     * Utiliza el método findByMailAndName del servicio de plantillas para obtener la plantilla.
+     * Ordena los campos de la plantilla por su posición.
+     * Mapea la plantilla a un objeto Template_CreateTempDTO utilizando el TemplateMapper.
+     * Finalmente, se devuelve una respuesta con el Template_CreateTempDTO.
+     *
+     * @param mail Este es el correo electrónico del usuario propietario de la plantilla.
+     * @param name Este es el nombre de la plantilla que se quiere obtener.
+     * @return ResponseEntity<?> Devuelve una entidad de respuesta con el Template_CreateTempDTO de la plantilla.
+     *
+     * @GetMapping Esta anotación se utiliza para mapear el método getTemplateByMailAndName al endpoint /templates/{mail}/{name}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @GetMapping("/templates/{mail}/{name}")
     @Operation(summary = "Obtener la template del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {
@@ -319,6 +533,23 @@ public class TierTweakController {
         return ResponseEntity.ok(dto);
     }
 
+    /**
+     * Método para eliminar una plantilla específica de un usuario.
+     * Este método toma un correo electrónico y un nombre de plantilla como entrada.
+     * El correo electrónico se utiliza para identificar al usuario propietario de la plantilla.
+     * El nombre de la plantilla se utiliza para identificar la plantilla específica que se va a eliminar.
+     * Utiliza el método findByMailAndName del servicio de plantillas para obtener la plantilla que se va a eliminar.
+     * Luego, utiliza el método delete del servicio de plantillas para eliminar la plantilla.
+     * Si la eliminación es exitosa, se devuelve un mensaje de éxito.
+     *
+     * @param mail Este es el correo electrónico del usuario propietario de la plantilla.
+     * @param name Este es el nombre de la plantilla que se va a eliminar.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si la eliminación es exitosa.
+     *
+     * @DeleteMapping Esta anotación se utiliza para mapear el método de eliminación al endpoint /templates/{mail}/{name}.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @DeleteMapping("/templates/{mail}/{name}")
     @Operation(summary = "Eliminar la template del usuario del correo especificado con nombre especificado")
     @ApiResponses(value = {

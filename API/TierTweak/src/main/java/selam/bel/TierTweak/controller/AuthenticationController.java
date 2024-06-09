@@ -33,9 +33,20 @@ public class AuthenticationController {
     @Autowired
     private UserMapper userMapper;
 
-    @Autowired
-    private IUserService userService;
-
+    /**
+     * Método para registrar un nuevo usuario.
+     * Este método toma un objeto UserCreateDTO como entrada que contiene los detalles del usuario.
+     * Los detalles del usuario se mapean a un objeto User utilizando el UserMapper.
+     * El objeto User se pasa al método signup del servicio de autenticación para registrar al usuario.
+     * Si el registro es exitoso, se devuelve un mensaje de éxito.
+     *
+     * @param registerUserDto Este es un objeto DTO que contiene los detalles del usuario a registrar.
+     * @return ResponseEntity<Response> Devuelve una entidad de respuesta con un mensaje de éxito si el registro es exitoso.
+     *
+     * @PostMapping Esta anotación se utiliza para mapear el método de registro al endpoint /signup.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PostMapping("/signup")
     @Operation(summary = "Registro de usuario")
     @ApiResponses(value = {
@@ -53,6 +64,20 @@ public class AuthenticationController {
         return new ResponseEntity<Response>(Response.noErrorResponse(message), HttpStatus.OK);
     }
 
+    /**
+     * Método para autenticar a un usuario existente.
+     * Este método toma un objeto UserLoginDTO como entrada que contiene los detalles del usuario.
+     * Los detalles del usuario se mapean a un objeto User utilizando el UserMapper.
+     * El objeto User se pasa al método authenticate del servicio de autenticación para autenticar al usuario.
+     * Si la autenticación es exitosa, se genera un token JWT para el usuario y se devuelve.
+     *
+     * @param loginUserDto Este es un objeto DTO que contiene los detalles del usuario a autenticar.
+     * @return ResponseEntity<String> Devuelve una entidad de respuesta con el token JWT si la autenticación es exitosa.
+     *
+     * @PostMapping Esta anotación se utiliza para mapear el método de autenticación al endpoint /login.
+     * @Operation Esta anotación se utiliza para proporcionar un resumen de la operación.
+     * @ApiResponses Esta anotación se utiliza para especificar las posibles respuestas que este método puede devolver.
+     */
     @PostMapping("/login")
     @Operation(summary = "Autenticación de usuario")
     @ApiResponses(value = {

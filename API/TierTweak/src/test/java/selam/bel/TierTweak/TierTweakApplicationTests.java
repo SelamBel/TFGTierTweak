@@ -24,10 +24,19 @@ class TierTweakApplicationTests {
 	private String createAccountUrl = "/auth/signup";
 	private String loginUrl = "/auth/login";
 
-
 	@Autowired
 	private TestRestTemplate restTemplate;
 
+	/**
+	 * Test method for the account creation functionality.
+	 * This method creates a new UserCreateDTO object and sets the name, surname, email, password, and role IDs.
+	 * A random number is generated and used to create a unique surname and email for the new user.
+	 * It then creates an HttpEntity object with the UserCreateDTO object as the body.
+	 * A POST request is made to the account creation endpoint with the HttpEntity object as the request body.
+	 * The response is then checked to ensure that the status code is OK (200) and that the body contains the expected success message.
+	 *
+	 * @Test This annotation indicates that the method should be run as a test.
+	 */
 	@Test
 	void createNewAccount() {
 		Random rnd = new Random();
@@ -45,6 +54,15 @@ class TierTweakApplicationTests {
 		Assertions.assertThat(response.getBody()).contains("Usuario registrado correctamente");
 	}
 
+	/**
+	 * Test method for the login functionality.
+	 * This method creates a new UserLoginDTO object and sets the email and password.
+	 * It then creates an HttpEntity object with the UserLoginDTO object as the body.
+	 * A POST request is made to the login endpoint with the HttpEntity object as the request body.
+	 * The response is then checked to ensure that the status code is OK (200) and that the body starts with the expected token header.
+	 *
+	 * @Test This annotation indicates that the method should be run as a test.
+	 */
 	@Test
 	void login() {
 		UserLoginDTO newUser = new UserLoginDTO();
