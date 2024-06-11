@@ -35,7 +35,7 @@ public class ConnectionService implements IConnectionService {
     }
 
     public enum ApiEndpoint {
-        BASE("http://54.89.140.86:8080"),
+        BASE("http://3.85.17.148:8080"),
         //BASE("http://192.168.0.157:8080"),
         //BASE("http://10.0.2.2:8080"),
         LOGIN(BASE.url + "/auth/login"),
