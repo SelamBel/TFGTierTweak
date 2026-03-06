@@ -40,6 +40,8 @@ import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityTierTableBinding;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
+import es.selambel.tiertweak.model.service.tierTweakService.ITierTweakService;
 
 public class TableTierActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, AdapterView.OnItemClickListener {
 
@@ -58,6 +60,15 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
         super.onCreate(savedInstanceState);
         b = ActivityTierTableBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
+
+        if (ConnectedUser.user == null) {
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            Toast.makeText(this, "Hay un error recogiendo el user loggeado", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         cargarListaTieres();
         cambiarTituloToolbar();
@@ -181,15 +192,15 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
     }
 
     private Object getTieres() {
-        String listaTieres = "";
         try {
-            TierTweakService tierTweakService = new TierTweakService();
+            ITierTweakService tierTweakService = ServiceProvider.getService(this);
             if (ConnectedUser.isAdmin()) {
                 return tierTweakService.getTieres();
             } else
                 return tierTweakService.getTieresDeUser(user.getEmail());
         } catch (Exception e) {
-            throw null;
+            Toast.makeText(this, "Error cargando los tiers", Toast.LENGTH_SHORT).show();
+            return new ArrayList<>();
         }
     }
     //endregion
@@ -239,7 +250,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
         builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                TierTweakService tierTweakService = new TierTweakService();
+                ITierTweakService tierTweakService = ServiceProvider.getService(TableTierActivity.this);
                 try {
                     String resultado = tierTweakService.deleteTier(tierSelected.getUserCreator().getEmail(), tierSelected.getName());
                     if (resultado.contains("Borrado correctamente"))
@@ -281,7 +292,7 @@ public class TableTierActivity extends AppCompatActivity implements NavigationVi
                 oldName = CleanTitles.cleanString(oldName);
                 String newName = data.getStringExtra("NEW_NAME");
 
-                TierTweakService tierTweakService = new TierTweakService();
+                ITierTweakService tierTweakService = ServiceProvider.getService(TableTierActivity.this);
                 try {
                     tierTweakService.updateTierName(mail, oldName, newName);
                     cargarListaTieres();

@@ -44,6 +44,8 @@ import es.selambel.tiertweak.model.dtos.getTierValues.TierValue_TierValuesDTO;
 import es.selambel.tiertweak.model.repository.EFieldConstraint;
 import es.selambel.tiertweak.model.repository.EFieldType;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
+import es.selambel.tiertweak.model.service.tierTweakService.ITierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityWatchTierBinding;
@@ -545,7 +547,7 @@ public class WatchTierActivity extends AppCompatActivity {
             }
         }
 
-        TierTweakService tts = new TierTweakService();
+        ITierTweakService tts = ServiceProvider.getService(this);
         try {
             tts.updateTierFields(user.getEmail(), currentTierName, fields);
             Toast.makeText(this, "Cambios guardados correctamente", Toast.LENGTH_SHORT).show();
@@ -555,7 +557,7 @@ public class WatchTierActivity extends AppCompatActivity {
     }
 
     private void loadTier() {
-        TierTweakService tts = new TierTweakService();
+        ITierTweakService tts = ServiceProvider.getService(this);
         currentTierName = getIntent().getStringExtra("tier");
         String tierMail = getIntent().getStringExtra("tierMail");
         try {

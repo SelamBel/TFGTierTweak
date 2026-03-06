@@ -33,6 +33,8 @@ import es.selambel.tiertweak.model.dtos.getTemplatesInfo.TemplateTempInfoDTO;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
+import es.selambel.tiertweak.model.service.tierTweakService.ITierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
@@ -118,7 +120,7 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
 
     private Object getTemplates() {
         try {
-            TierTweakService tierTweakService = new TierTweakService();
+            ITierTweakService tierTweakService = ServiceProvider.getService(this);
             return tierTweakService.getTemplates();
         } catch (Exception e) {
             Toast.makeText(this, "Error cargando los tieres", Toast.LENGTH_SHORT).show();
@@ -247,7 +249,7 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
         builder.setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                TierTweakService tierTweakService = new TierTweakService();
+                ITierTweakService tierTweakService = ServiceProvider.getService(TableTemplateActivity.this);
                 try {
                     String resultado = tierTweakService.deleteTemplate(templateSelected.getUserCreator().getEmail(), templateSelected.getName());
                     if (resultado.contains("Borrado correctamente"))
@@ -296,7 +298,7 @@ public class TableTemplateActivity extends AppCompatActivity implements Navigati
                 String oldName = data.getStringExtra("OLD_NAME");
                 String newName = data.getStringExtra("NEW_NAME");
 
-                TierTweakService tierTweakService = new TierTweakService();
+                ITierTweakService tierTweakService = ServiceProvider.getService(this);
                 try {
                     tierTweakService.updateTemplateName(mail, oldName, newName);
                     cargarListaTemplates();

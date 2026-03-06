@@ -17,6 +17,8 @@ import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.model.service.cleanTitles.CleanTitles;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityEditTableNameBinding;
+import es.selambel.tiertweak.model.service.tierTweakService.ITierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 
 public class ManageTableNameActivity extends AppCompatActivity {
@@ -59,7 +61,7 @@ public class ManageTableNameActivity extends AppCompatActivity {
     }
 
     private void createTier() {
-        TierTweakService tts = new TierTweakService();
+        ITierTweakService tts = ServiceProvider.getService(this);
         String name = b.etxtEditTableName.getText().toString();
         if (name.isEmpty()) {
             b.etxtEditTableName.setError("El nombre no puede estar vacío");
@@ -113,7 +115,7 @@ public class ManageTableNameActivity extends AppCompatActivity {
     }
 
     private boolean checkIfNameExists(String name) {
-        TierTweakService tts = new TierTweakService();
+        ITierTweakService tts = ServiceProvider.getService(this);
         switch (mode) {
             case editTier:
                 try {

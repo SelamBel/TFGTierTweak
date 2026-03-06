@@ -9,6 +9,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -26,6 +27,8 @@ import es.selambel.tiertweak.model.dtos.createTemplate.FieldCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.TemplateCreateTempDTO;
 import es.selambel.tiertweak.model.dtos.createTemplate.UserCreateTempDTO;
 import es.selambel.tiertweak.model.repository.EFieldType;
+import es.selambel.tiertweak.model.service.tierTweakService.ITierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
 import es.selambel.tiertweak.R;
@@ -60,12 +63,16 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
     private void setModeAndList() {
         String modeString = getIntent().getStringExtra("mode");
         mode = EManageTemplateMode.valueOf(modeString);
+        Log.d("DEBUG_DB", "Modo: " + mode);
         if (mode == EManageTemplateMode.watch) {
             try {
                 String email = getIntent().getStringExtra("templateMail");
                 String templateName = getIntent().getStringExtra("templateName");
-                TierTweakService service = new TierTweakService();
+                Log.d("DEBUG_DB", "Email: " + email + " Template: " + templateName);
+                ITierTweakService service = ServiceProvider.getService(this);
+                Log.d("DEBUG_DB", "Antes de getTemplateFields");
                 TemplateCreateTempDTO template = service.getTemplateFields(email, templateName);
+                Log.d("DEBUG_DB", "Después de getTemplateFields");
                 fieldList = (ArrayList<FieldCreateTempDTO>) template.getFields();
                 b.etxtNewTemplateName.setText(templateName);
                 b.btnCreateTemplate.setVisibility(View.GONE);
@@ -120,7 +127,7 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
             return;
         }
 
-        TierTweakService tts = new TierTweakService();
+        ITierTweakService tts = ServiceProvider.getService(this);
         try {
             if (tts.checkIfTemplateExists(ConnectedUser.user.getEmail(), titulo)) {
                 Toast.makeText(this, "Ya existe una plantilla con ese nombre", Toast.LENGTH_SHORT).show();
@@ -163,7 +170,7 @@ public class ManageTemplateActivity extends AppCompatActivity implements Adapter
         String email = ConnectedUser.user.getEmail();
         UserCreateTempDTO user = new UserCreateTempDTO(email, template);
         try {
-            TierTweakService service = new TierTweakService();
+            ITierTweakService service = ServiceProvider.getService(this);
             service.createTemplate(user);
             Toast.makeText(this, "Plantilla creada correctamente", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(this, TableTemplateActivity.class);

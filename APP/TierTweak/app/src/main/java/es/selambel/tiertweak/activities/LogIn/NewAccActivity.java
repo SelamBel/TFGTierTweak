@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import es.selambel.tiertweak.exceptions.ExceptionManager;
+import es.selambel.tiertweak.model.service.tierTweakService.LocalTierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.R;
 import es.selambel.tiertweak.databinding.ActivityNewAccBinding;
@@ -63,19 +65,16 @@ public class NewAccActivity extends AppCompatActivity {
         String surname = b.etxtSurname.getText().toString();
         String email = b.etxtEMail.getText().toString();
         String passwd = b.etxtPassword.getText().toString();
-        List<Long> roleIds = new ArrayList<>();
-        roleIds.add(1L);
-        String json;
-        String respuesta = null;
 
-        TierTweakService tierTweakService = new TierTweakService();
-        try {
-            respuesta = tierTweakService.createAccount(name, surname, email, passwd, roleIds);
-        } catch (ExecutionException | InterruptedException | IOException e) {
-            ExceptionManager.cutToMessage(e);
+        LocalTierTweakService localService = ServiceProvider.getLocalService(this);
+        if (localService.userExists(email)) {
+            Toast.makeText(this, "Ya existe una cuenta con ese email", Toast.LENGTH_LONG).show();
+            return;
         }
 
-        Toast.makeText(this, respuesta, Toast.LENGTH_LONG).show();
+        localService.cacheUser(name, surname, email, passwd);
+        Toast.makeText(this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
+
         Intent resultIntent = new Intent();
         resultIntent.putExtra("email", email);
         resultIntent.putExtra("password", passwd);

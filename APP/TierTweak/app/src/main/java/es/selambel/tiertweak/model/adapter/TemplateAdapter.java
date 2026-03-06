@@ -46,10 +46,16 @@ public class TemplateAdapter extends ArrayAdapter<TemplateTempInfoDTO> {
 
         String Fecha;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
-            Fecha = templatesDeUser.get(position).getDate_creation().format(formatter);
+            if (templatesDeUser.get(position).getDate_creation() != null) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
+                Fecha = templatesDeUser.get(position).getDate_creation().format(formatter);
+            } else {
+                Fecha = "";
+            }
         } else {
-            Fecha = templatesDeUser.get(position).getDate_creation().toString();
+            Fecha = templatesDeUser.get(position).getDate_creation() != null
+                    ? templatesDeUser.get(position).getDate_creation().toString()
+                    : "";
         }
 
         txtCantidadFields.setText(cantidadFields);

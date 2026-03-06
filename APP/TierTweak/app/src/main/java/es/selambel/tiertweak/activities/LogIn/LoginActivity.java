@@ -11,20 +11,18 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import es.selambel.tiertweak.activities.TableTierActivity;
-import es.selambel.tiertweak.exceptions.ExceptionManager;
 import es.selambel.tiertweak.model.dtos.getUsers.UserGUserDTO;
-import es.selambel.tiertweak.model.repository.Preferences;
-import es.selambel.tiertweak.model.service.connectionService.ConnectionService;
-import es.selambel.tiertweak.model.service.tierTweakService.TierTweakService;
 import es.selambel.tiertweak.model.repository.ConnectedUser;
+import es.selambel.tiertweak.model.repository.Preferences;
+import es.selambel.tiertweak.model.service.tierTweakService.LocalTierTweakService;
+import es.selambel.tiertweak.model.service.tierTweakService.ServiceProvider;
 import es.selambel.tiertweak.databinding.ActivityLoginBinding;
 
 public class LoginActivity extends AppCompatActivity {
-    // TODO Cuando no está encendida la api, revienta la app
+
     public static final int REQUEST_CODE = 800;
     private ActivityLoginBinding b;
 
-    // Atributos de back button
     private static final int TIME_INTERVAL = 2000;
     private long mBackPressed;
 
@@ -36,7 +34,6 @@ public class LoginActivity extends AppCompatActivity {
 
         chargeLastUser();
 
-        //region Botones
         b.btnLogIn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -51,42 +48,44 @@ public class LoginActivity extends AppCompatActivity {
                 startActivityForResult(intent, NewAccActivity.REQUEST_CODE);
             }
         });
-        //endregion
-
     }
 
     private void tryToLogIn() {
-        String email = b.etxtEMail.getText().toString();
+        String email = b.etxtEMail.getText().toString().trim();
         String password = b.etxtPassword.getText().toString();
-        String token;
 
-        TierTweakService userService = new TierTweakService();
-        try {
-            token = userService.getToken(email, password);
-        } catch (Exception e) {
-            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Rellena email y contraseña", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        ConnectionService.TOKEN = token;
+        LocalTierTweakService localService = ServiceProvider.getLocalService(this);
 
-        UserGUserDTO user;
-        try {
-            user = userService.getLoggedUser(email);
-        } catch (Exception e) {
-            Toast.makeText(this, ExceptionManager.cutToMessage(e), Toast.LENGTH_LONG).show();
-            return;
+        // Si el usuario no existe todavía, lo creamos automáticamente con esas credenciales
+        if (!localService.userExists(email)) {
+            localService.cacheUser("Usuario", "", email, password);
         }
 
-        saveLastUser();
-        ConnectedUser.user = user;
+        // Login: lanza excepción si el password no coincide con el guardado
+        try {
+            localService.getToken(email, password);
+            UserGUserDTO user = localService.getLoggedUser(email);
+
+            saveLastUser();
+            ConnectedUser.saveSession(this, user);
+            navigateToMain();
+
+        } catch (Exception e) {
+            Toast.makeText(this, "Contraseña incorrecta", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void navigateToMain() {
         Intent intent = new Intent(LoginActivity.this, TableTierActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivityForResult(intent, TableTierActivity.REQUEST_CODE);
     }
 
-
-    //region Guardar y cargar último usuario usado
     private void saveLastUser() {
         Preferences.saveLastUser(this, b.etxtEMail.getText().toString(), b.etxtPassword.getText().toString());
     }
@@ -100,17 +99,14 @@ public class LoginActivity extends AppCompatActivity {
             b.etxtPassword.setText(credentials[1]);
         }
     }
-    //endregion
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == NewAccActivity.REQUEST_CODE && resultCode == RESULT_OK) {
-            String email = data.getStringExtra("email");
-            String password = data.getStringExtra("password");
-
-            b.etxtEMail.setText(email);
-            b.etxtPassword.setText(password);
+            b.etxtEMail.setText(data.getStringExtra("email"));
+            b.etxtPassword.setText(data.getStringExtra("password"));
+            tryToLogIn();
         }
     }
 
@@ -122,7 +118,6 @@ public class LoginActivity extends AppCompatActivity {
         } else {
             Toast.makeText(getBaseContext(), "Presiona otra vez para salir", Toast.LENGTH_SHORT).show();
         }
-
         mBackPressed = System.currentTimeMillis();
     }
 }
